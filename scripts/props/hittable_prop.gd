@@ -28,6 +28,14 @@ signal respawned
 @export var label_height: float = 1.2
 @export var hit_sound: StringName = &""
 
+@export_group("Aspecto")
+## Escenas de sprite (p.ej. scenes/props/pueblo/sprites/arbusto_*.tscn) usadas
+## como aspecto. Si hay alguna, se instancia dentro de `Visual` y se ocultan las
+## mallas placeholder. Las colisiones de la escena del sprite se descartan.
+@export var visual_variants: Array[PackedScene] = []
+## Variante a usar; -1 = elegida por la posición (estable y variada entre instancias).
+@export var visual_variant: int = -1
+
 @export_group("Rotura")
 ## Sonido al romperse ("bush", "break"...).
 @export var break_sound: StringName = &"break"
@@ -53,6 +61,7 @@ var _visual_rest: Transform3D
 
 
 func _ready() -> void:
+	_apply_visual_variant()
 	_visual_rest = visual.transform
 	health.damaged.connect(_on_damaged)
 	health.died.connect(_on_died)
@@ -64,6 +73,24 @@ func _ready() -> void:
 		_counter_label = _make_label("Golpes: 0", 36, Color(1, 1, 1))
 		add_child(_counter_label)
 		_counter_label.position = Vector3(0, label_height + 0.35, 0)
+
+
+func _apply_visual_variant() -> void:
+	if visual_variants.is_empty():
+		return
+	var idx := visual_variant
+	if idx < 0:
+		var p := global_position
+		idx = absi(hash(Vector2i(roundi(p.x * 10.0), roundi(p.z * 10.0))))
+	idx = idx % visual_variants.size()
+	for c in visual.get_children():
+		if c is GeometryInstance3D:
+			(c as GeometryInstance3D).visible = false
+	var inst: Node3D = visual_variants[idx].instantiate()
+	for body in inst.find_children("*", "CollisionObject3D", true, false):
+		body.get_parent().remove_child(body)
+		body.free()
+	visual.add_child(inst)
 
 
 func _on_damaged(amount: int, info: HitInfo) -> void:

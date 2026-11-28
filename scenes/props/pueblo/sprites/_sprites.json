@@ -1,0 +1,642 @@
+{
+ "arbol_01": {
+  "pixel_size": 0.038461538461538464,
+  "width_m": 4.6923076923076925,
+  "height_m": 5.5,
+  "offset": [
+   -1.0,
+   70.5
+  ],
+  "white_removed": 1
+ },
+ "arbol_02": {
+  "pixel_size": 0.038461538461538464,
+  "width_m": 4.0,
+  "height_m": 5.461538461538462,
+  "offset": [
+   0.5,
+   70.5
+  ],
+  "white_removed": 3
+ },
+ "arbusto": {
+  "pixel_size": 0.019148936170212766,
+  "width_m": 1.5127659574468084,
+  "height_m": 0.9,
+  "offset": [
+   0.0,
+   22.5
+  ],
+  "white_removed": 1
+ },
+ "arbusto_alto": {
+  "pixel_size": 0.019148936170212766,
+  "width_m": 0.7851063829787234,
+  "height_m": 1.1106382978723404,
+  "offset": [
+   0.0,
+   29.5
+  ],
+  "white_removed": 0
+ },
+ "arbusto_bajo": {
+  "pixel_size": 0.019148936170212766,
+  "width_m": 1.5319148936170213,
+  "height_m": 0.7468085106382979,
+  "offset": [
+   -1.0,
+   19.5
+  ],
+  "white_removed": 0
+ },
+ "arbusto_pequeno": {
+  "pixel_size": 0.019148936170212766,
+  "width_m": 0.7659574468085106,
+  "height_m": 0.7468085106382979,
+  "offset": [
+   -0.5,
+   20.0
+  ],
+  "white_removed": 0
+ },
+ "arbusto_seco": {
+  "pixel_size": 0.019148936170212766,
+  "width_m": 0.7659574468085106,
+  "height_m": 0.7659574468085106,
+  "offset": [
+   -0.5,
+   22.5
+  ],
+  "white_removed": 3
+ },
+ "cesta_con_verduras_01": {
+  "pixel_size": 0.014893617021276595,
+  "width_m": 0.4617021276595744,
+  "height_m": 0.7,
+  "offset": [
+   -1.5,
+   23.0
+  ],
+  "white_removed": 0
+ },
+ "cesta_con_verduras_02": {
+  "pixel_size": 0.014893617021276595,
+  "width_m": 0.41702127659574467,
+  "height_m": 0.6553191489361702,
+  "offset": [
+   1.5,
+   22.0
+  ],
+  "white_removed": 0
+ },
+ "estandarte_azul_01": {
+  "pixel_size": 0.0297029702970297,
+  "width_m": 1.4257425742574257,
+  "height_m": 3.0,
+  "offset": [
+   0.0,
+   48.5
+  ],
+  "white_removed": 51
+ },
+ "estandarte_azul_02": {
+  "pixel_size": 0.0297029702970297,
+  "width_m": 1.188118811881188,
+  "height_m": 2.9702970297029703,
+  "offset": [
+   0.0,
+   47.5
+  ],
+  "white_removed": 11
+ },
+ "estandarte_blanco": {
+  "pixel_size": 0.0297029702970297,
+  "width_m": 1.4851485148514851,
+  "height_m": 2.9702970297029703,
+  "offset": [
+   0.5,
+   48.5
+  ],
+  "white_removed": 12
+ },
+ "estandarte_con_poste_01": {
+  "pixel_size": 0.0297029702970297,
+  "width_m": 0.8613861386138614,
+  "height_m": 3.0594059405940595,
+  "offset": [
+   -1.5,
+   49.0
+  ],
+  "white_removed": 0
+ },
+ "estandarte_con_poste_02": {
+  "pixel_size": 0.0297029702970297,
+  "width_m": 0.8613861386138614,
+  "height_m": 3.0,
+  "offset": [
+   0.0,
+   47.5
+  ],
+  "white_removed": 10
+ },
+ "estandarte_con_poste_03": {
+  "pixel_size": 0.0297029702970297,
+  "width_m": 0.8613861386138614,
+  "height_m": 3.0297029702970297,
+  "offset": [
+   1.5,
+   48.5
+  ],
+  "white_removed": 2
+ },
+ "estandarte_crema": {
+  "pixel_size": 0.0297029702970297,
+  "width_m": 1.574257425742574,
+  "height_m": 2.9702970297029703,
+  "offset": [
+   -0.5,
+   49.0
+  ],
+  "white_removed": 2
+ },
+ "estandarte_rojo": {
+  "pixel_size": 0.0297029702970297,
+  "width_m": 1.4851485148514851,
+  "height_m": 3.0,
+  "offset": [
+   0.5,
+   49.5
+  ],
+  "white_removed": 5
+ },
+ "estandarte_rojo_azul_pequeno": {
+  "pixel_size": 0.0297029702970297,
+  "width_m": 1.1287128712871286,
+  "height_m": 2.4356435643564356,
+  "offset": [
+   -1.5,
+   41.0
+  ],
+  "white_removed": 4
+ },
+ "estanteria_mercancia_01": {
+  "pixel_size": 0.019801980198019802,
+  "width_m": 1.1683168316831682,
+  "height_m": 2.0,
+  "offset": [
+   0.0,
+   50.5
+  ],
+  "white_removed": 8
+ },
+ "estanteria_mercancia_02": {
+  "pixel_size": 0.019801980198019802,
+  "width_m": 1.3663366336633664,
+  "height_m": 2.0,
+  "offset": [
+   -0.5,
+   50.5
+  ],
+  "white_removed": 2
+ },
+ "estatua_angel": {
+  "pixel_size": 0.019653179190751446,
+  "width_m": 1.238150289017341,
+  "height_m": 3.12485549132948,
+  "offset": [
+   0.0,
+   78.0
+  ],
+  "white_removed": 35
+ },
+ "estatua_caballero_pequena": {
+  "pixel_size": 0.019653179190751446,
+  "width_m": 0.6289017341040463,
+  "height_m": 1.1202312138728323,
+  "offset": [
+   -1.0,
+   28.0
+  ],
+  "white_removed": 2
+ },
+ "estatua_encapuchada": {
+  "pixel_size": 0.019653179190751446,
+  "width_m": 1.454335260115607,
+  "height_m": 3.4,
+  "offset": [
+   1.0,
+   86.5
+  ],
+  "white_removed": 25
+ },
+ "farol_01": {
+  "pixel_size": 0.029906542056074768,
+  "width_m": 1.1364485981308412,
+  "height_m": 3.2,
+  "offset": [
+   2.0,
+   50.5
+  ],
+  "white_removed": 7
+ },
+ "farol_02": {
+  "pixel_size": 0.029906542056074768,
+  "width_m": 1.1065420560747663,
+  "height_m": 3.2,
+  "offset": [
+   1.0,
+   51.0
+  ],
+  "white_removed": 8
+ },
+ "farol_03": {
+  "pixel_size": 0.029906542056074768,
+  "width_m": 1.1065420560747663,
+  "height_m": 3.140186915887851,
+  "offset": [
+   0.5,
+   50.5
+  ],
+  "white_removed": 6
+ },
+ "farol_04": {
+  "pixel_size": 0.029906542056074768,
+  "width_m": 1.1364485981308412,
+  "height_m": 3.2,
+  "offset": [
+   0.0,
+   50.5
+  ],
+  "white_removed": 1
+ },
+ "flores_azules": {
+  "pixel_size": 0.012162162162162163,
+  "width_m": 0.47432432432432436,
+  "height_m": 0.4135135135135135,
+  "offset": [
+   0.5,
+   17.5
+  ],
+  "white_removed": 1
+ },
+ "flores_blancas_01": {
+  "pixel_size": 0.012162162162162163,
+  "width_m": 0.4621621621621622,
+  "height_m": 0.45,
+  "offset": [
+   0.0,
+   18.5
+  ],
+  "white_removed": 5
+ },
+ "flores_blancas_02": {
+  "pixel_size": 0.012162162162162163,
+  "width_m": 0.47432432432432436,
+  "height_m": 0.40135135135135136,
+  "offset": [
+   -2.0,
+   16.5
+  ],
+  "white_removed": 0
+ },
+ "flores_blancas_y_moradas": {
+  "pixel_size": 0.012162162162162163,
+  "width_m": 0.5716216216216217,
+  "height_m": 0.49864864864864866,
+  "offset": [
+   0.0,
+   21.0
+  ],
+  "white_removed": 6
+ },
+ "flores_moradas_01": {
+  "pixel_size": 0.012162162162162163,
+  "width_m": 0.49864864864864866,
+  "height_m": 0.5108108108108108,
+  "offset": [
+   -1.0,
+   19.5
+  ],
+  "white_removed": 2
+ },
+ "flores_moradas_02": {
+  "pixel_size": 0.012162162162162163,
+  "width_m": 0.5594594594594595,
+  "height_m": 0.5716216216216217,
+  "offset": [
+   0.5,
+   24.0
+  ],
+  "white_removed": 4
+ },
+ "flores_pequenas_01": {
+  "pixel_size": 0.012162162162162163,
+  "width_m": 0.4256756756756757,
+  "height_m": 0.37702702702702706,
+  "offset": [
+   0.0,
+   17.0
+  ],
+  "white_removed": 1
+ },
+ "flores_pequenas_02": {
+  "pixel_size": 0.012162162162162163,
+  "width_m": 0.3891891891891892,
+  "height_m": 0.34054054054054056,
+  "offset": [
+   -0.5,
+   14.5
+  ],
+  "white_removed": 2
+ },
+ "flores_pequenas_03": {
+  "pixel_size": 0.012162162162162163,
+  "width_m": 0.2554054054054054,
+  "height_m": 0.34054054054054056,
+  "offset": [
+   -0.5,
+   14.0
+  ],
+  "white_removed": 0
+ },
+ "flores_pequenas_04": {
+  "pixel_size": 0.012162162162162163,
+  "width_m": 0.37702702702702706,
+  "height_m": 0.37702702702702706,
+  "offset": [
+   1.0,
+   17.5
+  ],
+  "white_removed": 0
+ },
+ "flores_pequenas_05": {
+  "pixel_size": 0.012162162162162163,
+  "width_m": 0.43783783783783786,
+  "height_m": 0.37702702702702706,
+  "offset": [
+   -1.5,
+   16.5
+  ],
+  "white_removed": 0
+ },
+ "flores_rosas": {
+  "pixel_size": 0.012162162162162163,
+  "width_m": 0.49864864864864866,
+  "height_m": 0.45,
+  "offset": [
+   -0.5,
+   20.0
+  ],
+  "white_removed": 0
+ },
+ "linterna_piedra_01": {
+  "pixel_size": 0.018518518518518517,
+  "width_m": 0.7592592592592592,
+  "height_m": 1.5,
+  "offset": [
+   -0.5,
+   38.5
+  ],
+  "white_removed": 6
+ },
+ "linterna_piedra_02": {
+  "pixel_size": 0.018518518518518517,
+  "width_m": 0.8888888888888888,
+  "height_m": 1.5185185185185184,
+  "offset": [
+   0.0,
+   41.0
+  ],
+  "white_removed": 3
+ },
+ "macetero_flores_01": {
+  "pixel_size": 0.016666666666666666,
+  "width_m": 0.85,
+  "height_m": 0.75,
+  "offset": [
+   -1.5,
+   23.5
+  ],
+  "white_removed": 0
+ },
+ "macetero_flores_02": {
+  "pixel_size": 0.016666666666666666,
+  "width_m": 0.8166666666666667,
+  "height_m": 0.75,
+  "offset": [
+   1.5,
+   23.5
+  ],
+  "white_removed": 0
+ },
+ "pilar_piedra": {
+  "pixel_size": 0.021153846153846155,
+  "width_m": 0.7826923076923077,
+  "height_m": 2.2,
+  "offset": [
+   1.0,
+   52.5
+  ],
+  "white_removed": 22
+ },
+ "poste_madera": {
+  "pixel_size": 0.020634920634920634,
+  "width_m": 0.6190476190476191,
+  "height_m": 1.3,
+  "offset": [
+   0.5,
+   31.5
+  ],
+  "white_removed": 1
+ },
+ "poste_madera_cruz": {
+  "pixel_size": 0.020634920634920634,
+  "width_m": 0.8666666666666667,
+  "height_m": 1.2380952380952381,
+  "offset": [
+   -0.5,
+   27.0
+  ],
+  "white_removed": 1
+ },
+ "puesto_mercado_rojo": {
+  "pixel_size": 0.02047244094488189,
+  "width_m": 2.5181102362204726,
+  "height_m": 2.6,
+  "offset": [
+   -0.5,
+   63.5
+  ],
+  "white_removed": 1
+ },
+ "silla_madera": {
+  "pixel_size": 0.02127659574468085,
+  "width_m": 0.5744680851063829,
+  "height_m": 1.0,
+  "offset": [
+   0.5,
+   24.0
+  ],
+  "white_removed": 0
+ },
+ "tablon_anuncios": {
+  "pixel_size": 0.023809523809523808,
+  "width_m": 2.0,
+  "height_m": 2.0,
+  "offset": [
+   0.0,
+   41.0
+  ],
+  "white_removed": 3
+ },
+ "taburete_01": {
+  "pixel_size": 0.014473684210526317,
+  "width_m": 0.49210526315789477,
+  "height_m": 0.55,
+  "offset": [
+   0.5,
+   20.0
+  ],
+  "white_removed": 0
+ },
+ "taburete_02": {
+  "pixel_size": 0.014473684210526317,
+  "width_m": 0.24605263157894738,
+  "height_m": 0.44868421052631585,
+  "offset": [
+   -0.5,
+   15.0
+  ],
+  "white_removed": 0
+ },
+ "vasija_01": {
+  "pixel_size": 0.015957446808510637,
+  "width_m": 0.6382978723404255,
+  "height_m": 0.7499999999999999,
+  "offset": [
+   0.5,
+   22.5
+  ],
+  "white_removed": 2
+ },
+ "vasija_02": {
+  "pixel_size": 0.015957446808510637,
+  "width_m": 0.5744680851063829,
+  "height_m": 0.7499999999999999,
+  "offset": [
+   -0.5,
+   24.0
+  ],
+  "white_removed": 5
+ },
+ "vasija_03": {
+  "pixel_size": 0.015957446808510637,
+  "width_m": 0.5585106382978723,
+  "height_m": 0.7499999999999999,
+  "offset": [
+   1.0,
+   23.5
+  ],
+  "white_removed": 1
+ },
+ "vasija_04": {
+  "pixel_size": 0.015957446808510637,
+  "width_m": 0.5744680851063829,
+  "height_m": 0.6702127659574467,
+  "offset": [
+   -0.5,
+   21.0
+  ],
+  "white_removed": 0
+ },
+ "vasija_05": {
+  "pixel_size": 0.015957446808510637,
+  "width_m": 0.5744680851063829,
+  "height_m": 0.6542553191489361,
+  "offset": [
+   -1.0,
+   20.5
+  ],
+  "white_removed": 4
+ },
+ "vasija_06": {
+  "pixel_size": 0.015957446808510637,
+  "width_m": 0.526595744680851,
+  "height_m": 0.6223404255319148,
+  "offset": [
+   0.5,
+   19.5
+  ],
+  "white_removed": 1
+ },
+ "vasija_07": {
+  "pixel_size": 0.015957446808510637,
+  "width_m": 0.6223404255319148,
+  "height_m": 0.6702127659574467,
+  "offset": [
+   -0.5,
+   20.0
+  ],
+  "white_removed": 3
+ },
+ "vasija_08": {
+  "pixel_size": 0.015957446808510637,
+  "width_m": 0.5744680851063829,
+  "height_m": 0.7819148936170213,
+  "offset": [
+   0.0,
+   24.0
+  ],
+  "white_removed": 1
+ },
+ "vasija_09": {
+  "pixel_size": 0.015957446808510637,
+  "width_m": 0.6063829787234042,
+  "height_m": 0.7819148936170213,
+  "offset": [
+   0.5,
+   22.5
+  ],
+  "white_removed": 5
+ },
+ "vasija_10": {
+  "pixel_size": 0.015957446808510637,
+  "width_m": 0.526595744680851,
+  "height_m": 0.7340425531914893,
+  "offset": [
+   0.0,
+   22.5
+  ],
+  "white_removed": 3
+ },
+ "vasija_11": {
+  "pixel_size": 0.015957446808510637,
+  "width_m": 0.5744680851063829,
+  "height_m": 0.7499999999999999,
+  "offset": [
+   0.0,
+   24.0
+  ],
+  "white_removed": 3
+ },
+ "vasija_12": {
+  "pixel_size": 0.015957446808510637,
+  "width_m": 0.4627659574468085,
+  "height_m": 0.6861702127659574,
+  "offset": [
+   1.0,
+   21.0
+  ],
+  "white_removed": 2
+ },
+ "vasija_13": {
+  "pixel_size": 0.015957446808510637,
+  "width_m": 0.5904255319148936,
+  "height_m": 0.7659574468085106,
+  "offset": [
+   0.0,
+   23.5
+  ],
+  "white_removed": 1
+ }
+}

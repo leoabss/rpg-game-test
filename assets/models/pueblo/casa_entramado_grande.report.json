@@ -1,0 +1,40 @@
+{
+  "source": "assets/models/_source/pueblo/casa_entramado_grande.glb",
+  "output": "assets/models/pueblo/casa_entramado_grande.glb",
+  "texture": "assets/models/pueblo/casa_entramado_grande_albedo.png",
+  "faces_in": 66969,
+  "faces_out": 19600,
+  "scale": 9.85,
+  "front_was": "-Z",
+  "ground_parts_removed": 0,
+  "size_godot_m": [
+    9.881,
+    8.523,
+    8.609
+  ],
+  "size_godot_m_note": "[ancho X, alto Y, profundidad Z]",
+  "walls_footprint_godot": {
+    "center": [
+      0.008,
+      0.0,
+      0.052
+    ],
+    "size_xz": [
+      9.867,
+      8.246
+    ]
+  },
+  "textures": [
+    {
+      "original": [
+        1024,
+        1024
+      ],
+      "final": [
+        1024,
+        1024
+      ],
+      "auto_levels_gain": 1.94
+    }
+  ]
+}

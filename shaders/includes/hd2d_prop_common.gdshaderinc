@@ -16,6 +16,9 @@ uniform float saturation : hint_range(0.0, 2.0) = 1.0;
 uniform float contrast : hint_range(0.0, 2.0) = 1.0;
 // Tinte multiplicativo (cálido = naranja muy suave).
 uniform vec4 tint : source_color = vec4(1.0);
+// Giro de tono (fracción de vuelta; +0.06 ≈ +21°: rojo -> naranja/amarillo).
+// Para modelos cuyo color salió corrido (p.ej. carreta rojiza vs. el PNG marrón).
+uniform float hue_shift : hint_range(-0.5, 0.5) = 0.0;
 uniform float roughness : hint_range(0.0, 1.0) = 0.85;
 // Reflejo especular no metálico (0.5 = default de Godot). Bajo = más "mate pintado".
 uniform float specular : hint_range(0.0, 1.0) = 0.3;
@@ -50,6 +53,15 @@ vec3 hd2d_adjust_srgb(vec3 linear_color) {
 	c = (c - 0.5) * contrast + 0.5;
 	float luma = dot(c, vec3(0.2126, 0.7152, 0.0722));
 	c = mix(vec3(luma), c, saturation);
+	if (hue_shift != 0.0) {
+		// Rotación en el plano IQ de YIQ (conserva la luminancia).
+		const mat3 TO_YIQ = mat3(vec3(0.299, 0.596, 0.211), vec3(0.587, -0.274, -0.523), vec3(0.114, -0.322, 0.312));
+		const mat3 TO_RGB = mat3(vec3(1.0, 1.0, 1.0), vec3(0.956, -0.272, -1.106), vec3(0.621, -0.647, 1.703));
+		vec3 yiq = TO_YIQ * c;
+		float a = -hue_shift * TAU;  // signo: + = sube el tono HSV
+		yiq.yz = vec2(yiq.y * cos(a) - yiq.z * sin(a), yiq.y * sin(a) + yiq.z * cos(a));
+		c = TO_RGB * yiq;
+	}
 	return clamp(c * brightness, 0.0, 1.0);
 }
 

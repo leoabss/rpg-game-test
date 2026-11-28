@@ -1,0 +1,40 @@
+{
+  "source": "assets/models/_source/pueblo/castillo_con_torre.glb",
+  "output": "assets/models/pueblo/castillo_con_torre.glb",
+  "texture": "assets/models/pueblo/castillo_con_torre_albedo.png",
+  "faces_in": 16704,
+  "faces_out": 14191,
+  "scale": 20.3,
+  "front_was": "+Z",
+  "ground_parts_removed": 25,
+  "size_godot_m": [
+    10.37,
+    15.979,
+    6.098
+  ],
+  "size_godot_m_note": "[ancho X, alto Y, profundidad Z]",
+  "walls_footprint_godot": {
+    "center": [
+      -0.026,
+      0.0,
+      -0.0
+    ],
+    "size_xz": [
+      10.319,
+      6.098
+    ]
+  },
+  "textures": [
+    {
+      "original": [
+        1024,
+        1024
+      ],
+      "final": [
+        1024,
+        1024
+      ],
+      "auto_levels_gain": 1.0
+    }
+  ]
+}

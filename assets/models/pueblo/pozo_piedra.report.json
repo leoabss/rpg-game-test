@@ -1,0 +1,40 @@
+{
+  "source": "assets/models/_source/pueblo/pozo_piedra.glb",
+  "output": "assets/models/pueblo/pozo_piedra.glb",
+  "texture": "assets/models/pueblo/pozo_piedra_albedo.png",
+  "faces_in": 32196,
+  "faces_out": 9800,
+  "scale": 3.4,
+  "front_was": "+Z",
+  "ground_parts_removed": 67,
+  "size_godot_m": [
+    2.513,
+    2.599,
+    2.297
+  ],
+  "size_godot_m_note": "[ancho X, alto Y, profundidad Z]",
+  "walls_footprint_godot": {
+    "center": [
+      0.0,
+      0.0,
+      -0.0
+    ],
+    "size_xz": [
+      2.513,
+      2.297
+    ]
+  },
+  "textures": [
+    {
+      "original": [
+        1024,
+        1024
+      ],
+      "final": [
+        1024,
+        1024
+      ],
+      "auto_levels_gain": 6.35
+    }
+  ]
+}

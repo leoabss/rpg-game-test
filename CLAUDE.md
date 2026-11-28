@@ -31,10 +31,13 @@ Tests (input simulado, headless): `tests/test_combat.gd` → debe imprimir `RESU
 ```
 project.godot            Config, Input Map, capas de física, calidad de sombras
 scenes/
+  catalogo_assets.tscn   Catálogo de todos los assets del pueblo por categoría, con héroe de escala (generado)
   levels/                Niveles jugables (pueblo_test.tscn = escena principal)
   player/                player.tscn (CharacterBody3D)
   camera/                octopath_camera.tscn (Camera3D + CameraAttributesPractical)
-  props/                 Props reutilizables: casa_comun, casa_carreta, arbol_otono (modelos 3D) + placeholders (casa, árbol, farol; ya no usados en pueblo_test salvo el farol)
+  props/                 Props reutilizables: casa_comun, casa_carreta, arbol_otono (modelos 3D), golpeables, recogibles + placeholders
+    pueblo/              Modelos 3D del pack (iglesia, castillo, casas, tienda, pozo, carreta, puesto azul; puesto rojo = sprite)
+      sprites/           64 escenas Sprite3D del pack (generadas por build_town_pack.py)
   ui/                    Overlays (vignette.tscn, hud.tscn)
 scripts/                 GDScript, espejando la estructura de scenes/ (player/, camera/, ...)
   combat/                Componentes de daño: hitbox, hurtbox, health, hit_info
@@ -42,11 +45,13 @@ scripts/                 GDScript, espejando la estructura de scenes/ (player/, 
 shaders/                 .gdshader (vignette, prop_hd2d, foliage_hd2d) + includes/hd2d_prop_common.gdshaderinc
 resources/               Recursos compartidos (.tres): hd2d_environment.tres, hero_frames.tres (generado)
 tests/                   Tests con input simulado (correr con -s)
-tools/                   Scripts de línea de comandos (build_sprite_frames.gd, optimize_model.py para Blender)
+tools/                   Scripts de línea de comandos (build_sprite_frames.gd, optimize_model.py para Blender, build_town_pack.py)
 assets/sprites/<pj>/     Exports de PixelLab tal cual (metadata.json + PNGs) + sprite_import.json
+assets/sprites/pueblo/   PNG del town_pack procesados (sin halo blanco) para los Sprite3D
+assets/town_pack/        Pack original de PNG (fuente; tiene .gdignore). _indice.png + _lista.txt
 assets/models/<grupo>/   Modelos optimizados (.glb + _albedo.png + .report.json), generados por optimize_model.py
 assets/models/_source/   Originales (TRELLIS, etc.) tal cual; tiene .gdignore (Godot no los importa)
-assets/textures/         Texturas de terreno/props
+assets/textures/suelos/  Suelos repetibles (PNG + StandardMaterial3D .tres, UV triplanar en mundo)
 ```
 
 ## Convenciones
@@ -84,7 +89,7 @@ assets/textures/         Texturas de terreno/props
 
 - **Hacer golpeable cualquier cosa**: agregarle un `Health` (`scripts/combat/health.gd`: `max_hp`, `immortal`, señales `damaged`/`died`/`revived`) y un `Hurtbox` (`Area3D` con `hurtbox.gd`, capa 5, `monitorable`, con su forma; busca el `Health` hermano). Conectar a las señales para reaccionar.
 - `Hitbox` (`hitbox.gd`, del atacante): monitorea la capa 5; `begin_attack()` por ataque y `strike(dir, source)` en el frame del golpe. Cada `Hurtbox` ignora un `attack_id` repetido → **un impacto por ataque**. Si acierta llama `GameFeel.impact()`.
-- `HittableProp` (`scripts/props/hittable_prop.gd`): objeto reactivo configurable por exports (parpadeo blanco, retroceso/inclinación del nodo `Visual` en la dirección del golpe, número de daño, contador de golpes, rotura con `BreakParticles`, reaparición, botín con probabilidad y pesos). Estructura: `StaticBody3D` + `CollisionShape3D` + `Visual` (placeholder + `Sprite` Sprite3D oculto listo para PixelLab: asignar textura, hacerlo visible y ocultar las mallas) + `Hurtbox` + `Health` (+ `BreakParticles`).
+- `HittableProp` (`scripts/props/hittable_prop.gd`): objeto reactivo configurable por exports (parpadeo blanco, retroceso/inclinación del nodo `Visual` en la dirección del golpe, número de daño, contador de golpes, rotura con `BreakParticles`, reaparición, botín con probabilidad y pesos). Estructura: `StaticBody3D` + `CollisionShape3D` + `Visual` (placeholder + `Sprite` Sprite3D oculto) + `Hurtbox` + `Health` (+ `BreakParticles`). Aspecto con sprites: `visual_variants` (escenas de sprite que se instancian en `Visual`, ocultando el placeholder y descartando sus colisiones) y `visual_variant` (-1 = por posición).
   - `arbusto.tscn` (1 golpe, hojas, reaparece a los 10 s, no reaparece encima del jugador), `muneco_entrenamiento.tscn` (inmortal, números y contador "Golpes: N", se inclina), `vasija.tscn` / `caja.tscn` (2 golpes, pedazos, 60% de soltar moneda 75% / corazón 25%).
 - `Pickup` (`pickup.gd`, `pickup_moneda.tscn`, `pickup_corazon.tscn`): sale despedido (`pop_from`), gira y se recoge al tocarlo tras `pickup_delay`; suma en `PlayerStats` (monedas / curar corazón).
 - `GameFeel` (autoload): `hitstop_seconds` 0.07 (`Engine.time_scale = 0` y restaura con un timer que ignora la escala; usa un token, **no** el reloj del sistema: comparar con el reloj dejaba el juego congelado), `shake_strength`/`shake_duration` (cámara: `h_offset`/`v_offset` en tiempo real), `sfx(nombre)` con sonidos placeholder generados por código (`hit`, `break`, `bush`, `coin`, `heart`, `swing`): para sonidos reales, reemplazar entradas de `GameFeel.sounds` por `AudioStream`. `mute` para tests.
@@ -120,14 +125,32 @@ assets/textures/         Texturas de terreno/props
    - `--fix-light-spots` (opt-in): rellena manchas pequeñas gris claro/blancas de la textura (artefactos de horneado de TRELLIS, p.ej. el "fondo" visto entre los rayos de una rueda) con el color vecino. Solo manchas < `--spot-max-area` px (600), así que paredes claras grandes no se tocan. Lo reduce pero no siempre lo elimina: si el entorno de la mancha también es claro, queda un tono apagado.
    - `--pivot trunk`: centra el pivote en el pie del tronco (vértices del 3% inferior) en vez del centro de la caja; para árboles con tronco inclinado.
    - Árbol otoño: `--height 6 --max-faces 6500 --pivot trunk --fix-light-spots` → 32.5k → 6.4k caras, 6.1 m, copa desde ~2.6 m.
+   - `--remove-ground`: TRELLIS a veces genera un "suelo" (losas planas sueltas, a veces en cientos de fragmentos) bajo el modelo; sin quitarlo la huella es 1×1 y el modelo queda diminuto. Regla 1: partes planas en la base que cubren ≥85% de la huella; regla 2: partes enteras en el 10% inferior que se salen del núcleo (lo que está por encima del 12%).
+   - `--auto-levels [--auto-levels-target 0.42]`: aclara texturas oscuras llevando el percentil 97 de luminancia al nivel de casa_comun/casa_carreta (0.36–0.44), así el mismo material da el mismo look. Solo aclara (máx. ×12; el pozo venía casi negro: ×6.4).
+   - `--preview DIR`: 4 vistas con textura tras procesar + m/px, para elegir `--front` y medir la puerta.
+   - **No usar `--fix-light-spots` en modelos con blancos reales** (rayas de toldo, piedra/revoque blanco): los borra. Solo para "fondos" horneados (ruedas de la carreta).
+   - Pack del pueblo (todos con `--remove-ground --auto-levels`): iglesia `--front -Z --scale 16.5` (portal 3 m), casa_entramado_3_pisos `-Z ×23.8`, casa_entramado_grande `-Z ×9.85`, casa_piedra_techo_azul `+Z ×19.5`, castillo_con_torre `+Z ×20.3` (portón 2.5 m), tienda_con_toldo `+X ×19.2` (mostrador 1 m), carreta `+X ×10 --max-faces 10000 --fix-light-spots`, puesto_mercado_azul `+Z ×15.4 --max-faces 10000`, pozo_piedra `+Z ×3.4 --max-faces 10000`. **puesto_mercado_rojo.glb está roto** (TRELLIS solo generó el toldo): se usa el PNG como sprite.
+   - Escenas de estos modelos: `python tools/build_town_pack.py models` (lee los `.report.json`; colisión de paredes ≤4 m o de la huella en objetos + `CameraOccluder`). Correcciones de color por modelo en `MATERIAL_OVERRIDES` (carreta: salió rojiza, tono 9° vs 30° del PNG → `hue_shift` 0.05, saturación 0.8, brillo 0.85).
    - Exporta el `.glb` **sin textura** + `<nombre>_albedo.png` aparte con un `.png.import` propio (VRAM + mipmaps: los `[importer_defaults]` del proyecto son para pixel art y harían titilar el modelo) + `<nombre>.report.json` (caras, tamaño, huella de paredes para la colisión).
    - Escala: medir la puerta en un render del original y apuntar a **puerta ≈ 1.8 m** (héroe 1.65 m). Casa común: ×12.3 → 10.5 × 7.0 × 12.2 m (`--front +X`). Casa carreta: ×7.9 → 7.9 × 7.3 × 4.7 m (`--front +Z --fix-light-spots`; la puerta está en una plataforma a ~1 m con escalones, ruedas en el suelo).
 3. Escena en `scenes/props/<nombre>.tscn`: raíz `StaticBody3D` con `scripts/props/model_prop.gd` (`ModelProp`, `@tool`: aplica `material` como override a todas las mallas, e `instance_params` (Dictionary) como `instance uniform` por instancia), instancia del `.glb`, y colisión con cajas simples (paredes, sin aleros).
-4. Material: `ShaderMaterial` con `shaders/prop_hd2d.gdshader` → `brightness`, `saturation`, `contrast`, `tint`, `roughness`, `specular` (ajustes en espacio perceptual). Casa común y casa carreta (mismos valores para que combinen): 1.12 / 1.2 / 1.06 / tinte (1, 0.96, 0.9) / 0.9 / 0.25. Más de ~1.25 de brillo con 1.3 de saturación quema los techos.
+4. Material: `ShaderMaterial` con `shaders/prop_hd2d.gdshader` → `brightness`, `saturation`, `contrast`, `tint`, `hue_shift` (giro de tono en fracción de vuelta, + = rojo→amarillo; rotación YIQ), `roughness`, `specular` (ajustes en espacio perceptual). Casa común y casa carreta (mismos valores para que combinen): 1.12 / 1.2 / 1.06 / tinte (1, 0.96, 0.9) / 0.9 / 0.25. Más de ~1.25 de brillo con 1.3 de saturación quema los techos.
    - Vegetación: `shaders/foliage_hd2d.gdshader` (mismo ajuste de color y dither por el include común) + viento solo en la copa (vertex shader: `canopy_start/full`, `wind_strength` 0.03, `wind_speed`, `wind_direction` en ejes del MUNDO, `leaf_flutter`; fase distinta por árbol; también mueve la sombra) + tono por árbol con `instance_params`: `hue_variation` (-1 más rojo … +1 más naranja; **acerca** el tono a `hue_red`/`hue_orange` por el camino más corto, no lo rota: rotar volvía violetas los rosados) y `canopy_saturation`.
    - Colisión de árboles: solo un cilindro delgado en el tronco (el héroe pasa bajo la copa) + `CameraOccluder` cilíndrico en la copa.
 6. **Varios árboles**: rotación Y aleatoria, escala 0.8–1.2 y `hue_variation`/`canopy_saturation` distintos por instancia, escritos en el `.tscn` (deterministas, editables). Rendimiento medido con 10 árboles (RTX 3060 Ti, 1600×900, vsync off): +0.4–0.5 ms/frame (254 → 231 FPS); cada árbol se dibuja también en las pasadas de sombra (4 cascadas del sol + omnis de faroles), por eso suben draw calls/triángulos más que las caras del modelo. No hace falta MultiMesh hasta decenas de árboles (y se perdería fader/colisión por árbol).
 5. **Proxy de oclusión**: agregar un hijo `CameraOccluder` (StaticBody3D, grupo `camera_occluder_proxy`, `collision_layer = 8`, `collision_mask = 0`) con una caja que cubra todo el volumen visible (techo incluido). Sin él, solo la colisión de paredes dispara el desvanecido y un techo alto puede tapar al héroe sin detectarse.
+
+## Pack del pueblo (assets/town_pack → sprites, suelos, catálogo)
+
+```bash
+python tools/build_town_pack.py            # sprites + escenas de modelos + suelos + catálogo (o: sprites|models|floors|catalog)
+"/c/Users/daniel/Downloads/GODOT/Godot_v4.7.2-stable_win64_console.exe" --headless --path . --import
+```
+- **Escala de sprites por categoría, no única**: el pack dibuja los objetos pequeños enormes respecto a los edificios (con la escala de las puertas, ~0.033 m/px, una vasija mediría 2 m). Cada categoría tiene un sprite de referencia y una altura real (`SPRITE_CATEGORIES`: árbol 5.5 m, arbusto 0.9, flores 0.45, vasija 0.75, silla 1.0, estantería 2.0, farol 3.2, estandarte 3.0, estatua encapuchada 3.4, linterna 1.5…); toda la categoría comparte ese m/px y conserva su tamaño relativo.
+- Sprite3D: billboard Y, nearest, alpha cut (proyecta sombra), shaded, pivote en la base (offset desde el bbox opaco), colisión de cilindro opcional (`Collision`), `CameraOccluder` en árboles, `OmniLight3D` cálida sin sombras en faroles (el sprite está en el plano de la luz). Fondo blanco: ninguno traía fondo; solo se quitan píxeles blanquecinos sueltos conectados al borde/transparencia (halo del recorte).
+- Golpeables: `arbusto.tscn` y `vasija.tscn` usan `HittableProp.visual_variants` (arbusto_* / vasija_01..13); `visual_variant = -1` elige por posición, o fijar un índice.
+- Suelos (`assets/textures/suelos/`): se recorta la cara superior del tile (sin bordes redondeados ni cara lateral) y se hace repetible mezclando una copia desplazada media vuelta solo en una franja junto a los bordes. 1 repetición = ancho_px × 0.03 m (~3 m). `agua` (X e Y) y `orilla_agua` (franja césped→piedras→agua, solo X) salen de `orilla_agua.png`. Los tiles son chicos: en áreas grandes se nota la repetición.
+- `scenes/catalogo_assets.tscn` (generado, jugable con WASD): edificios 3D, objetos 3D, vegetación, mercado, luces/decoración, golpeables (variantes) y muestras de suelo, con un héroe de escala por fila y etiquetas.
 
 ## Desvanecido de oclusión (cámara)
 

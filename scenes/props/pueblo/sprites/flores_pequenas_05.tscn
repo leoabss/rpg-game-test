@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/pueblo/flores_pequenas_05.png" id="1_tex"]
+
+[node name="FloresPequenas05" type="Node3D"]
+
+[node name="Sprite" type="Sprite3D" parent="."]
+offset = Vector2(-1.5, 16.5)
+pixel_size = 0.0122
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("1_tex")

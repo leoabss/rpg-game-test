@@ -1,0 +1,44 @@
+{
+  "source": "assets/models/_source/pueblo/carreta.glb",
+  "output": "assets/models/pueblo/carreta.glb",
+  "texture": "assets/models/pueblo/carreta_albedo.png",
+  "faces_in": 11581,
+  "faces_out": 8514,
+  "scale": 10.0,
+  "front_was": "+X",
+  "ground_parts_removed": 61,
+  "size_godot_m": [
+    3.157,
+    1.5,
+    1.817
+  ],
+  "size_godot_m_note": "[ancho X, alto Y, profundidad Z]",
+  "walls_footprint_godot": {
+    "center": [
+      0.0,
+      0.0,
+      -0.0
+    ],
+    "size_xz": [
+      3.157,
+      1.817
+    ]
+  },
+  "textures": [
+    {
+      "original": [
+        1024,
+        1024
+      ],
+      "final": [
+        1024,
+        1024
+      ],
+      "auto_levels_gain": 3.4,
+      "light_spots_fixed": {
+        "spots": 1,
+        "pixels": 421
+      }
+    }
+  ]
+}

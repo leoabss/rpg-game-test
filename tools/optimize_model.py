@@ -18,6 +18,17 @@ Opciones:
                     alrededor. Solo manchas de menos de --spot-max-area px, así que
                     superficies claras grandes (paredes encaladas) no se tocan. Opt-in.
   --spot-max-area N Área máxima (px) de una mancha a rellenar. Default 600.
+  --remove-ground   Elimina "suelos" que TRELLIS a veces genera: partes sueltas planas
+                    en la base que cubren casi toda la huella (>=85% en X e Y). Sin
+                    esto el modelo queda diminuto sobre una losa y la escala/pivote fallan.
+  --auto-levels     Aclara texturas oscuras: lleva el percentil 97 de luminancia a
+                    --auto-levels-target (default 0.42 = nivel de casa_comun/casa_carreta,
+                    así el mismo ajuste de material da el mismo look). Solo aclara;
+                    ganancia máx. x12 (TRELLIS a veces hornea texturas casi negras).
+  --auto-levels-target T
+  --preview DIR     Guarda 4 vistas con textura (frente/derecha/atrás/izquierda, ya
+                    rotado y escalado) en DIR/<nombre>_<vista>.png, e imprime los
+                    metros por píxel para medir puertas.
   --pivot MODO      bbox (default): centro XY de la caja. trunk: centro XY de los
                     vértices más bajos (3% inferior de la altura) = pie del tronco;
                     para árboles con tronco inclinado.
@@ -64,12 +75,16 @@ def parse_args():
         raise SystemExit(__doc__)
     opts = {"in": argv[0], "out": argv[1], "max_faces": 20000, "max_tex": 2048,
             "scale": None, "height": None, "front": "+Z", "keep_metallic": False,
-            "fix_spots": False, "spot_max_area": 600, "pivot": "bbox"}
+            "fix_spots": False, "spot_max_area": 600, "pivot": "bbox",
+            "remove_ground": False, "preview": None, "auto_levels": False,
+            "auto_levels_target": 0.42}
     i = 2
     while i < len(argv):
         a = argv[i]
-        if a in ("--keep-metallic", "--fix-light-spots"):
-            opts["keep_metallic" if a == "--keep-metallic" else "fix_spots"] = True
+        flags = {"--keep-metallic": "keep_metallic", "--fix-light-spots": "fix_spots",
+                 "--remove-ground": "remove_ground", "--auto-levels": "auto_levels"}
+        if a in flags:
+            opts[flags[a]] = True
             i += 1
             continue
         val = argv[i + 1]
@@ -83,6 +98,8 @@ def parse_args():
         elif a == "--height": opts["height"] = float(val)
         elif a == "--front": opts["front"] = val.upper()
         elif a == "--pivot": opts["pivot"] = val.lower()
+        elif a == "--preview": opts["preview"] = val
+        elif a == "--auto-levels-target": opts["auto_levels_target"] = float(val)
         else: raise SystemExit(f"Opción desconocida: {a}")
         i += 2
     if opts["pivot"] not in ("bbox", "trunk"):
@@ -152,6 +169,109 @@ def fix_light_spots(img, max_area, min_value=150 / 255, max_sat=45 / 255):
     return spots, filled
 
 
+def _loose_parts(bm):
+    bm.verts.ensure_lookup_table()
+    seen, parts = set(), []
+    for v0 in bm.verts:
+        if v0.index in seen:
+            continue
+        comp, stack = [], [v0]
+        seen.add(v0.index)
+        while stack:
+            a = stack.pop()
+            comp.append(a)
+            for e in a.link_edges:
+                b = e.other_vert(a)
+                if b.index not in seen:
+                    seen.add(b.index)
+                    stack.append(b)
+        parts.append(comp)
+    return parts
+
+
+def _extent(verts):
+    xs = [p.co.x for p in verts]
+    ys = [p.co.y for p in verts]
+    zs = [p.co.z for p in verts]
+    return min(xs), max(xs), min(ys), max(ys), min(zs), max(zs)
+
+
+def remove_ground_parts(obj):
+    """Borra el "suelo" que TRELLIS a veces genera bajo el modelo:
+    1) partes sueltas planas en la base que cubren >=85% de la huella;
+    2) partes que quedan enteras en la franja de la base (10% inferior) y se salen
+       del núcleo del modelo (bbox de lo que está por encima de esa franja)."""
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    removed = 0
+    for rule in (1, 2):
+        x0, x1, y0, y1, zmin, zmax = _extent(bm.verts)
+        height = zmax - zmin
+        core = [v for v in bm.verts if v.co.z > zmin + 0.12 * height]
+        cx0, cx1, cy0, cy1, _, _ = _extent(core) if core else (x0, x1, y0, y1, 0, 0)
+        mx, my = 0.08 * (cx1 - cx0), 0.08 * (cy1 - cy0)
+        doomed = []
+        for comp in _loose_parts(bm):
+            px0, px1, py0, py1, pz0, pz1 = _extent(comp)
+            if rule == 1:
+                bad = ((pz1 - pz0) < 0.12 * height and (pz0 - zmin) < 0.12 * height
+                       and (px1 - px0) >= 0.85 * (x1 - x0) and (py1 - py0) >= 0.85 * (y1 - y0))
+            else:
+                outside = px0 < cx0 - mx or px1 > cx1 + mx or py0 < cy0 - my or py1 > cy1 + my
+                bad = pz1 < zmin + 0.10 * height and outside
+            if bad:
+                doomed.extend(comp)
+                removed += 1
+        if doomed:
+            bmesh.ops.delete(bm, geom=doomed, context="VERTS")
+    bm.to_mesh(obj.data)
+    bm.free()
+    obj.data.update()
+    return removed
+
+
+def auto_levels(img, target=0.42, max_gain=12.0):
+    """Aclara texturas muy oscuras: escala el color para que el percentil 97 de la
+    luminancia (en sRGB) llegue a `target`. Solo aclara. Devuelve la ganancia."""
+    import numpy as np
+    w, h = img.size
+    px = np.array(img.pixels[:], dtype=np.float32).reshape(h, w, 4)
+    rgb = px[..., :3]
+    luma = rgb @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+    p97 = float(np.percentile(luma, 97))
+    gain = min(max(target / max(p97, 1e-4), 1.0), max_gain)
+    if gain > 1.01:
+        px[..., :3] = np.clip(rgb * gain, 0.0, 1.0)
+        img.pixels[:] = px.ravel()
+    return round(gain, 2)
+
+
+def render_preview(obj, out_dir, name, res=512):
+    os.makedirs(out_dir, exist_ok=True)
+    sc = bpy.context.scene
+    sc.render.engine = "BLENDER_WORKBENCH"
+    sc.display.shading.light = "FLAT"
+    sc.display.shading.color_type = "TEXTURE"
+    sc.render.resolution_x = sc.render.resolution_y = res
+    if sc.world is None:
+        sc.world = bpy.data.worlds.new("preview")
+    mn, mx = world_bbox(obj)
+    size = max(mx.x - mn.x, mx.y - mn.y, mx.z - mn.z) * 1.1
+    cam = bpy.data.objects.new("preview_cam", bpy.data.cameras.new("preview_cam"))
+    sc.collection.objects.link(cam)
+    sc.camera = cam
+    cam.data.type = "ORTHO"
+    cam.data.ortho_scale = size
+    c = (mn + mx) / 2
+    for view, d in {"frente": (0, -1, 0), "derecha": (1, 0, 0), "atras": (0, 1, 0), "izquierda": (-1, 0, 0)}.items():
+        cam.location = c + Vector(d) * (size * 3)
+        cam.rotation_euler = (c - cam.location).to_track_quat("-Z", "Y").to_euler()
+        sc.render.filepath = os.path.join(out_dir, f"{name}_{view}.png")
+        bpy.ops.render.render(write_still=True)
+    bpy.data.objects.remove(cam, do_unlink=True)
+    print(f"PREVIEW {name}: {size / res:.5f} m/px (ortho {size:.3f} m en {res} px), base del modelo en y_px={res / 2 + (c.z - mn.z) / (size / res):.0f}")
+
+
 def world_bbox(obj):
     pts = [obj.matrix_world @ v.co for v in obj.data.vertices]
     mn = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
@@ -189,6 +309,8 @@ def main():
     for ob in list(bpy.context.scene.objects):
         if ob != obj:
             bpy.data.objects.remove(ob, do_unlink=True)
+
+    ground_removed = remove_ground_parts(obj) if o["remove_ground"] else 0
 
     # Rotar frente -> +Z de Godot y escalar.
     rot = Matrix.Rotation(math.radians(FRONT_TO_ROT_Z[o["front"]]), 4, "Z")
@@ -244,11 +366,16 @@ def main():
                     img.unpack(method="REMOVE")  # pasa a usar filepath_raw
                     img.filepath_raw = os.path.abspath(tex_path)
                 info = {"original": [w0, h0], "final": list(img.size)}
+                if o["auto_levels"]:
+                    info["auto_levels_gain"] = auto_levels(img, o["auto_levels_target"])
                 if o["fix_spots"]:
                     spots, filled = fix_light_spots(img, o["spot_max_area"])
                     info["light_spots_fixed"] = {"spots": spots, "pixels": filled}
                 img.save()
                 tex_info.append(info)
+
+    if o["preview"]:
+        render_preview(obj, o["preview"], os.path.basename(base))
 
     # Exportar GLB sin imágenes (la textura va aparte con su propio import).
     bpy.ops.object.select_all(action="DESELECT")
@@ -271,7 +398,7 @@ def main():
     report = {
         "source": o["in"], "output": o["out"], "texture": tex_path,
         "faces_in": faces_in, "faces_out": faces_out, "scale": round(scale, 4),
-        "front_was": o["front"],
+        "front_was": o["front"], "ground_parts_removed": ground_removed,
         "size_godot_m": [round(mx.x - mn.x, 3), round(h, 3), round(mx.y - mn.y, 3)],
         "size_godot_m_note": "[ancho X, alto Y, profundidad Z]",
         "walls_footprint_godot": {

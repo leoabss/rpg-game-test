@@ -1,0 +1,40 @@
+{
+  "source": "assets/models/_source/pueblo/casa_piedra_techo_azul.glb",
+  "output": "assets/models/pueblo/casa_piedra_techo_azul.glb",
+  "texture": "assets/models/pueblo/casa_piedra_techo_azul_albedo.png",
+  "faces_in": 12268,
+  "faces_out": 10328,
+  "scale": 19.5,
+  "front_was": "+Z",
+  "ground_parts_removed": 8,
+  "size_godot_m": [
+    7.538,
+    6.281,
+    4.472
+  ],
+  "size_godot_m_note": "[ancho X, alto Y, profundidad Z]",
+  "walls_footprint_godot": {
+    "center": [
+      -0.024,
+      0.0,
+      -0.015
+    ],
+    "size_xz": [
+      7.308,
+      4.387
+    ]
+  },
+  "textures": [
+    {
+      "original": [
+        1024,
+        1024
+      ],
+      "final": [
+        1024,
+        1024
+      ],
+      "auto_levels_gain": 1.68
+    }
+  ]
+}

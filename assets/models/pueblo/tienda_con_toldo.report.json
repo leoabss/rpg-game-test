@@ -1,0 +1,40 @@
+{
+  "source": "assets/models/_source/pueblo/tienda_con_toldo.glb",
+  "output": "assets/models/pueblo/tienda_con_toldo.glb",
+  "texture": "assets/models/pueblo/tienda_con_toldo_albedo.png",
+  "faces_in": 10802,
+  "faces_out": 7955,
+  "scale": 19.2,
+  "front_was": "+X",
+  "ground_parts_removed": 30,
+  "size_godot_m": [
+    4.696,
+    4.927,
+    4.732
+  ],
+  "size_godot_m_note": "[ancho X, alto Y, profundidad Z]",
+  "walls_footprint_godot": {
+    "center": [
+      0.01,
+      0.0,
+      -0.008
+    ],
+    "size_xz": [
+      4.676,
+      4.706
+    ]
+  },
+  "textures": [
+    {
+      "original": [
+        1024,
+        1024
+      ],
+      "final": [
+        1024,
+        1024
+      ],
+      "auto_levels_gain": 1.48
+    }
+  ]
+}

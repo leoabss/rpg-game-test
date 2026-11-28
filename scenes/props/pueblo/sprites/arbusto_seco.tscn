@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/pueblo/arbusto_seco.png" id="1_tex"]
+
+[node name="ArbustoSeco" type="Node3D"]
+
+[node name="Sprite" type="Sprite3D" parent="."]
+offset = Vector2(-0.5, 22.5)
+pixel_size = 0.0191
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("1_tex")

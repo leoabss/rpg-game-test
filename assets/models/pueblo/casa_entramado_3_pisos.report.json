@@ -1,0 +1,40 @@
+{
+  "source": "assets/models/_source/pueblo/casa_entramado_3_pisos.glb",
+  "output": "assets/models/pueblo/casa_entramado_3_pisos.glb",
+  "texture": "assets/models/pueblo/casa_entramado_3_pisos_albedo.png",
+  "faces_in": 15600,
+  "faces_out": 13444,
+  "scale": 23.8,
+  "front_was": "-Z",
+  "ground_parts_removed": 17,
+  "size_godot_m": [
+    9.19,
+    9.89,
+    8.798
+  ],
+  "size_godot_m_note": "[ancho X, alto Y, profundidad Z]",
+  "walls_footprint_godot": {
+    "center": [
+      0.0,
+      0.0,
+      -0.04
+    ],
+    "size_xz": [
+      9.19,
+      8.717
+    ]
+  },
+  "textures": [
+    {
+      "original": [
+        1024,
+        1024
+      ],
+      "final": [
+        1024,
+        1024
+      ],
+      "auto_levels_gain": 1.63
+    }
+  ]
+}

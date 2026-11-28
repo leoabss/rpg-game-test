@@ -1,0 +1,40 @@
+{
+  "source": "assets/models/_source/pueblo/puesto_mercado_azul.glb",
+  "output": "assets/models/pueblo/puesto_mercado_azul.glb",
+  "texture": "assets/models/pueblo/puesto_mercado_azul_albedo.png",
+  "faces_in": 11209,
+  "faces_out": 8526,
+  "scale": 15.4,
+  "front_was": "+Z",
+  "ground_parts_removed": 2,
+  "size_godot_m": [
+    2.576,
+    2.595,
+    1.707
+  ],
+  "size_godot_m_note": "[ancho X, alto Y, profundidad Z]",
+  "walls_footprint_godot": {
+    "center": [
+      0.014,
+      0.0,
+      0.016
+    ],
+    "size_xz": [
+      2.241,
+      1.557
+    ]
+  },
+  "textures": [
+    {
+      "original": [
+        1024,
+        1024
+      ],
+      "final": [
+        1024,
+        1024
+      ],
+      "auto_levels_gain": 1.38
+    }
+  ]
+}

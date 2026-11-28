@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/pueblo/farol_04.png" id="1_tex"]
+
+[sub_resource type="CylinderShape3D" id="Shape"]
+height = 3.0
+radius = 0.15
+
+[node name="Farol04" type="Node3D"]
+
+[node name="Sprite" type="Sprite3D" parent="."]
+offset = Vector2(0, 50.5)
+pixel_size = 0.0299
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("1_tex")
+
+[node name="Collision" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("Shape")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.72, 0.2)
+light_color = Color(1, 0.6, 0.27, 1)
+light_energy = 2.5
+light_volumetric_fog_energy = 1.5
+omni_range = 7.0
+omni_attenuation = 1.4

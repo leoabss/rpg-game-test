@@ -5,6 +5,19 @@
 [ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="3_hurt"]
 [ext_resource type="PackedScene" path="res://scenes/props/pickup_moneda.tscn" id="4_coin"]
 [ext_resource type="PackedScene" path="res://scenes/props/pickup_corazon.tscn" id="5_heart"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/vasija_01.tscn" id="v0"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/vasija_02.tscn" id="v1"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/vasija_03.tscn" id="v2"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/vasija_04.tscn" id="v3"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/vasija_05.tscn" id="v4"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/vasija_06.tscn" id="v5"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/vasija_07.tscn" id="v6"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/vasija_08.tscn" id="v7"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/vasija_09.tscn" id="v8"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/vasija_10.tscn" id="v9"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/vasija_11.tscn" id="v10"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/vasija_12.tscn" id="v11"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/vasija_13.tscn" id="v12"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_clay"]
 albedo_color = Color(0.74, 0.42, 0.22, 1)
@@ -46,6 +59,7 @@ size = Vector3(0.18, 0.04, 0.14)
 [node name="Vasija" type="StaticBody3D"]
 collision_mask = 0
 script = ExtResource("1_prop")
+visual_variants = Array[PackedScene]([ExtResource("v0"), ExtResource("v1"), ExtResource("v2"), ExtResource("v3"), ExtResource("v4"), ExtResource("v5"), ExtResource("v6"), ExtResource("v7"), ExtResource("v8"), ExtResource("v9"), ExtResource("v10"), ExtResource("v11"), ExtResource("v12")])
 knockback_distance = 0.1
 drop_chance = 0.6
 drop_scenes = Array[PackedScene]([ExtResource("4_coin"), ExtResource("5_heart")])

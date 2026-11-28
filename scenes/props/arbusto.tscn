@@ -3,6 +3,11 @@
 [ext_resource type="Script" path="res://scripts/props/hittable_prop.gd" id="1_prop"]
 [ext_resource type="Script" path="res://scripts/combat/health.gd" id="2_health"]
 [ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="3_hurt"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/arbusto.tscn" id="v0"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/arbusto_alto.tscn" id="v1"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/arbusto_bajo.tscn" id="v2"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/arbusto_pequeno.tscn" id="v3"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/arbusto_seco.tscn" id="v4"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_leaf"]
 albedo_color = Color(0.33, 0.55, 0.2, 1)
@@ -41,6 +46,7 @@ size = Vector3(0.24, 0.03, 0.16)
 [node name="Arbusto" type="StaticBody3D"]
 collision_mask = 0
 script = ExtResource("1_prop")
+visual_variants = Array[PackedScene]([ExtResource("v0"), ExtResource("v1"), ExtResource("v2"), ExtResource("v3"), ExtResource("v4")])
 knockback_distance = 0.08
 break_sound = &"bush"
 respawn_time = 10.0

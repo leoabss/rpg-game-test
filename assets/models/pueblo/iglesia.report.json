@@ -1,0 +1,40 @@
+{
+  "source": "assets/models/_source/pueblo/iglesia.glb",
+  "output": "assets/models/pueblo/iglesia.glb",
+  "texture": "assets/models/pueblo/iglesia_albedo.png",
+  "faces_in": 87458,
+  "faces_out": 19600,
+  "scale": 16.5,
+  "front_was": "-Z",
+  "ground_parts_removed": 0,
+  "size_godot_m": [
+    15.18,
+    16.61,
+    16.492
+  ],
+  "size_godot_m_note": "[ancho X, alto Y, profundidad Z]",
+  "walls_footprint_godot": {
+    "center": [
+      0.002,
+      0.0,
+      0.006
+    ],
+    "size_xz": [
+      15.18,
+      16.492
+    ]
+  },
+  "textures": [
+    {
+      "original": [
+        1024,
+        1024
+      ],
+      "final": [
+        1024,
+        1024
+      ],
+      "auto_levels_gain": 1.83
+    }
+  ]
+}

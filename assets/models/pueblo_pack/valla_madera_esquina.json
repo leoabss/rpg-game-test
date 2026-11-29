@@ -1,0 +1,11 @@
+{
+ "name": "valla_madera_esquina",
+ "kind": "esquina",
+ "type": "tablas",
+ "length_m": 1.0,
+ "height_m": 1.05,
+ "thickness_m": 0.18,
+ "post_w": 0.18,
+ "fill": "panel",
+ "faces": 7
+}

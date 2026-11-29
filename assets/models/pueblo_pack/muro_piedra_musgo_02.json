@@ -1,0 +1,11 @@
+{
+ "name": "muro_piedra_musgo_02",
+ "kind": "tramo",
+ "type": "piedra",
+ "length_m": 4.0,
+ "height_m": 1.4,
+ "thickness_m": 0.5,
+ "post_w": 0.5,
+ "fill": "solid",
+ "faces": 15
+}

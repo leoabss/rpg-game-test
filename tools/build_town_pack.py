@@ -411,6 +411,18 @@ def label(sc, parent, name, text, x, y, z, size=32, color="Color(1, 0.96, 0.85, 
         f'text = "{text}"\nfont_size = {size}\noutline_size = {max(6, size // 5)}\n')
 
 
+def load_modular_pieces():
+    d = os.path.join(ROOT, "assets", "models", "pueblo_pack")
+    if not os.path.isdir(d):
+        return {}
+    out = {}
+    for f in sorted(os.listdir(d)):
+        if f.endswith(".json"):
+            info = json.load(open(os.path.join(d, f), encoding="utf-8"))
+            out[info["name"]] = info
+    return out
+
+
 def build_catalog(sprites, models, floors):
     sc = Scene()
     env = sc.res("Environment", "res://resources/hd2d_environment.tres")
@@ -420,8 +432,8 @@ def build_catalog(sprites, models, floors):
     vig = sc.res("PackedScene", "res://scenes/ui/vignette.tscn")
     hero_frames = sc.res("SpriteFrames", "res://resources/hero_frames.tres")
     grass = sc.res("Material", "res://assets/textures/suelos/suelo_cesped_02.tres")
-    sc.sub.append('[sub_resource type="PlaneMesh" id="Ground_mesh"]\nmaterial = ExtResource("%s")\nsize = Vector2(170, 130)\n' % grass)
-    sc.sub.append('[sub_resource type="BoxShape3D" id="Ground_shape"]\nsize = Vector3(170, 1, 130)\n')
+    sc.sub.append('[sub_resource type="PlaneMesh" id="Ground_mesh"]\nmaterial = ExtResource("%s")\nsize = Vector2(170, 160)\n' % grass)
+    sc.sub.append('[sub_resource type="BoxShape3D" id="Ground_shape"]\nsize = Vector3(170, 1, 160)\n')
     sc.sub.append('[sub_resource type="PlaneMesh" id="Swatch"]\nsize = Vector2(4, 4)\n')
     sc.nodes.append('[node name="CatalogoAssets" type="Node3D"]\n')
     sc.nodes.append(f'[node name="WorldEnvironment" type="WorldEnvironment" parent="."]\nenvironment = ExtResource("{env}")\n')
@@ -432,8 +444,8 @@ def build_catalog(sprites, models, floors):
     sc.nodes.append(f'[node name="Lighting" type="Node" parent="." node_paths=PackedStringArray("sun", "world_environment")]\n'
                     f'script = ExtResource("{light_script}")\nsun = NodePath("../Sun")\nworld_environment = NodePath("../WorldEnvironment")\n')
     sc.nodes.append('[node name="Ground" type="StaticBody3D" parent="."]\n')
-    sc.nodes.append('[node name="Mesh" type="MeshInstance3D" parent="Ground"]\ntransform = %s\nmesh = SubResource("Ground_mesh")\n' % T(0, 0, 32))
-    sc.nodes.append('[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]\ntransform = %s\nshape = SubResource("Ground_shape")\n' % T(0, -0.5, 32))
+    sc.nodes.append('[node name="Mesh" type="MeshInstance3D" parent="Ground"]\ntransform = %s\nmesh = SubResource("Ground_mesh")\n' % T(0, 0, 45))
+    sc.nodes.append('[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]\ntransform = %s\nshape = SubResource("Ground_shape")\n' % T(0, -0.5, 45))
 
     def hero_marker(parent, x, z):
         sc.nodes.append(f'[node name="HeroeEscala" type="AnimatedSprite3D" parent="{parent}"]\ntransform = {T(x, 0, z)}\n'
@@ -444,15 +456,24 @@ def build_catalog(sprites, models, floors):
     def row(title, z, items, gap):
         node = pascal(title.split(" ")[0].lower())
         sc.nodes.append(f'[node name="{node}" type="Node3D" parent="."]\ntransform = {T(0, 0, z)}\n')
-        total = sum(w for _, _, w, _, _ in items) + gap * (len(items) - 1) + 3.0
+        total = sum(it[2] for it in items) + gap * (len(items) - 1) + 3.0
         x = -total / 2
         label(sc, node, "Titulo", title, x - 2.0, 2.5, 0, 64)
         hero_marker(node, x, 0.8)
         x += 3.0
-        for i, (scene_path, lbl, w, props, depth) in enumerate(items):
+        for i, it in enumerate(items):
+            # (escena, etiqueta, ancho, props, fondo[, desplazamiento_pivote, extras])
+            # Piezas modulares: pivote en un extremo -> desplazamiento -L/2; extras =
+            # [(escena, x_local)] (p.ej. el pilar de cierre en x = L).
+            scene_path, lbl, w, props, depth = it[:5]
+            x_off = it[5] if len(it) > 5 else 0.0
+            extras = it[6] if len(it) > 6 else []
             res = sc.res("PackedScene", scene_path)
             cx = x + w / 2
-            sc.nodes.append(f'[node name="Item{i:02d}" parent="{node}" instance=ExtResource("{res}")]\ntransform = {T(cx, 0, 0)}\n{props}')
+            sc.nodes.append(f'[node name="Item{i:02d}" parent="{node}" instance=ExtResource("{res}")]\ntransform = {T(cx + x_off, 0, 0)}\n{props}')
+            for j, (ex_scene, ex_x) in enumerate(extras):
+                ex_res = sc.res("PackedScene", ex_scene)
+                sc.nodes.append(f'[node name="Item{i:02d}Extra{j}" parent="{node}" instance=ExtResource("{ex_res}")]\ntransform = {T(cx + x_off + ex_x, 0, 0)}\n')
             label(sc, node, f"Label{i:02d}", lbl, cx, 0.02, depth / 2 + 0.6, 16)
             x += w + gap
 
@@ -482,6 +503,39 @@ def build_catalog(sprites, models, floors):
     hit += [("res://scenes/props/caja.tscn", "caja", 1.0, "", 1.0), ("res://scenes/props/muneco_entrenamiento.tscn", "muñeco", 1.2, "", 1.0)]
     row("Golpeables (Fase 5)", 56, hit, 0.8)
 
+    # Piezas modulares (tools/build_modular_pieces.py): cada tramo con su pilar de cierre.
+    pack = load_modular_pieces()
+    if pack:
+        closer = {"piedra": "pilar_muro_01", "piedra_baja": "pilar_muro_02", "reja": "pilar_muro_03",
+                  "porton": "pilar_muro_01", "barrera": "pilar_muro_01", "tierra": "pilar_muro_01"}
+        mod = []
+        for n, info in pack.items():
+            L = info["length_m"]
+            scene = "res://scenes/props/pueblo/%s.tscn" % n
+            if info["kind"] == "pilar":
+                mod.append((scene, n, max(info["thickness_m"], 1.2), "", 1.0))
+                continue
+            extras = []
+            if info["kind"] == "tramo" and info["type"] in closer:
+                extras = [("res://scenes/props/pueblo/%s.tscn" % closer[info["type"]], L)]
+            mod.append((scene, n, L + 0.8, "", 1.0, -L / 2, extras))
+        row("Muros y vallas modulares (cada tramo + pilar de cierre)", 78, mod, 1.2)
+        # Tiradas encadenadas: tramos en x = 0, L, 2L... + un pilar al final.
+        runs = [("muro_piedra_musgo_01", 3, "pilar_muro_01"), ("muro_piedra", 2, "pilar_muro_02"),
+                ("valla_estacas_larga", 3, None), ("valla_madera_baja", 3, None), ("pared_tierra_02", 2, "pilar_muro_01")]
+        chain = []
+        for n, count, end in runs:
+            L = pack[n]["length_m"]
+            extras = [("res://scenes/props/pueblo/%s.tscn" % n, k * L) for k in range(1, count)]
+            if end:
+                extras.append(("res://scenes/props/pueblo/%s.tscn" % end, count * L))
+            chain.append(("res://scenes/props/pueblo/%s.tscn" % n, "%s x%d" % (n, count), L * count + 0.8, "", 1.0, -L * count / 2, extras))
+        # Reja + portón + reja, todos de 4 m, cerrado con pilar.
+        chain.append(("res://scenes/props/pueblo/reja_hierro_larga.tscn", "reja + portón + reja", 12.8, "", 1.0, -6.0,
+                      [("res://scenes/props/pueblo/porton_hierro.tscn", 4.0), ("res://scenes/props/pueblo/reja_hierro_larga.tscn", 8.0),
+                       ("res://scenes/props/pueblo/pilar_muro_03.tscn", 12.0)]))
+        row("Tiradas encadenadas (modularidad)", 90, chain, 3.0)
+
     # Muestras de suelo.
     node = "Suelos"
     sc.nodes.append(f'[node name="{node}" type="Node3D" parent="."]\ntransform = {T(0, 0, 66)}\n')
@@ -495,7 +549,7 @@ def build_catalog(sprites, models, floors):
                         f'mesh = SubResource("Swatch")\nmaterial_override = ExtResource("{mat}")\n')
         label(sc, node, f"Label{i:02d}", k, x, 0.04, 2.6, 16)
 
-    sc.nodes.append(f'[node name="Player" parent="." instance=ExtResource("{player}")]\ntransform = {T(0, 0, 74)}\n')
+    sc.nodes.append(f'[node name="Player" parent="." instance=ExtResource("{player}")]\ntransform = {T(0, 0, 100)}\n')
     sc.nodes.append(f'[node name="OctopathCamera" parent="." node_paths=PackedStringArray("target") instance=ExtResource("{cam}")]\ntarget = NodePath("../Player")\n')
     sc.nodes.append(f'[node name="Vignette" parent="." instance=ExtResource("{vig}")]\n')
     out = os.path.join(ROOT, "scenes", "catalogo_assets.tscn")
@@ -509,12 +563,20 @@ def main():
     sprites = models = floors = None
     if what in ("all", "sprites", "catalog"):
         sprites = build_sprites() if what != "catalog" else json.load(open(os.path.join(SPRITE_SCENES, "_sprites.json"), encoding="utf-8"))
-    if what in ("all", "models", "catalog"):
+    if what in ("all", "models"):
         print("modelos 3D:")
         models = build_models()
-    if what in ("all", "floors", "catalog"):
+    elif what == "catalog":
+        models = {}
+        for n in MODELS_3D:
+            rep = json.load(open(os.path.join(MODELS_DIR, n + ".report.json"), encoding="utf-8"))
+            w, h, d = rep["size_godot_m"]
+            models[n] = {"width_m": w, "height_m": h, "depth_m": d}
+    if what in ("all", "floors"):
         print("suelos:")
         floors = build_floors()
+    elif what == "catalog":
+        floors = {n: None for n in FLOORS}  # el catálogo solo necesita los nombres; no reescribir assets
     if what in ("all", "catalog"):
         build_catalog(sprites, models, floors)
 

@@ -1,0 +1,11 @@
+{
+ "name": "valla_estacas_media",
+ "kind": "tramo",
+ "type": "estacas",
+ "length_m": 1.0,
+ "height_m": 1.2,
+ "thickness_m": 0.12,
+ "post_w": 0.14,
+ "fill": "panel",
+ "faces": 1
+}

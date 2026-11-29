@@ -87,25 +87,51 @@
 [ext_resource type="PackedScene" path="res://scenes/props/vasija.tscn" id="85_r"]
 [ext_resource type="PackedScene" path="res://scenes/props/caja.tscn" id="86_r"]
 [ext_resource type="PackedScene" path="res://scenes/props/muneco_entrenamiento.tscn" id="87_r"]
-[ext_resource type="Material" path="res://assets/textures/suelos/suelo_adoquin_01.tres" id="88_r"]
-[ext_resource type="Material" path="res://assets/textures/suelos/suelo_adoquin_02.tres" id="89_r"]
-[ext_resource type="Material" path="res://assets/textures/suelos/suelo_adoquin_03.tres" id="90_r"]
-[ext_resource type="Material" path="res://assets/textures/suelos/suelo_adoquin_con_cesped.tres" id="91_r"]
-[ext_resource type="Material" path="res://assets/textures/suelos/suelo_arena.tres" id="92_r"]
-[ext_resource type="Material" path="res://assets/textures/suelos/suelo_cesped_01.tres" id="93_r"]
-[ext_resource type="Material" path="res://assets/textures/suelos/suelo_cesped_03.tres" id="94_r"]
-[ext_resource type="Material" path="res://assets/textures/suelos/suelo_tierra_01.tres" id="95_r"]
-[ext_resource type="Material" path="res://assets/textures/suelos/suelo_tierra_02.tres" id="96_r"]
-[ext_resource type="Material" path="res://assets/textures/suelos/suelo_tierra_borde_piedra.tres" id="97_r"]
-[ext_resource type="Material" path="res://assets/textures/suelos/agua.tres" id="98_r"]
-[ext_resource type="Material" path="res://assets/textures/suelos/orilla_agua.tres" id="99_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/columna_piedra.tscn" id="88_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/muro_piedra.tscn" id="89_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/pilar_muro_01.tscn" id="90_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/muro_piedra_bajo.tscn" id="91_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/pilar_muro_02.tscn" id="92_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/muro_piedra_corto.tscn" id="93_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/muro_piedra_largo.tscn" id="94_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/muro_piedra_musgo_01.tscn" id="95_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/muro_piedra_musgo_02.tscn" id="96_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/muro_piedra_musgo_03.tscn" id="97_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/pared_tierra_01.tscn" id="98_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/pared_tierra_02.tscn" id="99_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/pilar_muro_03.tscn" id="100_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/porton_hierro.tscn" id="101_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/porton_madera_barrera.tscn" id="102_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/reja_hierro_con_pilares.tscn" id="103_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/reja_hierro_corta.tscn" id="104_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/reja_hierro_larga.tscn" id="105_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/segmento_muro_piedra_01.tscn" id="106_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/segmento_muro_piedra_02.tscn" id="107_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/valla_estacas_corta.tscn" id="108_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/valla_estacas_larga.tscn" id="109_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/valla_estacas_media.tscn" id="110_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/valla_madera_baja.tscn" id="111_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/valla_madera_con_enredadera.tscn" id="112_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/valla_madera_esquina.tscn" id="113_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/suelo_adoquin_01.tres" id="114_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/suelo_adoquin_02.tres" id="115_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/suelo_adoquin_03.tres" id="116_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/suelo_adoquin_con_cesped.tres" id="117_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/suelo_arena.tres" id="118_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/suelo_cesped_01.tres" id="119_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/suelo_cesped_03.tres" id="120_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/suelo_tierra_01.tres" id="121_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/suelo_tierra_02.tres" id="122_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/suelo_tierra_borde_piedra.tres" id="123_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/agua.tres" id="124_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/orilla_agua.tres" id="125_r"]
 
 [sub_resource type="PlaneMesh" id="Ground_mesh"]
 material = ExtResource("7_r")
-size = Vector2(170, 130)
+size = Vector2(170, 160)
 
 [sub_resource type="BoxShape3D" id="Ground_shape"]
-size = Vector3(170, 1, 130)
+size = Vector3(170, 1, 160)
 
 [sub_resource type="PlaneMesh" id="Swatch"]
 size = Vector2(4, 4)
@@ -133,11 +159,11 @@ world_environment = NodePath("../WorldEnvironment")
 [node name="Ground" type="StaticBody3D" parent="."]
 
 [node name="Mesh" type="MeshInstance3D" parent="Ground"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 32)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 45)
 mesh = SubResource("Ground_mesh")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 32)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 45)
 shape = SubResource("Ground_shape")
 
 [node name="Edificios" type="Node3D" parent="."]
@@ -1598,6 +1624,616 @@ text = "muñeco"
 font_size = 16
 outline_size = 6
 
+[node name="Muros" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 78)
+
+[node name="Titulo" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.2, 2.5, 0)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "Muros y vallas modulares (cada tramo + pilar de cierre)"
+font_size = 64
+outline_size = 12
+
+[node name="HeroeEscala" type="AnimatedSprite3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.2, 0, 0.8)
+offset = Vector2(0, 23)
+pixel_size = 0.0359
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("6_r")
+animation = &"idle_down"
+
+[node name="HeroeEscalaLabel" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.2, 0.02, 1.7)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(0.7, 0.9, 1, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "Héroe 1.65 m"
+font_size = 18
+outline_size = 6
+
+[node name="Item00" parent="Muros" instance=ExtResource("88_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.6, 0, 0)
+
+[node name="Label00" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.6, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "columna_piedra"
+font_size = 16
+outline_size = 6
+
+[node name="Item01" parent="Muros" instance=ExtResource("89_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.4, 0, 0)
+
+[node name="Item01Extra0" parent="Muros" instance=ExtResource("90_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.4, 0, 0)
+
+[node name="Label01" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.4, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "muro_piedra"
+font_size = 16
+outline_size = 6
+
+[node name="Item02" parent="Muros" instance=ExtResource("91_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.4, 0, 0)
+
+[node name="Item02Extra0" parent="Muros" instance=ExtResource("92_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.4, 0, 0)
+
+[node name="Label02" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "muro_piedra_bajo"
+font_size = 16
+outline_size = 6
+
+[node name="Item03" parent="Muros" instance=ExtResource("93_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.4, 0, 0)
+
+[node name="Item03Extra0" parent="Muros" instance=ExtResource("90_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.4, 0, 0)
+
+[node name="Label03" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.4, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "muro_piedra_corto"
+font_size = 16
+outline_size = 6
+
+[node name="Item04" parent="Muros" instance=ExtResource("94_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.4, 0, 0)
+
+[node name="Item04Extra0" parent="Muros" instance=ExtResource("90_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.4, 0, 0)
+
+[node name="Label04" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.4, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "muro_piedra_largo"
+font_size = 16
+outline_size = 6
+
+[node name="Item05" parent="Muros" instance=ExtResource("95_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.4, 0, 0)
+
+[node name="Item05Extra0" parent="Muros" instance=ExtResource("90_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.4, 0, 0)
+
+[node name="Label05" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.4, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "muro_piedra_musgo_01"
+font_size = 16
+outline_size = 6
+
+[node name="Item06" parent="Muros" instance=ExtResource("96_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.4, 0, 0)
+
+[node name="Item06Extra0" parent="Muros" instance=ExtResource("90_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.4, 0, 0)
+
+[node name="Label06" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.4, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "muro_piedra_musgo_02"
+font_size = 16
+outline_size = 6
+
+[node name="Item07" parent="Muros" instance=ExtResource("97_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.4, 0, 0)
+
+[node name="Item07Extra0" parent="Muros" instance=ExtResource("90_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.4, 0, 0)
+
+[node name="Label07" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.4, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "muro_piedra_musgo_03"
+font_size = 16
+outline_size = 6
+
+[node name="Item08" parent="Muros" instance=ExtResource("98_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.4, 0, 0)
+
+[node name="Item08Extra0" parent="Muros" instance=ExtResource("90_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.4, 0, 0)
+
+[node name="Label08" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.4, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "pared_tierra_01"
+font_size = 16
+outline_size = 6
+
+[node name="Item09" parent="Muros" instance=ExtResource("99_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 0, 0)
+
+[node name="Item09Extra0" parent="Muros" instance=ExtResource("90_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, 0)
+
+[node name="Label09" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "pared_tierra_02"
+font_size = 16
+outline_size = 6
+
+[node name="Item10" parent="Muros" instance=ExtResource("90_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, 0)
+
+[node name="Label10" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "pilar_muro_01"
+font_size = 16
+outline_size = 6
+
+[node name="Item11" parent="Muros" instance=ExtResource("92_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, 0)
+
+[node name="Label11" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "pilar_muro_02"
+font_size = 16
+outline_size = 6
+
+[node name="Item12" parent="Muros" instance=ExtResource("100_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, 0)
+
+[node name="Label12" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "pilar_muro_03"
+font_size = 16
+outline_size = 6
+
+[node name="Item13" parent="Muros" instance=ExtResource("101_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0, 0)
+
+[node name="Item13Extra0" parent="Muros" instance=ExtResource("90_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, 0)
+
+[node name="Label13" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "porton_hierro"
+font_size = 16
+outline_size = 6
+
+[node name="Item14" parent="Muros" instance=ExtResource("102_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 0, 0)
+
+[node name="Item14Extra0" parent="Muros" instance=ExtResource("90_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.8, 0, 0)
+
+[node name="Label14" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "porton_madera_barrera"
+font_size = 16
+outline_size = 6
+
+[node name="Item15" parent="Muros" instance=ExtResource("103_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.8, 0, 0)
+
+[node name="Item15Extra0" parent="Muros" instance=ExtResource("100_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.8, 0, 0)
+
+[node name="Label15" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.8, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "reja_hierro_con_pilares"
+font_size = 16
+outline_size = 6
+
+[node name="Item16" parent="Muros" instance=ExtResource("104_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.8, 0, 0)
+
+[node name="Item16Extra0" parent="Muros" instance=ExtResource("100_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 0, 0)
+
+[node name="Label16" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.3, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "reja_hierro_corta"
+font_size = 16
+outline_size = 6
+
+[node name="Item17" parent="Muros" instance=ExtResource("105_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.8, 0, 0)
+
+[node name="Item17Extra0" parent="Muros" instance=ExtResource("100_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.8, 0, 0)
+
+[node name="Label17" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "reja_hierro_larga"
+font_size = 16
+outline_size = 6
+
+[node name="Item18" parent="Muros" instance=ExtResource("106_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 0, 0)
+
+[node name="Item18Extra0" parent="Muros" instance=ExtResource("90_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.8, 0, 0)
+
+[node name="Label18" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.3, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "segmento_muro_piedra_01"
+font_size = 16
+outline_size = 6
+
+[node name="Item19" parent="Muros" instance=ExtResource("107_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.8, 0, 0)
+
+[node name="Item19Extra0" parent="Muros" instance=ExtResource("90_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 0, 0)
+
+[node name="Label19" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.3, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "segmento_muro_piedra_02"
+font_size = 16
+outline_size = 6
+
+[node name="Item20" parent="Muros" instance=ExtResource("108_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.8, 0, 0)
+
+[node name="Label20" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.3, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "valla_estacas_corta"
+font_size = 16
+outline_size = 6
+
+[node name="Item21" parent="Muros" instance=ExtResource("109_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.8, 0, 0)
+
+[node name="Label21" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.8, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "valla_estacas_larga"
+font_size = 16
+outline_size = 6
+
+[node name="Item22" parent="Muros" instance=ExtResource("110_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.8, 0, 0)
+
+[node name="Label22" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.3, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "valla_estacas_media"
+font_size = 16
+outline_size = 6
+
+[node name="Item23" parent="Muros" instance=ExtResource("111_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.8, 0, 0)
+
+[node name="Label23" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.8, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "valla_madera_baja"
+font_size = 16
+outline_size = 6
+
+[node name="Item24" parent="Muros" instance=ExtResource("112_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.8, 0, 0)
+
+[node name="Label24" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.8, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "valla_madera_con_enredadera"
+font_size = 16
+outline_size = 6
+
+[node name="Item25" parent="Muros" instance=ExtResource("113_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.8, 0, 0)
+
+[node name="Label25" type="Label3D" parent="Muros"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.3, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "valla_madera_esquina"
+font_size = 16
+outline_size = 6
+
+[node name="Tiradas" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 90)
+
+[node name="Titulo" type="Label3D" parent="Tiradas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.4, 2.5, 0)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "Tiradas encadenadas (modularidad)"
+font_size = 64
+outline_size = 12
+
+[node name="HeroeEscala" type="AnimatedSprite3D" parent="Tiradas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.4, 0, 0.8)
+offset = Vector2(0, 23)
+pixel_size = 0.0359
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("6_r")
+animation = &"idle_down"
+
+[node name="HeroeEscalaLabel" type="Label3D" parent="Tiradas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.4, 0.02, 1.7)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(0.7, 0.9, 1, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "Héroe 1.65 m"
+font_size = 18
+outline_size = 6
+
+[node name="Item00" parent="Tiradas" instance=ExtResource("95_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, 0)
+
+[node name="Item00Extra0" parent="Tiradas" instance=ExtResource("95_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 0)
+
+[node name="Item00Extra1" parent="Tiradas" instance=ExtResource("95_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, 0)
+
+[node name="Item00Extra2" parent="Tiradas" instance=ExtResource("90_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 0)
+
+[node name="Label00" type="Label3D" parent="Tiradas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "muro_piedra_musgo_01 x3"
+font_size = 16
+outline_size = 6
+
+[node name="Item01" parent="Tiradas" instance=ExtResource("89_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.2, 0, 0)
+
+[node name="Item01Extra0" parent="Tiradas" instance=ExtResource("89_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.2, 0, 0)
+
+[node name="Item01Extra1" parent="Tiradas" instance=ExtResource("92_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 0, 0)
+
+[node name="Label01" type="Label3D" parent="Tiradas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.2, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "muro_piedra x2"
+font_size = 16
+outline_size = 6
+
+[node name="Item02" parent="Tiradas" instance=ExtResource("109_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0, 0)
+
+[node name="Item02Extra0" parent="Tiradas" instance=ExtResource("109_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, 0)
+
+[node name="Item02Extra1" parent="Tiradas" instance=ExtResource("109_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, 0)
+
+[node name="Label02" type="Label3D" parent="Tiradas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "valla_estacas_larga x3"
+font_size = 16
+outline_size = 6
+
+[node name="Item03" parent="Tiradas" instance=ExtResource("111_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 0)
+
+[node name="Item03Extra0" parent="Tiradas" instance=ExtResource("111_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 0)
+
+[node name="Item03Extra1" parent="Tiradas" instance=ExtResource("111_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 0, 0)
+
+[node name="Label03" type="Label3D" parent="Tiradas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "valla_madera_baja x3"
+font_size = 16
+outline_size = 6
+
+[node name="Item04" parent="Tiradas" instance=ExtResource("99_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 0, 0)
+
+[node name="Item04Extra0" parent="Tiradas" instance=ExtResource("99_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.2, 0, 0)
+
+[node name="Item04Extra1" parent="Tiradas" instance=ExtResource("90_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.2, 0, 0)
+
+[node name="Label04" type="Label3D" parent="Tiradas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.2, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "pared_tierra_02 x2"
+font_size = 16
+outline_size = 6
+
+[node name="Item05" parent="Tiradas" instance=ExtResource("105_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 0)
+
+[node name="Item05Extra0" parent="Tiradas" instance=ExtResource("101_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, 0)
+
+[node name="Item05Extra1" parent="Tiradas" instance=ExtResource("105_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0, 0)
+
+[node name="Item05Extra2" parent="Tiradas" instance=ExtResource("100_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 0, 0)
+
+[node name="Label05" type="Label3D" parent="Tiradas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 0.02, 1.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "reja + portón + reja"
+font_size = 16
+outline_size = 6
+
 [node name="Suelos" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 66)
 
@@ -1615,7 +2251,7 @@ outline_size = 12
 [node name="Muestra00" type="MeshInstance3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.6, 0.02, 0)
 mesh = SubResource("Swatch")
-material_override = ExtResource("88_r")
+material_override = ExtResource("114_r")
 
 [node name="Label00" type="Label3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.6, 0.04, 2.6)
@@ -1631,7 +2267,7 @@ outline_size = 6
 [node name="Muestra01" type="MeshInstance3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.02, 0)
 mesh = SubResource("Swatch")
-material_override = ExtResource("89_r")
+material_override = ExtResource("115_r")
 
 [node name="Label01" type="Label3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.04, 2.6)
@@ -1647,7 +2283,7 @@ outline_size = 6
 [node name="Muestra02" type="MeshInstance3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.4, 0.02, 0)
 mesh = SubResource("Swatch")
-material_override = ExtResource("90_r")
+material_override = ExtResource("116_r")
 
 [node name="Label02" type="Label3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.4, 0.04, 2.6)
@@ -1663,7 +2299,7 @@ outline_size = 6
 [node name="Muestra03" type="MeshInstance3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.8, 0.02, 0)
 mesh = SubResource("Swatch")
-material_override = ExtResource("91_r")
+material_override = ExtResource("117_r")
 
 [node name="Label03" type="Label3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.8, 0.04, 2.6)
@@ -1679,7 +2315,7 @@ outline_size = 6
 [node name="Muestra04" type="MeshInstance3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0.02, 0)
 mesh = SubResource("Swatch")
-material_override = ExtResource("92_r")
+material_override = ExtResource("118_r")
 
 [node name="Label04" type="Label3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0.04, 2.6)
@@ -1695,7 +2331,7 @@ outline_size = 6
 [node name="Muestra05" type="MeshInstance3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0.02, 0)
 mesh = SubResource("Swatch")
-material_override = ExtResource("93_r")
+material_override = ExtResource("119_r")
 
 [node name="Label05" type="Label3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0.04, 2.6)
@@ -1727,7 +2363,7 @@ outline_size = 6
 [node name="Muestra07" type="MeshInstance3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.02, 0)
 mesh = SubResource("Swatch")
-material_override = ExtResource("94_r")
+material_override = ExtResource("120_r")
 
 [node name="Label07" type="Label3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.04, 2.6)
@@ -1743,7 +2379,7 @@ outline_size = 6
 [node name="Muestra08" type="MeshInstance3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0.02, 0)
 mesh = SubResource("Swatch")
-material_override = ExtResource("95_r")
+material_override = ExtResource("121_r")
 
 [node name="Label08" type="Label3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0.04, 2.6)
@@ -1759,7 +2395,7 @@ outline_size = 6
 [node name="Muestra09" type="MeshInstance3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 0.02, 0)
 mesh = SubResource("Swatch")
-material_override = ExtResource("96_r")
+material_override = ExtResource("122_r")
 
 [node name="Label09" type="Label3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 0.04, 2.6)
@@ -1775,7 +2411,7 @@ outline_size = 6
 [node name="Muestra10" type="MeshInstance3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 0.02, 0)
 mesh = SubResource("Swatch")
-material_override = ExtResource("97_r")
+material_override = ExtResource("123_r")
 
 [node name="Label10" type="Label3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 0.04, 2.6)
@@ -1791,7 +2427,7 @@ outline_size = 6
 [node name="Muestra11" type="MeshInstance3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0.02, 0)
 mesh = SubResource("Swatch")
-material_override = ExtResource("98_r")
+material_override = ExtResource("124_r")
 
 [node name="Label11" type="Label3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0.04, 2.6)
@@ -1807,7 +2443,7 @@ outline_size = 6
 [node name="Muestra12" type="MeshInstance3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.6, 0.02, 0)
 mesh = SubResource("Swatch")
-material_override = ExtResource("99_r")
+material_override = ExtResource("125_r")
 
 [node name="Label12" type="Label3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.6, 0.04, 2.6)
@@ -1821,7 +2457,7 @@ font_size = 16
 outline_size = 6
 
 [node name="Player" parent="." instance=ExtResource("3_r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 74)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 100)
 
 [node name="OctopathCamera" parent="." node_paths=PackedStringArray("target") instance=ExtResource("4_r")]
 target = NodePath("../Player")

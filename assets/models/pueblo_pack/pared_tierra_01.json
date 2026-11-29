@@ -1,0 +1,11 @@
+{
+ "name": "pared_tierra_01",
+ "kind": "tramo",
+ "type": "tierra",
+ "length_m": 2.0,
+ "height_m": 1.8,
+ "thickness_m": 0.5,
+ "post_w": 0.4,
+ "fill": "solid",
+ "faces": 5
+}

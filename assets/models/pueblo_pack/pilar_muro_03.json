@@ -1,0 +1,11 @@
+{
+ "name": "pilar_muro_03",
+ "kind": "pilar",
+ "type": "piedra",
+ "length_m": 0.0,
+ "height_m": 1.4,
+ "thickness_m": 0.5,
+ "post_w": 0.5,
+ "fill": "solid",
+ "faces": 5
+}

@@ -1,0 +1,11 @@
+{
+ "name": "valla_madera_baja",
+ "kind": "tramo",
+ "type": "tablas",
+ "length_m": 2.0,
+ "height_m": 1.05,
+ "thickness_m": 0.18,
+ "post_w": 0.18,
+ "fill": "panel",
+ "faces": 6
+}

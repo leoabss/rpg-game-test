@@ -1,0 +1,11 @@
+{
+ "name": "segmento_muro_piedra_01",
+ "kind": "tramo",
+ "type": "piedra",
+ "length_m": 1.0,
+ "height_m": 1.3,
+ "thickness_m": 0.45,
+ "post_w": 0.5,
+ "fill": "solid",
+ "faces": 5
+}

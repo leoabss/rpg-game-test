@@ -1,0 +1,11 @@
+{
+ "name": "muro_piedra_bajo",
+ "kind": "tramo",
+ "type": "piedra_baja",
+ "length_m": 1.0,
+ "height_m": 1.0,
+ "thickness_m": 0.4,
+ "post_w": 0.4,
+ "fill": "panel",
+ "faces": 6
+}

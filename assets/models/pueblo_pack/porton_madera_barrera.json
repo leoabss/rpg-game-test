@@ -1,0 +1,11 @@
+{
+ "name": "porton_madera_barrera",
+ "kind": "tramo",
+ "type": "barrera",
+ "length_m": 4.0,
+ "height_m": 1.6,
+ "thickness_m": 0.6,
+ "post_w": 0.6,
+ "fill": "panel",
+ "faces": 6
+}

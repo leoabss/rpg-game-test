@@ -45,11 +45,12 @@ scripts/                 GDScript, espejando la estructura de scenes/ (player/, 
 shaders/                 .gdshader (vignette, prop_hd2d, foliage_hd2d) + includes/hd2d_prop_common.gdshaderinc
 resources/               Recursos compartidos (.tres): hd2d_environment.tres, hero_frames.tres (generado)
 tests/                   Tests con input simulado (correr con -s)
-tools/                   Scripts de línea de comandos (build_sprite_frames.gd, optimize_model.py para Blender, build_town_pack.py)
+tools/                   Scripts de línea de comandos (build_sprite_frames.gd, optimize_model.py y build_modular_pieces.py para Blender, build_town_pack.py)
 assets/sprites/<pj>/     Exports de PixelLab tal cual (metadata.json + PNGs) + sprite_import.json
 assets/sprites/pueblo/   PNG del town_pack procesados (sin halo blanco) para los Sprite3D
 assets/town_pack/        Pack original de PNG (fuente; tiene .gdignore). _indice.png + _lista.txt
 assets/models/<grupo>/   Modelos optimizados (.glb + _albedo.png + .report.json), generados por optimize_model.py
+assets/models/pueblo_pack/ Piezas modulares (muros, vallas, rejas, portones) generadas por build_modular_pieces.py: .glb + .json de medidas; texturas extraídas por Godot
 assets/models/_source/   Originales (TRELLIS, etc.) tal cual; tiene .gdignore (Godot no los importa)
 assets/textures/suelos/  Suelos repetibles (PNG + StandardMaterial3D .tres, UV triplanar en mundo)
 ```
@@ -151,6 +152,20 @@ python tools/build_town_pack.py            # sprites + escenas de modelos + suel
 - Golpeables: `arbusto.tscn` y `vasija.tscn` usan `HittableProp.visual_variants` (arbusto_* / vasija_01..13); `visual_variant = -1` elige por posición, o fijar un índice.
 - Suelos (`assets/textures/suelos/`): se recorta la cara superior del tile (sin bordes redondeados ni cara lateral) y se hace repetible mezclando una copia desplazada media vuelta solo en una franja junto a los bordes. 1 repetición = ancho_px × 0.03 m (~3 m). `agua` (X e Y) y `orilla_agua` (franja césped→piedras→agua, solo X) salen de `orilla_agua.png`. Los tiles son chicos: en áreas grandes se nota la repetición.
 - `scenes/catalogo_assets.tscn` (generado, jugable con WASD): edificios 3D, objetos 3D, vegetación, mercado, luces/decoración, golpeables (variantes) y muestras de suelo, con un héroe de escala por fila y etiquetas.
+
+## Piezas modulares (muros, vallas, rejas, portones)
+
+```bash
+"/c/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup --python tools/build_modular_pieces.py -- [--only muro_piedra,porton_hierro] [--preview DIR]
+python tools/build_town_pack.py catalog     # añade/actualiza sus filas en el catálogo (no reescribe assets)
+```
+- Modeladas por código en Blender a partir de los PNG de `assets/town_pack/` (referencia y textura; los PNG no se tocan, se embeben en el GLB). Low-poly: 1–20 caras por pieza.
+- **Convención**: tramo de L m (1, 2, 4 o 6) en +X, **pivote en el centro de su poste inicial**, en el suelo, centrado en z=0. Incluye el poste inicial y los intermedios (en múltiplos de 0.5 m), **no el final**: se encadenan en x = 0, L, 2L… sin huecos ni postes dobles, y la tirada se cierra con un pilar suelto (`pilar_muro_*`, pivote centrado) en x = n·L. `valla_madera_esquina`: poste en el origen + lados hacia +X y hacia −Z.
+- Alturas/grosores **estándar por tipo** (`TYPES`: piedra 1.0 m con pilares 1.4 × 0.5, tierra 1.8, estacas 1.2, tablas 0.9, reja 1.45/1.7, portón 2.2/2.4, barrera 1.25/1.6), no por PNG (el pack no tiene escala única): piezas del mismo tipo empalman a la misma altura; la textura se estira.
+- Relleno `solid` (caja: muros de piedra/tierra) o `panel` (plano con alpha recortado, double-sided: rejas, portones, vallas de tablas/estacas, muro bajo de celosía). Postes = cajas. Cada cara usa su recorte del PNG; la franja superior del recorte (profundidad × 0.5, porque el pack está en 3/4 a ~30°) va a la **tapa** y el resto al frente (si no, la tapa se ve dos veces).
+- Postes por pieza en `PIECES` (rangos de píxeles; la detección automática por alpha confunde trozos de piedra y el arco del portón con postes). Postes intermedios con ancho/alto proporcionales al PNG (remates finos).
+- Material importado: alpha scissor 0.5, filtro nearest, cull back (macizo) / disabled (panel). Escena: `StaticBody3D` + GLB + caja de colisión (L × H × grosor); 26/26 frenan al héroe.
+- Catálogo: fila de piezas (cada tramo + su pilar de cierre) y fila de tiradas encadenadas.
 
 ## Desvanecido de oclusión (cámara)
 

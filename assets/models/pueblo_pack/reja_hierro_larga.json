@@ -1,0 +1,11 @@
+{
+ "name": "reja_hierro_larga",
+ "kind": "tramo",
+ "type": "reja",
+ "length_m": 4.0,
+ "height_m": 1.7,
+ "thickness_m": 0.5,
+ "post_w": 0.5,
+ "fill": "panel",
+ "faces": 6
+}

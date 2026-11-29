@@ -1,0 +1,11 @@
+{
+ "name": "porton_hierro",
+ "kind": "tramo",
+ "type": "porton",
+ "length_m": 4.0,
+ "height_m": 2.4,
+ "thickness_m": 0.6,
+ "post_w": 0.6,
+ "fill": "panel",
+ "faces": 6
+}

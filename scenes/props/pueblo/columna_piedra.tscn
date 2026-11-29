@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/pueblo_pack/columna_piedra.glb" id="1_model"]
+
+[sub_resource type="BoxShape3D" id="Box"]
+size = Vector3(1.200, 1.600, 1.200)
+
+[node name="ColumnaPiedra" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.800, 0.000)
+shape = SubResource("Box")

@@ -7,7 +7,13 @@
 //     vec3 c = hd2d_adjust_srgb(texture(albedo_texture, UV).rgb);   // sRGB ajustado
 //     ALBEDO = hd2d_to_albedo(c);
 
+// Con `#define HD2D_PIXEL_ART` antes del include, la textura se filtra nearest
+// (piezas modulares pixel art: muros, acantilado, escaleras...).
+#ifdef HD2D_PIXEL_ART
+uniform sampler2D albedo_texture : source_color, filter_nearest_mipmap_anisotropic, repeat_enable;
+#else
 uniform sampler2D albedo_texture : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+#endif
 // Multiplicador de brillo (1 = sin cambio).
 uniform float brightness : hint_range(0.0, 3.0) = 1.0;
 // 0 = gris, 1 = original, >1 = más saturado.

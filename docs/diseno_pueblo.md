@@ -1,4 +1,4 @@
-# Pueblo principal — diseño (Fase 3B, paso 1: estructura)
+# Pueblo principal — diseño (Fase 3B: paso 1 estructura, paso 2 muros y vallas)
 
 Escena: `scenes/pueblo_principal.tscn` (escena principal del proyecto: **F5** la abre).
 Generada por `tools/build_pueblo_principal.py` a partir de las tablas de su cabecera
@@ -30,12 +30,13 @@ hacia el **norte**, −Z). Por eso:
 
 ![Plano cenital (captura desde arriba, rotulada)](capturas/pueblo_cenital_plano.png)
 
-Esquema a escala (1 cuadro = 10 m; amarillo = frente/puerta):
+Esquema a escala (1 cuadro = 10 m; flechas amarillas = frente/puerta; líneas: gris =
+muro de piedra, negro = verja de hierro, marrón = vallas de madera, amarillo grueso = portón):
 
 ![Plano esquemático](capturas/pueblo_plano_esquema.png)
 
-Ejes: X = este, Z = sur, Y = arriba, 1 u = 1 m. Límite caminable a nivel del suelo:
-x −48…60, z −21…24 (≈ 108 × 45 m) + terraza de la iglesia (28 × 28 m a +2 m).
+Ejes: X = este, Z = sur, Y = arriba, 1 u = 1 m. Muro del pueblo (eje): x −47…60,
+z −21…24 (≈ 107 × 45 m) + terraza de la iglesia (28 × 28 m a +2 m).
 
 ## Zonas
 
@@ -53,11 +54,62 @@ x −48…60, z −21…24 (≈ 108 × 45 m) + terraza de la iglesia (28 × 28 m
 | Puente de madera | z 12 | — | Une el camino sur con la orilla este. |
 | Barrio del arroyo (este) | x 35…60 | tierra | Calle este (z −5…0) y calle de la orilla (x 35…39). **Casa común** (44, −14) y **casa carreta** (54.5, −12), mirando al sur. |
 | Camino sur | x −34…60, z 10…14 (4 m) | tierra | Afueras: une el mirador, la plaza (enlace de 8 m) y el puente de madera. |
-| Mirador | x −31…−25, z 2.5…8.5 | césped | Plataforma de dos niveles (+1 m / +2 m) con escaleras desde el camino sur: rincón con vista sobre la Calle Mayor. |
-| Bordes | resto | césped | Margen para vegetación y muros (pasos siguientes). |
+| Mirador | x −31…−25, z 2.5…8.5 | césped | Plataforma de dos niveles (+1 m / +2 m) con escaleras desde el camino sur: rincón con vista sobre la Calle Mayor. Pretil de piedra bajo. |
+| Huerto oeste | x −26…−14, z 16…22 | tierra | Valla de estacas; entrada por un hueco con jambas de piedra desde el camino sur y portón de madera (cerrado) al oeste. Vacío. |
+| Huerto este | x 42…54, z 2…8 | tierra | Valla de tablas (con y sin enredadera); entrada por un hueco desde la calle este. Vacío. |
+| Patios traseros | | césped | Casa de piedra (tablas, x 21.5…29.5, entrada desde el camino sur), tienda (estacas, detrás), casa entramado grande y casa 3 pisos (estacas, al costado, contra el muro). |
+| Jardín de la iglesia | terraza, z −47…−44 | césped | Detrás de la iglesia, cerrado por una verja con **portón de hierro**: rincón cerrado para una misión futura. |
+| Bordes | resto | césped | Margen para vegetación (paso siguiente). |
 
 Desniveles: suelo 0 m · mirador 1 m y 2 m · terraza de la iglesia 2 m (acantilado
 `borde_cesped_acantilado` en sus cuatro lados, 28 tramos de 4 m).
+
+## Muros, vallas, rejas y portones (paso 2)
+
+Todo está en la tabla `FENCES` de `tools/build_pueblo_principal.py` (256 piezas
+generadas). Cada tirada es una polilínea con un tipo (`WALL_KINDS`):
+
+| Tipo | Piezas | Dónde |
+|---|---|---|
+| `piedra` | `muro_piedra`, `muro_piedra_musgo_01/02/03` (4 m) + `pilar_muro_01/02` | **Muro del pueblo** en todo el perímetro. El **castillo es la puerta**: el muro entra en sus dos costados (a z −10) y su portón da a la plaza de la puerta. Huecos solo donde pasa el arroyo (norte y sur). |
+| `reja` | `reja_hierro_larga`, `reja_hierro_con_pilares` (4 m), `reja_hierro_corta` (1 m) + `pilar_muro_03` | **Pretil de la terraza de la iglesia** (todo el borde, con hueco de 6 m en la escalinata) y verja del jardín de la iglesia con `porton_hierro` en el eje. |
+| `bajo` | `muro_piedra_bajo` (1 m) + `pilar_muro_02` | **Pretil del mirador** en los bordes exteriores de cada nivel (hueco en la escalera). |
+| `estacas` | `valla_estacas_larga` (2 m), `_corta`/`_media` (1 m) | Huerto oeste (+ `porton_madera_barrera`), patios de la tienda, la casa grande y la casa de 3 pisos. |
+| `tablas` | `valla_madera_baja`, `valla_madera_con_enredadera` (2 m) | Huerto este y patio de la casa de piedra. |
+
+Reglas del colocador (`build_fences`):
+
+- **Uniones sin huecos ni postes dobles**: las piezas se encadenan (el poste inicial de
+  cada tramo es el final del anterior). Si el largo no es múltiplo de la pieza, todas
+  se estiran o encogen igual en X (±12 %); si no alcanza, se completa con piezas
+  cortas. En las esquinas, el poste lo pone el tramo que sale.
+- **Pilares** de piedra en los extremos, en las esquinas y cada 8 m en muros y verjas,
+  escalados ×1.12 para envolver el poste del tramo que cae en esa unión (si no, caras
+  coincidentes = z-fighting). Un pilar repetido en el mismo punto se omite. En las
+  vallas de madera solo hay pilares en las entradas (jambas de piedra), que además
+  cierran el extremo sin poste de la tirada.
+- **Variedad**: las variantes se eligen al azar (semilla fija, determinista) sin
+  repetir la misma pieza seguida.
+- **No se usan** `valla_madera_esquina` ni `columna_piedra` (salieron peor).
+- Los **portones tienen colisión** (son entradas cerradas); las entradas caminables
+  son huecos.
+- `check_layout()` avisa si un tramo a nivel del suelo pisa una calle, el frente (3 m)
+  de una puerta, un puente, una escalera o el arroyo. Ahora no hay avisos.
+- Se quitaron los muros invisibles de la terraza y del mirador: los reemplazan la verja
+  y el muro bajo (con su colisión). Quedan los del perímetro, por fuera del muro de
+  piedra, como respaldo.
+
+### Tono de la piedra
+
+Bajo el sol cálido (1, 0.82, 0.6) la piedra gris del pack se veía naranja. El nodo
+`TonoPiedra` (`scripts/levels/piece_tone.gd`, `PieceTone`, @tool) cambia el material
+de las piezas del grupo `tono_piedra` (muros, pilares, verjas, portón de hierro,
+acantilado, escaleras, plataforma y puente de piedra) por `shaders/piece_hd2d.gdshader`
+(textura nearest + alpha scissor + el ajuste de color de `prop_hd2d`): saturación 0.55
+y tinte frío (0.94, 0.96, 1.0). Usa un material por textura. No toca las tapas de
+césped, los edificios ni la madera.
+
+![Tono de la piedra: antes (izq.) y después (der.)](capturas/pueblo_tono_piedra_antes_despues.png)
 
 ## Suelos sin repetición visible
 
@@ -78,20 +130,23 @@ Un solo plano de suelo con `shaders/ground_splat_hd2d.gdshader`:
 - Suelo: dos cajas a cada lado del arroyo; lecho del cauce a −0.7 m.
 - `Terreno/Arroyo/BloqueoAgua`: cajas invisibles sobre el agua con huecos solo bajo
   los puentes (los puentes traen sus paredes laterales).
-- `Limites`: muros invisibles en el perímetro y en los bordes de la terraza (salvo la
-  escalinata) y del mirador (salvo sus escaleras): no hay caídas.
+- `Limites`: muros invisibles en el perímetro, por fuera del muro de piedra. Los bordes
+  de la terraza y del mirador los cierran sus pretiles reales: no hay caídas.
 - Suelo, límites y piezas de terreno (puentes, escaleras, acantilado, plataforma) están
   en el grupo `no_camera_fade`: si no, el fader de cámara desvanecía el puente con el
   héroe encima (sus paredes invisibles cortan los rayos).
 
 ## Verificación
 
-`tests/test_pueblo.gd` (headless, input simulado): vuelta completa por 33 waypoints
-(puerta, plaza, subir a la iglesia y rodearla, bajar, puente de piedra pasando por
-encima del arco, casas del este, puente de madera, tienda, casa de piedra, los dos
-niveles del mirador y vuelta a la puerta) sin atascarse ni bajar de y = 0; y 11
-comprobaciones de bloqueo (agua desde ambas orillas, bordes de terraza y mirador,
-límites N/S/E/O). Resultado: `RESULTADO: OK (0 fallos)`.
+`tests/test_pueblo.gd` (headless, input simulado): vuelta completa por 40 waypoints
+(puerta, plaza, subir a la iglesia y rodearla por el pasillo entre la iglesia y la
+verja del jardín, bajar, puente de piedra pasando por encima del arco, casas del este,
+entrar y salir del huerto este por su hueco, puente de madera, entrar y salir del
+huerto oeste, tienda, casa de piedra, los dos niveles del mirador y vuelta a la
+puerta) sin atascarse ni bajar de y = 0; y 25 comprobaciones de bloqueo: agua (3),
+verja de la terraza (4), portón y verja del jardín (2), muro bajo del mirador (4),
+vallas de huertos y patios + portón de madera (6), muro del pueblo a ambos costados
+del castillo y en N/S/E/O (6). Resultado: `RESULTADO: OK (0 fallos)`.
 
 ## Capturas (cámara del juego)
 
@@ -100,12 +155,13 @@ límites N/S/E/O). Resultado: `RESULTADO: OK (0 fallos)`.
 | Entrada (castillo) ![](capturas/pueblo_entrada.png) | Plaza ![](capturas/pueblo_plaza.png) |
 | Subida a la iglesia ![](capturas/pueblo_subida_iglesia.png) | Atrio de la iglesia ![](capturas/pueblo_atrio_iglesia.png) |
 | Puente de piedra ![](capturas/pueblo_puente_piedra.png) | Puente de madera ![](capturas/pueblo_puente_madera.png) |
-| Mirador ![](capturas/pueblo_mirador.png) | Vista general (cámara alejada: distance 42, pitch 28) ![](capturas/pueblo_general.png) |
+| Mirador (muro bajo) ![](capturas/pueblo_mirador.png) | Vista general (cámara alejada: distance 42, pitch 28) ![](capturas/pueblo_general.png) |
+| Terraza de la iglesia (verja) ![](capturas/pueblo_terraza_iglesia.png) | Huerto oeste (estacas, jambas de piedra) ![](capturas/pueblo_huerto_oeste.png) |
+| Huerto este (tablas) ![](capturas/pueblo_huerto_este.png) | |
 
 ## Pasos siguientes (no incluidos aquí)
 
-1. Muros y vallas: cerco del pueblo, pretil en el borde de la terraza (reemplaza al
-   muro invisible), reja + portón en el atrio.
+1. ~~Muros y vallas~~ (hecho en el paso 2).
 2. Mercado en la mitad sur de la plaza (puestos, mesas, carreta).
 3. Vegetación: árboles en los bordes y detrás de la fila norte, arbustos junto al arroyo.
 4. Decoración y luces: faroles en la Calle Mayor y la escalinata, bancas en el mirador.

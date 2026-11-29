@@ -43,7 +43,7 @@ scenes/
 scripts/                 GDScript, espejando la estructura de scenes/ (player/, camera/, ...)
   combat/                Componentes de daño: hitbox, hurtbox, health, hit_info
   autoload/              GameFeel (hitstop, sacudida, sfx), PlayerStats (monedas, corazones)
-shaders/                 .gdshader (vignette, prop_hd2d, foliage_hd2d, ground_splat_hd2d) + includes/hd2d_prop_common.gdshaderinc
+shaders/                 .gdshader (vignette, prop_hd2d, foliage_hd2d, ground_splat_hd2d, piece_hd2d[_double]) + includes/ (hd2d_prop_common, hd2d_piece)
 resources/               Recursos compartidos (.tres): hd2d_environment.tres, hero_frames.tres (generado)
 tests/                   Tests con input simulado (correr con -s)
 tools/                   Scripts de línea de comandos (build_sprite_frames.gd, optimize_model.py / build_modular_pieces.py / build_terrain_pieces.py / build_furniture_pieces.py para Blender, build_town_pack.py)
@@ -197,7 +197,7 @@ python tools/build_town_pack.py catalog
 
 ## Pueblo principal (`scenes/pueblo_principal.tscn`)
 
-Diseño completo, plano y capturas en `docs/diseno_pueblo.md`. Paso 1 (estructura): terreno, suelos, desniveles, arroyo, puentes y edificios; todavía sin muros, vallas, muebles, mercado, vegetación ni decoración.
+Diseño completo, plano y capturas en `docs/diseno_pueblo.md`. Paso 1 (estructura): terreno, suelos, desniveles, arroyo, puentes y edificios. Paso 2: muros, vallas, rejas y portones. Todavía sin muebles, mercado, vegetación ni decoración.
 
 ```bash
 python tools/build_pueblo_principal.py      # splat map + escena + plano esquemático (docs/capturas/pueblo_plano_esquema.png)
@@ -211,7 +211,9 @@ python tools/build_pueblo_principal.py annotate   # rotula la captura cenital
 - **Suelo**: un plano de 320 m con `shaders/ground_splat_hd2d.gdshader`: splat map (R adoquín, G tierra, B césped, A<0.5 = hueco del cauce, se descarta) + bordes con ruido + 3 variantes por tipo mezcladas con manchas de ruido (`variant_scale`, umbrales por tipo `variant_b/c_threshold`). UV en coordenadas del mundo (tamaño de repetición = px × 0.03 m).
 - **Arroyo**: cauce hundido (agua −0.3, lecho −0.7, orillas de piedra) + `BloqueoAgua` (cajas invisibles con huecos solo bajo los puentes). Puentes: pivote en x0 − 1.
 - **Terraza de la iglesia** (+2 m): relleno (caja + plano con el mismo material) y `borde_cesped_acantilado` en los 4 lados (rot 0/90/−90/180); escalinata = `escalera_piedra_larga_01` + `_02` juntas (6 m).
-- `Limites`: muros invisibles en el perímetro y en los bordes de terraza y mirador (salvo escaleras). Suelo, límites y piezas de terreno en grupo `no_camera_fade` (si no, el fader desvanecía el puente con el héroe encima por sus paredes invisibles).
+- `Limites`: muros invisibles de respaldo solo en el perímetro (por fuera del muro de piedra); terraza y mirador los cierran sus pretiles reales. Suelo, límites y piezas de terreno en grupo `no_camera_fade` (si no, el fader desvanecía el puente con el héroe encima por sus paredes invisibles).
+- **Muros/vallas** (`FENCES` + `WALL_KINDS`, colocados por `build_fences`): cada tirada es una polilínea de `(x, z)` (o `(x, z, "porton_hierro")` = ese tramo es un portón) con tipo `piedra`/`reja`/`bajo`/`estacas`/`tablas` y altura base. Encadena piezas (escala X común ±12 % para cuadrar el largo; si no, piezas cortas), pilares en extremos, esquinas y cada 8 m escalados ×1.12 (envuelven el poste del tramo en esa unión: sin z-fighting), variantes sin repetir seguidas (semilla fija). Una tirada empieza con poste y termina sin él: el extremo libre lo cierra un pilar (`start_pilar`/`end_pilar`; en madera = jambas de piedra de las entradas). Los portones tienen colisión (entradas **cerradas**); las caminables son huecos. No usar `valla_madera_esquina` ni `columna_piedra`. `check_layout()` avisa si un tramo a nivel del suelo pisa calles, frentes de puertas (3 m), puentes, escaleras o el arroyo.
+- **Tono de la piedra**: nodo `TonoPiedra` (`scripts/levels/piece_tone.gd`, `PieceTone`, @tool) cambia en runtime/editor el material importado de las piezas del grupo `tono_piedra` por `shaders/piece_hd2d.gdshader` / `piece_hd2d_double` (cull según el original; textura nearest + alpha scissor + ajuste de color de `hd2d_prop_common` con `#define HD2D_PIXEL_ART`): saturación 0.55, tinte frío. Salta texturas con `suelo_` (tapas de césped); edificios y madera no están en el grupo. `capture_pueblo.gd -- <dir> sin_tono,<vistas>` captura sin el ajuste.
 - `PuntosDeVista` (Marker3D): posiciones de las capturas; `capture_pueblo.gd` las recorre (+ "cenital" ortográfica sin niebla).
 
 ## Desvanecido de oclusión (cámara)

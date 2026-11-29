@@ -37,6 +37,25 @@
 [ext_resource type="PackedScene" path="res://scenes/props/casa_comun.tscn" id="35_r"]
 [ext_resource type="PackedScene" path="res://scenes/props/casa_carreta.tscn" id="36_r"]
 [ext_resource type="PackedScene" path="res://scenes/props/pueblo/pozo_piedra.tscn" id="37_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/muro_piedra_musgo_02.tscn" id="38_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/pilar_muro_01.tscn" id="39_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/muro_piedra_musgo_01.tscn" id="40_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/muro_piedra_musgo_03.tscn" id="41_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/pilar_muro_02.tscn" id="42_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/muro_piedra.tscn" id="43_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/pilar_muro_03.tscn" id="44_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/reja_hierro_larga.tscn" id="45_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/reja_hierro_con_pilares.tscn" id="46_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/reja_hierro_corta.tscn" id="47_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/porton_hierro.tscn" id="48_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/muro_piedra_bajo.tscn" id="49_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/valla_madera_con_enredadera.tscn" id="50_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/valla_madera_baja.tscn" id="51_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/valla_estacas_larga.tscn" id="52_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/valla_estacas_corta.tscn" id="53_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/valla_estacas_media.tscn" id="54_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/porton_madera_barrera.tscn" id="55_r"]
+[ext_resource type="Script" path="res://scripts/levels/piece_tone.gd" id="56_r"]
 
 [sub_resource type="ShaderMaterial" id="GroundMat"]
 render_priority = 0
@@ -90,7 +109,7 @@ size = Vector3(4, 5, 19.2)
 size = Vector3(4, 5, 11.9)
 
 [sub_resource type="BoxShape3D" id="Box6"]
-size = Vector3(4, 5, 12.7)
+size = Vector3(4, 5, 13.2)
 
 [sub_resource type="BoxShape3D" id="Box7"]
 size = Vector3(24, 2, 24)
@@ -100,37 +119,16 @@ material = SubResource("GroundMat")
 size = Vector2(24, 24)
 
 [sub_resource type="BoxShape3D" id="Box8"]
-size = Vector3(1, 9, 47)
+size = Vector3(1, 9, 47.5)
 
 [sub_resource type="BoxShape3D" id="Box9"]
 size = Vector3(110, 9, 1)
 
 [sub_resource type="BoxShape3D" id="Box10"]
-size = Vector3(35, 9, 1)
+size = Vector3(34.5, 9, 1)
 
 [sub_resource type="BoxShape3D" id="Box11"]
-size = Vector3(47, 9, 1)
-
-[sub_resource type="BoxShape3D" id="Box12"]
-size = Vector3(0.5, 4, 28)
-
-[sub_resource type="BoxShape3D" id="Box13"]
-size = Vector3(28, 4, 0.5)
-
-[sub_resource type="BoxShape3D" id="Box14"]
-size = Vector3(11, 4, 0.3)
-
-[sub_resource type="BoxShape3D" id="Box15"]
-size = Vector3(0.3, 4.1, 6)
-
-[sub_resource type="BoxShape3D" id="Box16"]
-size = Vector3(6, 4.1, 0.3)
-
-[sub_resource type="BoxShape3D" id="Box17"]
-size = Vector3(1, 4.1, 0.3)
-
-[sub_resource type="BoxShape3D" id="Box18"]
-size = Vector3(3, 4.1, 0.3)
+size = Vector3(47.5, 9, 1)
 
 [node name="PuebloPrincipal" type="Node3D"]
 
@@ -208,10 +206,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.5, 4.75)
 shape = SubResource("Box5")
 
 [node name="Tramo2" type="CollisionShape3D" parent="Terreno/Arroyo/BloqueoAgua"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.5, 19.65)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.5, 19.9)
 shape = SubResource("Box6")
 
-[node name="PuentePiedra" parent="Terreno" groups=["no_camera_fade"] instance=ExtResource("21_r")]
+[node name="PuentePiedra" parent="Terreno" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("21_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, -2.5)
 
 [node name="PuenteMadera" parent="Terreno" groups=["no_camera_fade"] instance=ExtResource("22_r")]
@@ -229,100 +227,100 @@ shape = SubResource("Box7")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -34)
 mesh = SubResource("TerraceTop")
 
-[node name="AcantiladoFrente0" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoFrente0" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -20)
 
-[node name="AcantiladoFondo0" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoFondo0" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -10, 0, -48)
 
-[node name="AcantiladoFrente1" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoFrente1" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -20)
 
-[node name="AcantiladoFondo1" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoFondo1" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -6, 0, -48)
 
-[node name="AcantiladoFrente2" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoFrente2" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -20)
 
-[node name="AcantiladoFondo2" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoFondo2" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2, 0, -48)
 
-[node name="AcantiladoFrente3" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoFrente3" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -20)
 
-[node name="AcantiladoFondo3" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoFondo3" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2, 0, -48)
 
-[node name="AcantiladoFrente4" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoFrente4" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -20)
 
-[node name="AcantiladoFondo4" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoFondo4" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6, 0, -48)
 
-[node name="AcantiladoFrente5" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoFrente5" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -20)
 
-[node name="AcantiladoFondo5" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoFondo5" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 10, 0, -48)
 
-[node name="AcantiladoFrente6" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoFrente6" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -20)
 
-[node name="AcantiladoFondo6" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoFondo6" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 14, 0, -48)
 
-[node name="AcantiladoEste0" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoEste0" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14, 0, -22)
 
-[node name="AcantiladoOeste0" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoOeste0" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14, 0, -26)
 
-[node name="AcantiladoEste1" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoEste1" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14, 0, -26)
 
-[node name="AcantiladoOeste1" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoOeste1" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14, 0, -30)
 
-[node name="AcantiladoEste2" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoEste2" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14, 0, -30)
 
-[node name="AcantiladoOeste2" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoOeste2" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14, 0, -34)
 
-[node name="AcantiladoEste3" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoEste3" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14, 0, -34)
 
-[node name="AcantiladoOeste3" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoOeste3" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14, 0, -38)
 
-[node name="AcantiladoEste4" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoEste4" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14, 0, -38)
 
-[node name="AcantiladoOeste4" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoOeste4" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14, 0, -42)
 
-[node name="AcantiladoEste5" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoEste5" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14, 0, -42)
 
-[node name="AcantiladoOeste5" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+[node name="AcantiladoOeste5" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("23_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14, 0, -46)
 
-[node name="Escalinata1" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("24_r")]
+[node name="Escalinata1" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("24_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -17)
 
-[node name="Escalinata2" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("25_r")]
+[node name="Escalinata2" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("25_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -17)
 
 [node name="Mirador" type="Node3D" parent="Terreno"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 0, 8.5)
 
-[node name="Plataforma" parent="Terreno/Mirador" groups=["no_camera_fade"] instance=ExtResource("26_r")]
+[node name="Plataforma" parent="Terreno/Mirador" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("26_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="EscaleraNivel1" parent="Terreno/Mirador" groups=["no_camera_fade"] instance=ExtResource("27_r")]
+[node name="EscaleraNivel1" parent="Terreno/Mirador" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("27_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1.5)
 
-[node name="EscaleraNivel2" parent="Terreno/Mirador" groups=["no_camera_fade"] instance=ExtResource("28_r")]
+[node name="EscaleraNivel2" parent="Terreno/Mirador" groups=["no_camera_fade", "tono_piedra"] instance=ExtResource("28_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1, -1)
 
 [node name="Edificios" type="Node3D" parent="."]
@@ -357,64 +355,831 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
 [node name="Limites" type="StaticBody3D" parent="." groups=["no_camera_fade"]]
 
 [node name="Oeste" type="CollisionShape3D" parent="Limites"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.5, 3.5, 1.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, 3.5, 1.75)
 shape = SubResource("Box8")
 
 [node name="Este" type="CollisionShape3D" parent="Limites"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.5, 3.5, 1.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61, 3.5, 1.75)
 shape = SubResource("Box8")
 
 [node name="Sur" type="CollisionShape3D" parent="Limites"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.5, 24.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 3.5, 25)
 shape = SubResource("Box9")
 
 [node name="NorteOeste" type="CollisionShape3D" parent="Limites"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.5, 3.5, -21.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.25, 3.5, -21.5)
 shape = SubResource("Box10")
 
 [node name="NorteEste" type="CollisionShape3D" parent="Limites"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.5, 3.5, -21.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.75, 3.5, -21.5)
 shape = SubResource("Box11")
 
-[node name="TerrazaOeste" type="CollisionShape3D" parent="Limites"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.25, 4, -34)
-shape = SubResource("Box12")
+[node name="Cercas" type="Node3D" parent="."]
 
-[node name="TerrazaEste" type="CollisionShape3D" parent="Limites"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.25, 4, -34)
-shape = SubResource("Box12")
+[node name="MuroOeste" type="Node3D" parent="Cercas"]
 
-[node name="TerrazaFondo" type="CollisionShape3D" parent="Limites"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -48.25)
-shape = SubResource("Box13")
+[node name="P000" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("38_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -43, 0, -10)
 
-[node name="TerrazaFrenteOeste" type="CollisionShape3D" parent="Limites"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 4, -20.15)
-shape = SubResource("Box14")
+[node name="Pilar001" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -47, 0, -10)
 
-[node name="TerrazaFrenteEste" type="CollisionShape3D" parent="Limites"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 4, -20.15)
-shape = SubResource("Box14")
+[node name="P002" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("40_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1.0625, 0, 0, -47, 0, -10)
 
-[node name="MiradorOeste" type="CollisionShape3D" parent="Limites"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.15, 2.95, 5.5)
-shape = SubResource("Box15")
+[node name="P003" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("41_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1.0625, 0, 0, -47, 0, -5.75)
 
-[node name="MiradorNorte" type="CollisionShape3D" parent="Limites"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 2.95, 2.35)
-shape = SubResource("Box16")
+[node name="Pilar004" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -47, 0, -1.5)
 
-[node name="MiradorEste" type="CollisionShape3D" parent="Limites"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.85, 2.95, 5.5)
-shape = SubResource("Box15")
+[node name="P005" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("43_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1.0625, 0, 0, -47, 0, -1.5)
 
-[node name="MiradorFrenteOeste" type="CollisionShape3D" parent="Limites"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.5, 2.95, 8.65)
-shape = SubResource("Box17")
+[node name="P006" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("41_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1.0625, 0, 0, -47, 0, 2.75)
 
-[node name="MiradorFrenteEste" type="CollisionShape3D" parent="Limites"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.5, 2.95, 8.65)
-shape = SubResource("Box18")
+[node name="Pilar007" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -47, 0, 7)
+
+[node name="P008" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("40_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1.0625, 0, 0, -47, 0, 7)
+
+[node name="P009" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("41_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1.0625, 0, 0, -47, 0, 11.25)
+
+[node name="Pilar010" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -47, 0, 15.5)
+
+[node name="P011" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("38_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1.0625, 0, 0, -47, 0, 15.5)
+
+[node name="P012" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("43_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1.0625, 0, 0, -47, 0, 19.75)
+
+[node name="Pilar013" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -47, 0, 24)
+
+[node name="P014" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("40_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47, 0, 24)
+
+[node name="P015" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("38_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 0, 24)
+
+[node name="Pilar016" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -39, 0, 24)
+
+[node name="P017" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("43_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 0, 24)
+
+[node name="P018" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("40_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 0, 24)
+
+[node name="Pilar019" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -31, 0, 24)
+
+[node name="P020" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("41_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 0, 24)
+
+[node name="P021" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("40_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0, 24)
+
+[node name="Pilar022" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -23, 0, 24)
+
+[node name="P023" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("41_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0, 24)
+
+[node name="P024" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("43_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, 24)
+
+[node name="Pilar025" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -15, 0, 24)
+
+[node name="P026" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("41_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 24)
+
+[node name="P027" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("38_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 24)
+
+[node name="Pilar028" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -7, 0, 24)
+
+[node name="P029" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("41_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 24)
+
+[node name="P030" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("38_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 24)
+
+[node name="Pilar031" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 1, 0, 24)
+
+[node name="P032" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("43_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 24)
+
+[node name="P033" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("40_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 24)
+
+[node name="Pilar034" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 9, 0, 24)
+
+[node name="P035" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("41_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 24)
+
+[node name="P036" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("43_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 24)
+
+[node name="Pilar037" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 17, 0, 24)
+
+[node name="P038" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("38_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 24)
+
+[node name="P039" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("43_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 24)
+
+[node name="Pilar040" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 25, 0, 24)
+
+[node name="P041" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("41_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 24)
+
+[node name="Pilar042" parent="Cercas/MuroOeste" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 29, 0, 24)
+
+[node name="MuroSurEste" type="Node3D" parent="Cercas"]
+
+[node name="Pilar000" parent="Cercas/MuroSurEste" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 35, 0, 24)
+
+[node name="P001" parent="Cercas/MuroSurEste" groups=["tono_piedra"] instance=ExtResource("43_r")]
+transform = Transform3D(1.0417, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, 24)
+
+[node name="P002" parent="Cercas/MuroSurEste" groups=["tono_piedra"] instance=ExtResource("41_r")]
+transform = Transform3D(1.0417, 0, 0, 0, 1, 0, 0, 0, 1, 39.1667, 0, 24)
+
+[node name="Pilar003" parent="Cercas/MuroSurEste" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 43.3333, 0, 24)
+
+[node name="P004" parent="Cercas/MuroSurEste" groups=["tono_piedra"] instance=ExtResource("40_r")]
+transform = Transform3D(1.0417, 0, 0, 0, 1, 0, 0, 0, 1, 43.3333, 0, 24)
+
+[node name="P005" parent="Cercas/MuroSurEste" groups=["tono_piedra"] instance=ExtResource("43_r")]
+transform = Transform3D(1.0417, 0, 0, 0, 1, 0, 0, 0, 1, 47.5, 0, 24)
+
+[node name="Pilar006" parent="Cercas/MuroSurEste" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 51.6667, 0, 24)
+
+[node name="P007" parent="Cercas/MuroSurEste" groups=["tono_piedra"] instance=ExtResource("41_r")]
+transform = Transform3D(1.0417, 0, 0, 0, 1, 0, 0, 0, 1, 51.6667, 0, 24)
+
+[node name="P008" parent="Cercas/MuroSurEste" groups=["tono_piedra"] instance=ExtResource("43_r")]
+transform = Transform3D(1.0417, 0, 0, 0, 1, 0, 0, 0, 1, 55.8333, 0, 24)
+
+[node name="Pilar009" parent="Cercas/MuroSurEste" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 60, 0, 24)
+
+[node name="MuroEste" type="Node3D" parent="Cercas"]
+
+[node name="Pilar000" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 35, 0, -21)
+
+[node name="P001" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("41_r")]
+transform = Transform3D(1.0417, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, -21)
+
+[node name="P002" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("38_r")]
+transform = Transform3D(1.0417, 0, 0, 0, 1, 0, 0, 0, 1, 39.1667, 0, -21)
+
+[node name="Pilar003" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 43.3333, 0, -21)
+
+[node name="P004" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("40_r")]
+transform = Transform3D(1.0417, 0, 0, 0, 1, 0, 0, 0, 1, 43.3333, 0, -21)
+
+[node name="P005" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("38_r")]
+transform = Transform3D(1.0417, 0, 0, 0, 1, 0, 0, 0, 1, 47.5, 0, -21)
+
+[node name="Pilar006" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 51.6667, 0, -21)
+
+[node name="P007" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("40_r")]
+transform = Transform3D(1.0417, 0, 0, 0, 1, 0, 0, 0, 1, 51.6667, 0, -21)
+
+[node name="P008" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("38_r")]
+transform = Transform3D(1.0417, 0, 0, 0, 1, 0, 0, 0, 1, 55.8333, 0, -21)
+
+[node name="Pilar009" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 60, 0, -21)
+
+[node name="P010" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("43_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1.0227, 0, 0, 60, 0, -21)
+
+[node name="P011" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("41_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1.0227, 0, 0, 60, 0, -16.9091)
+
+[node name="Pilar012" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 60, 0, -12.8182)
+
+[node name="P013" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("43_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1.0227, 0, 0, 60, 0, -12.8182)
+
+[node name="P014" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("41_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1.0227, 0, 0, 60, 0, -8.7273)
+
+[node name="Pilar015" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 60, 0, -4.6364)
+
+[node name="P016" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("38_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1.0227, 0, 0, 60, 0, -4.6364)
+
+[node name="P017" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("40_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1.0227, 0, 0, 60, 0, -0.5455)
+
+[node name="Pilar018" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 60, 0, 3.5455)
+
+[node name="P019" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("41_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1.0227, 0, 0, 60, 0, 3.5455)
+
+[node name="P020" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("40_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1.0227, 0, 0, 60, 0, 7.6364)
+
+[node name="Pilar021" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 60, 0, 11.7273)
+
+[node name="P022" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("41_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1.0227, 0, 0, 60, 0, 11.7273)
+
+[node name="P023" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("43_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1.0227, 0, 0, 60, 0, 15.8182)
+
+[node name="Pilar024" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 60, 0, 19.9091)
+
+[node name="P025" parent="Cercas/MuroEste" groups=["tono_piedra"] instance=ExtResource("41_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1.0227, 0, 0, 60, 0, 19.9091)
+
+[node name="MuroNorteCentro" type="Node3D" parent="Cercas"]
+
+[node name="Pilar000" parent="Cercas/MuroNorteCentro" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 14, 0, -21)
+
+[node name="P001" parent="Cercas/MuroNorteCentro" groups=["tono_piedra"] instance=ExtResource("43_r")]
+transform = Transform3D(0.9375, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -21)
+
+[node name="P002" parent="Cercas/MuroNorteCentro" groups=["tono_piedra"] instance=ExtResource("38_r")]
+transform = Transform3D(0.9375, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 0, -21)
+
+[node name="P003" parent="Cercas/MuroNorteCentro" groups=["tono_piedra"] instance=ExtResource("43_r")]
+transform = Transform3D(0.9375, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, 0, -21)
+
+[node name="Pilar004" parent="Cercas/MuroNorteCentro" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 25.25, 0, -21)
+
+[node name="P005" parent="Cercas/MuroNorteCentro" groups=["tono_piedra"] instance=ExtResource("38_r")]
+transform = Transform3D(0.9375, 0, 0, 0, 1, 0, 0, 0, 1, 25.25, 0, -21)
+
+[node name="Pilar006" parent="Cercas/MuroNorteCentro" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 29, 0, -21)
+
+[node name="MuroNorteOeste" type="Node3D" parent="Cercas"]
+
+[node name="P000" parent="Cercas/MuroNorteOeste" groups=["tono_piedra"] instance=ExtResource("41_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 0, -10)
+
+[node name="Pilar001" parent="Cercas/MuroNorteOeste" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -29, 0, -10)
+
+[node name="P002" parent="Cercas/MuroNorteOeste" groups=["tono_piedra"] instance=ExtResource("38_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -0.9167, 0, 0, -29, 0, -10)
+
+[node name="P003" parent="Cercas/MuroNorteOeste" groups=["tono_piedra"] instance=ExtResource("41_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -0.9167, 0, 0, -29, 0, -13.6667)
+
+[node name="P004" parent="Cercas/MuroNorteOeste" groups=["tono_piedra"] instance=ExtResource("40_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -0.9167, 0, 0, -29, 0, -17.3333)
+
+[node name="Pilar005" parent="Cercas/MuroNorteOeste" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -29, 0, -21)
+
+[node name="P006" parent="Cercas/MuroNorteOeste" groups=["tono_piedra"] instance=ExtResource("41_r")]
+transform = Transform3D(0.9375, 0, 0, 0, 1, 0, 0, 0, 1, -29, 0, -21)
+
+[node name="P007" parent="Cercas/MuroNorteOeste" groups=["tono_piedra"] instance=ExtResource("40_r")]
+transform = Transform3D(0.9375, 0, 0, 0, 1, 0, 0, 0, 1, -25.25, 0, -21)
+
+[node name="P008" parent="Cercas/MuroNorteOeste" groups=["tono_piedra"] instance=ExtResource("41_r")]
+transform = Transform3D(0.9375, 0, 0, 0, 1, 0, 0, 0, 1, -21.5, 0, -21)
+
+[node name="Pilar009" parent="Cercas/MuroNorteOeste" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -17.75, 0, -21)
+
+[node name="P010" parent="Cercas/MuroNorteOeste" groups=["tono_piedra"] instance=ExtResource("38_r")]
+transform = Transform3D(0.9375, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, 0, -21)
+
+[node name="Pilar011" parent="Cercas/MuroNorteOeste" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -14, 0, -21)
+
+[node name="PretilIglesia" type="Node3D" parent="Cercas"]
+
+[node name="Pilar000" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("44_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -3, 2, -20.25)
+
+[node name="P001" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("45_r")]
+transform = Transform3D(-1.05, 0, 0, 0, 1, 0, 0, 0, -1, -3, 2, -20.25)
+
+[node name="P002" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("46_r")]
+transform = Transform3D(-1.05, 0, 0, 0, 1, 0, 0, 0, -1, -7.2, 2, -20.25)
+
+[node name="Pilar003" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("44_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -11.4, 2, -20.25)
+
+[node name="P004" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("47_r")]
+transform = Transform3D(-1.05, 0, 0, 0, 1, 0, 0, 0, -1, -11.4, 2, -20.25)
+
+[node name="P005" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("47_r")]
+transform = Transform3D(-1.05, 0, 0, 0, 1, 0, 0, 0, -1, -12.45, 2, -20.25)
+
+[node name="Pilar006" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("44_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -13.5, 2, -20.25)
+
+[node name="P007" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("45_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.5, 2, -20.25)
+
+[node name="P008" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("46_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.5, 2, -24.25)
+
+[node name="Pilar009" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("44_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -13.5, 2, -28.25)
+
+[node name="P010" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("45_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.5, 2, -28.25)
+
+[node name="P011" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("46_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.5, 2, -32.25)
+
+[node name="Pilar012" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("44_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -13.5, 2, -36.25)
+
+[node name="P013" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("45_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.5, 2, -36.25)
+
+[node name="P014" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("46_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.5, 2, -40.25)
+
+[node name="Pilar015" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("44_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -13.5, 2, -44.25)
+
+[node name="P016" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("47_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.5, 2, -44.25)
+
+[node name="P017" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("47_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.5, 2, -45.25)
+
+[node name="P018" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("47_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.5, 2, -46.25)
+
+[node name="Pilar019" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("44_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -13.5, 2, -47.25)
+
+[node name="P020" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("45_r")]
+transform = Transform3D(0.9643, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 2, -47.25)
+
+[node name="P021" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("46_r")]
+transform = Transform3D(0.9643, 0, 0, 0, 1, 0, 0, 0, 1, -9.6429, 2, -47.25)
+
+[node name="P022" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("45_r")]
+transform = Transform3D(0.9643, 0, 0, 0, 1, 0, 0, 0, 1, -5.7857, 2, -47.25)
+
+[node name="Pilar023" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("44_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -1.9286, 2, -47.25)
+
+[node name="P024" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("46_r")]
+transform = Transform3D(0.9643, 0, 0, 0, 1, 0, 0, 0, 1, -1.9286, 2, -47.25)
+
+[node name="P025" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("45_r")]
+transform = Transform3D(0.9643, 0, 0, 0, 1, 0, 0, 0, 1, 1.9286, 2, -47.25)
+
+[node name="P026" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("46_r")]
+transform = Transform3D(0.9643, 0, 0, 0, 1, 0, 0, 0, 1, 5.7857, 2, -47.25)
+
+[node name="Pilar027" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("44_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 9.6429, 2, -47.25)
+
+[node name="P028" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("45_r")]
+transform = Transform3D(0.9643, 0, 0, 0, 1, 0, 0, 0, 1, 9.6429, 2, -47.25)
+
+[node name="Pilar029" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("44_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 13.5, 2, -47.25)
+
+[node name="P030" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("47_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 13.5, 2, -47.25)
+
+[node name="P031" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("47_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 13.5, 2, -46.25)
+
+[node name="P032" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("47_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 13.5, 2, -45.25)
+
+[node name="Pilar033" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("44_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 13.5, 2, -44.25)
+
+[node name="P034" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("46_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 13.5, 2, -44.25)
+
+[node name="P035" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("45_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 13.5, 2, -40.25)
+
+[node name="Pilar036" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("44_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 13.5, 2, -36.25)
+
+[node name="P037" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("46_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 13.5, 2, -36.25)
+
+[node name="P038" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("45_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 13.5, 2, -32.25)
+
+[node name="Pilar039" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("44_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 13.5, 2, -28.25)
+
+[node name="P040" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("46_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 13.5, 2, -28.25)
+
+[node name="P041" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("45_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 13.5, 2, -24.25)
+
+[node name="Pilar042" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("44_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 13.5, 2, -20.25)
+
+[node name="P043" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("46_r")]
+transform = Transform3D(-1.05, 0, 0, 0, 1, 0, 0, 0, -1, 13.5, 2, -20.25)
+
+[node name="P044" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("45_r")]
+transform = Transform3D(-1.05, 0, 0, 0, 1, 0, 0, 0, -1, 9.3, 2, -20.25)
+
+[node name="Pilar045" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("44_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 5.1, 2, -20.25)
+
+[node name="P046" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("47_r")]
+transform = Transform3D(-1.05, 0, 0, 0, 1, 0, 0, 0, -1, 5.1, 2, -20.25)
+
+[node name="P047" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("47_r")]
+transform = Transform3D(-1.05, 0, 0, 0, 1, 0, 0, 0, -1, 4.05, 2, -20.25)
+
+[node name="Pilar048" parent="Cercas/PretilIglesia" groups=["tono_piedra"] instance=ExtResource("44_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 3, 2, -20.25)
+
+[node name="VerjaJardinIglesia" type="Node3D" parent="Cercas"]
+
+[node name="P000" parent="Cercas/VerjaJardinIglesia" groups=["tono_piedra"] instance=ExtResource("46_r")]
+transform = Transform3D(0.9583, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 2, -44.25)
+
+[node name="P001" parent="Cercas/VerjaJardinIglesia" groups=["tono_piedra"] instance=ExtResource("45_r")]
+transform = Transform3D(0.9583, 0, 0, 0, 1, 0, 0, 0, 1, -9.6667, 2, -44.25)
+
+[node name="P002" parent="Cercas/VerjaJardinIglesia" groups=["tono_piedra"] instance=ExtResource("46_r")]
+transform = Transform3D(0.9583, 0, 0, 0, 1, 0, 0, 0, 1, -5.8333, 2, -44.25)
+
+[node name="Pilar003" parent="Cercas/VerjaJardinIglesia" groups=["tono_piedra"] instance=ExtResource("44_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -2, 2, -44.25)
+
+[node name="P004" parent="Cercas/VerjaJardinIglesia" groups=["tono_piedra"] instance=ExtResource("48_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2, -44.25)
+
+[node name="Pilar005" parent="Cercas/VerjaJardinIglesia" groups=["tono_piedra"] instance=ExtResource("44_r")]
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 2, 2, -44.25)
+
+[node name="P006" parent="Cercas/VerjaJardinIglesia" groups=["tono_piedra"] instance=ExtResource("45_r")]
+transform = Transform3D(0.9583, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, -44.25)
+
+[node name="P007" parent="Cercas/VerjaJardinIglesia" groups=["tono_piedra"] instance=ExtResource("46_r")]
+transform = Transform3D(0.9583, 0, 0, 0, 1, 0, 0, 0, 1, 5.8333, 2, -44.25)
+
+[node name="P008" parent="Cercas/VerjaJardinIglesia" groups=["tono_piedra"] instance=ExtResource("45_r")]
+transform = Transform3D(0.9583, 0, 0, 0, 1, 0, 0, 0, 1, 9.6667, 2, -44.25)
+
+[node name="PretilMiradorOeste" type="Node3D" parent="Cercas"]
+
+[node name="Pilar000" parent="Cercas/PretilMiradorOeste" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.2, 1, 8.25)
+
+[node name="P001" parent="Cercas/PretilMiradorOeste" groups=["tono_piedra"] instance=ExtResource("49_r")]
+transform = Transform3D(-0.55, 0, 0, 0, 1, 0, 0, 0, -1, -30.2, 1, 8.25)
+
+[node name="Pilar002" parent="Cercas/PretilMiradorOeste" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.75, 1, 8.25)
+
+[node name="P003" parent="Cercas/PretilMiradorOeste" groups=["tono_piedra"] instance=ExtResource("49_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -0.9167, 0, 0, -30.75, 1, 8.25)
+
+[node name="P004" parent="Cercas/PretilMiradorOeste" groups=["tono_piedra"] instance=ExtResource("49_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -0.9167, 0, 0, -30.75, 1, 7.3333)
+
+[node name="P005" parent="Cercas/PretilMiradorOeste" groups=["tono_piedra"] instance=ExtResource("49_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -0.9167, 0, 0, -30.75, 1, 6.4167)
+
+[node name="P006" parent="Cercas/PretilMiradorOeste" groups=["tono_piedra"] instance=ExtResource("49_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -0.9167, 0, 0, -30.75, 1, 5.5)
+
+[node name="P007" parent="Cercas/PretilMiradorOeste" groups=["tono_piedra"] instance=ExtResource("49_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -0.9167, 0, 0, -30.75, 1, 4.5833)
+
+[node name="P008" parent="Cercas/PretilMiradorOeste" groups=["tono_piedra"] instance=ExtResource("49_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -0.9167, 0, 0, -30.75, 1, 3.6667)
+
+[node name="Pilar009" parent="Cercas/PretilMiradorOeste" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.75, 1, 2.75)
+
+[node name="P010" parent="Cercas/PretilMiradorOeste" groups=["tono_piedra"] instance=ExtResource("49_r")]
+transform = Transform3D(1.15, 0, 0, 0, 1, 0, 0, 0, 1, -30.75, 1, 2.75)
+
+[node name="Pilar011" parent="Cercas/PretilMiradorOeste" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.6, 1, 2.75)
+
+[node name="PretilMiradorNorte" type="Node3D" parent="Cercas"]
+
+[node name="Pilar000" parent="Cercas/PretilMiradorNorte" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.25, 2, 2.75)
+
+[node name="P001" parent="Cercas/PretilMiradorNorte" groups=["tono_piedra"] instance=ExtResource("49_r")]
+transform = Transform3D(0.875, 0, 0, 0, 1, 0, 0, 0, 1, -29.25, 2, 2.75)
+
+[node name="P002" parent="Cercas/PretilMiradorNorte" groups=["tono_piedra"] instance=ExtResource("49_r")]
+transform = Transform3D(0.875, 0, 0, 0, 1, 0, 0, 0, 1, -28.375, 2, 2.75)
+
+[node name="P003" parent="Cercas/PretilMiradorNorte" groups=["tono_piedra"] instance=ExtResource("49_r")]
+transform = Transform3D(0.875, 0, 0, 0, 1, 0, 0, 0, 1, -27.5, 2, 2.75)
+
+[node name="P004" parent="Cercas/PretilMiradorNorte" groups=["tono_piedra"] instance=ExtResource("49_r")]
+transform = Transform3D(0.875, 0, 0, 0, 1, 0, 0, 0, 1, -26.625, 2, 2.75)
+
+[node name="Pilar005" parent="Cercas/PretilMiradorNorte" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.75, 2, 2.75)
+
+[node name="PretilMiradorEste" type="Node3D" parent="Cercas"]
+
+[node name="Pilar000" parent="Cercas/PretilMiradorEste" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.8, 1, 8.25)
+
+[node name="P001" parent="Cercas/PretilMiradorEste" groups=["tono_piedra"] instance=ExtResource("49_r")]
+transform = Transform3D(0.85, 0, 0, 0, 1, 0, 0, 0, 1, -27.8, 1, 8.25)
+
+[node name="P002" parent="Cercas/PretilMiradorEste" groups=["tono_piedra"] instance=ExtResource("49_r")]
+transform = Transform3D(0.85, 0, 0, 0, 1, 0, 0, 0, 1, -26.95, 1, 8.25)
+
+[node name="P003" parent="Cercas/PretilMiradorEste" groups=["tono_piedra"] instance=ExtResource("49_r")]
+transform = Transform3D(0.85, 0, 0, 0, 1, 0, 0, 0, 1, -26.1, 1, 8.25)
+
+[node name="Pilar004" parent="Cercas/PretilMiradorEste" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.25, 1, 8.25)
+
+[node name="P005" parent="Cercas/PretilMiradorEste" groups=["tono_piedra"] instance=ExtResource("49_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -0.9167, 0, 0, -25.25, 1, 8.25)
+
+[node name="P006" parent="Cercas/PretilMiradorEste" groups=["tono_piedra"] instance=ExtResource("49_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -0.9167, 0, 0, -25.25, 1, 7.3333)
+
+[node name="P007" parent="Cercas/PretilMiradorEste" groups=["tono_piedra"] instance=ExtResource("49_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -0.9167, 0, 0, -25.25, 1, 6.4167)
+
+[node name="P008" parent="Cercas/PretilMiradorEste" groups=["tono_piedra"] instance=ExtResource("49_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -0.9167, 0, 0, -25.25, 1, 5.5)
+
+[node name="P009" parent="Cercas/PretilMiradorEste" groups=["tono_piedra"] instance=ExtResource("49_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -0.9167, 0, 0, -25.25, 1, 4.5833)
+
+[node name="P010" parent="Cercas/PretilMiradorEste" groups=["tono_piedra"] instance=ExtResource("49_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -0.9167, 0, 0, -25.25, 1, 3.6667)
+
+[node name="Pilar011" parent="Cercas/PretilMiradorEste" groups=["tono_piedra"] instance=ExtResource("42_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.25, 1, 2.75)
+
+[node name="PatioCasaPiedraA" type="Node3D" parent="Cercas"]
+
+[node name="Pilar000" parent="Cercas/PatioCasaPiedraA" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, 0, 7.5)
+
+[node name="P001" parent="Cercas/PatioCasaPiedraA" instance=ExtResource("50_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 23.5, 0, 7.5)
+
+[node name="PatioCasaPiedraB" type="Node3D" parent="Cercas"]
+
+[node name="Pilar000" parent="Cercas/PatioCasaPiedraB" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5, 0, 7.5)
+
+[node name="P001" parent="Cercas/PatioCasaPiedraB" instance=ExtResource("51_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5, 0, 7.5)
+
+[node name="P002" parent="Cercas/PatioCasaPiedraB" instance=ExtResource("50_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 0, 7.5)
+
+[node name="P003" parent="Cercas/PatioCasaPiedraB" instance=ExtResource("51_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 29.5, 0, 7.5)
+
+[node name="P004" parent="Cercas/PatioCasaPiedraB" instance=ExtResource("50_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 29.5, 0, 5.5)
+
+[node name="P005" parent="Cercas/PatioCasaPiedraB" instance=ExtResource("51_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 29.5, 0, 3.5)
+
+[node name="P006" parent="Cercas/PatioCasaPiedraB" instance=ExtResource("50_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 29.5, 0, 1.5)
+
+[node name="P007" parent="Cercas/PatioCasaPiedraB" instance=ExtResource("51_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 27.5, 0, 1.5)
+
+[node name="P008" parent="Cercas/PatioCasaPiedraB" instance=ExtResource("50_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 25.5, 0, 1.5)
+
+[node name="P009" parent="Cercas/PatioCasaPiedraB" instance=ExtResource("51_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 23.5, 0, 1.5)
+
+[node name="PatioTienda" type="Node3D" parent="Cercas"]
+
+[node name="P000" parent="Cercas/PatioTienda" instance=ExtResource("52_r")]
+transform = Transform3D(-0.96, 0, 0, 0, 1, 0, 0, 0, -1, -19.7, 0, 1.6)
+
+[node name="P001" parent="Cercas/PatioTienda" instance=ExtResource("52_r")]
+transform = Transform3D(-0.96, 0, 0, 0, 1, 0, 0, 0, -1, -21.62, 0, 1.6)
+
+[node name="P002" parent="Cercas/PatioTienda" instance=ExtResource("53_r")]
+transform = Transform3D(-0.96, 0, 0, 0, 1, 0, 0, 0, -1, -23.54, 0, 1.6)
+
+[node name="P003" parent="Cercas/PatioTienda" instance=ExtResource("52_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 0.95, 0, 0, -24.5, 0, 1.6)
+
+[node name="P004" parent="Cercas/PatioTienda" instance=ExtResource("52_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 0.95, 0, 0, -24.5, 0, 3.5)
+
+[node name="P005" parent="Cercas/PatioTienda" instance=ExtResource("52_r")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, 0, 5.4)
+
+[node name="P006" parent="Cercas/PatioTienda" instance=ExtResource("52_r")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 1, -22.58, 0, 5.4)
+
+[node name="P007" parent="Cercas/PatioTienda" instance=ExtResource("54_r")]
+transform = Transform3D(0.96, 0, 0, 0, 1, 0, 0, 0, 1, -20.66, 0, 5.4)
+
+[node name="PatioCasaGrande" type="Node3D" parent="Cercas"]
+
+[node name="P000" parent="Cercas/PatioCasaGrande" instance=ExtResource("52_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, -11)
+
+[node name="P001" parent="Cercas/PatioCasaGrande" instance=ExtResource("52_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, -11)
+
+[node name="P002" parent="Cercas/PatioCasaGrande" instance=ExtResource("52_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -0.975, 0, 0, 29, 0, -11)
+
+[node name="P003" parent="Cercas/PatioCasaGrande" instance=ExtResource("52_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -0.975, 0, 0, 29, 0, -12.95)
+
+[node name="P004" parent="Cercas/PatioCasaGrande" instance=ExtResource("52_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -0.975, 0, 0, 29, 0, -14.9)
+
+[node name="P005" parent="Cercas/PatioCasaGrande" instance=ExtResource("52_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -0.975, 0, 0, 29, 0, -16.85)
+
+[node name="P006" parent="Cercas/PatioCasaGrande" instance=ExtResource("52_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -0.975, 0, 0, 29, 0, -18.8)
+
+[node name="PatioCasa3Pisos" type="Node3D" parent="Cercas"]
+
+[node name="P000" parent="Cercas/PatioCasa3Pisos" instance=ExtResource("52_r")]
+transform = Transform3D(-0.9667, 0, 0, 0, 1, 0, 0, 0, -1, -26.1, 0, -11)
+
+[node name="P001" parent="Cercas/PatioCasa3Pisos" instance=ExtResource("53_r")]
+transform = Transform3D(-0.9667, 0, 0, 0, 1, 0, 0, 0, -1, -28.0333, 0, -11)
+
+[node name="HuertoOeste" type="Node3D" parent="Cercas"]
+
+[node name="Pilar000" parent="Cercas/HuertoOeste" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, 16)
+
+[node name="P001" parent="Cercas/HuertoOeste" instance=ExtResource("52_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, 16)
+
+[node name="P002" parent="Cercas/HuertoOeste" instance=ExtResource("52_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 16)
+
+[node name="P003" parent="Cercas/HuertoOeste" instance=ExtResource("54_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 16)
+
+[node name="P004" parent="Cercas/HuertoOeste" instance=ExtResource("52_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14, 0, 16)
+
+[node name="P005" parent="Cercas/HuertoOeste" instance=ExtResource("52_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14, 0, 18)
+
+[node name="P006" parent="Cercas/HuertoOeste" instance=ExtResource("52_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14, 0, 20)
+
+[node name="P007" parent="Cercas/HuertoOeste" instance=ExtResource("52_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -14, 0, 22)
+
+[node name="P008" parent="Cercas/HuertoOeste" instance=ExtResource("52_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -16, 0, 22)
+
+[node name="P009" parent="Cercas/HuertoOeste" instance=ExtResource("52_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -18, 0, 22)
+
+[node name="P010" parent="Cercas/HuertoOeste" instance=ExtResource("52_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -20, 0, 22)
+
+[node name="P011" parent="Cercas/HuertoOeste" instance=ExtResource("52_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -22, 0, 22)
+
+[node name="P012" parent="Cercas/HuertoOeste" instance=ExtResource("52_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -24, 0, 22)
+
+[node name="P013" parent="Cercas/HuertoOeste" instance=ExtResource("53_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -26, 0, 22)
+
+[node name="Pilar014" parent="Cercas/HuertoOeste" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, 21)
+
+[node name="P015" parent="Cercas/HuertoOeste" instance=ExtResource("55_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -26, 0, 21)
+
+[node name="Pilar016" parent="Cercas/HuertoOeste" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, 17)
+
+[node name="P017" parent="Cercas/HuertoOeste" instance=ExtResource("54_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -26, 0, 17)
+
+[node name="P018" parent="Cercas/HuertoOeste" instance=ExtResource("52_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, 16)
+
+[node name="P019" parent="Cercas/HuertoOeste" instance=ExtResource("52_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 16)
+
+[node name="P020" parent="Cercas/HuertoOeste" instance=ExtResource("53_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 16)
+
+[node name="Pilar021" parent="Cercas/HuertoOeste" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, 16)
+
+[node name="HuertoEste" type="Node3D" parent="Cercas"]
+
+[node name="Pilar000" parent="Cercas/HuertoEste" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 2)
+
+[node name="P001" parent="Cercas/HuertoEste" instance=ExtResource("50_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 2)
+
+[node name="P002" parent="Cercas/HuertoEste" instance=ExtResource("51_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, 2)
+
+[node name="P003" parent="Cercas/HuertoEste" instance=ExtResource("50_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, 2)
+
+[node name="P004" parent="Cercas/HuertoEste" instance=ExtResource("51_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 54, 0, 2)
+
+[node name="P005" parent="Cercas/HuertoEste" instance=ExtResource("50_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 54, 0, 4)
+
+[node name="P006" parent="Cercas/HuertoEste" instance=ExtResource("51_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 54, 0, 6)
+
+[node name="P007" parent="Cercas/HuertoEste" instance=ExtResource("50_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 54, 0, 8)
+
+[node name="P008" parent="Cercas/HuertoEste" instance=ExtResource("51_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 52, 0, 8)
+
+[node name="P009" parent="Cercas/HuertoEste" instance=ExtResource("50_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 50, 0, 8)
+
+[node name="P010" parent="Cercas/HuertoEste" instance=ExtResource("51_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 48, 0, 8)
+
+[node name="P011" parent="Cercas/HuertoEste" instance=ExtResource("50_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 46, 0, 8)
+
+[node name="P012" parent="Cercas/HuertoEste" instance=ExtResource("51_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 44, 0, 8)
+
+[node name="P013" parent="Cercas/HuertoEste" instance=ExtResource("50_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 42, 0, 8)
+
+[node name="P014" parent="Cercas/HuertoEste" instance=ExtResource("51_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 42, 0, 6)
+
+[node name="P015" parent="Cercas/HuertoEste" instance=ExtResource("50_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 42, 0, 4)
+
+[node name="P016" parent="Cercas/HuertoEste" instance=ExtResource("51_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 0, 2)
+
+[node name="P017" parent="Cercas/HuertoEste" instance=ExtResource("50_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 2)
+
+[node name="Pilar018" parent="Cercas/HuertoEste" groups=["tono_piedra"] instance=ExtResource("39_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0, 2)
+
+[node name="TonoPiedra" type="Node" parent="."]
+script = ExtResource("56_r")
 
 [node name="PuntosDeVista" type="Node3D" parent="."]
 
@@ -438,6 +1203,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0.35, 12)
 
 [node name="Mirador" type="Marker3D" parent="PuntosDeVista"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.5, 2, 4.2)
+
+[node name="TerrazaIglesia" type="Marker3D" parent="PuntosDeVista"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 2, -29)
+
+[node name="HuertoOeste" type="Marker3D" parent="PuntosDeVista"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 19.5)
+
+[node name="HuertoEste" type="Marker3D" parent="PuntosDeVista"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47, 0, 5)
 
 [node name="General" type="Marker3D" parent="PuntosDeVista"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -2)

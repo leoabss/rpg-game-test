@@ -2,7 +2,9 @@ extends SceneTree
 # Test de recorrido del pueblo principal (scenes/pueblo_principal.tscn) con input
 # simulado: una vuelta completa por waypoints (sin quedar atascado ni caer por
 # huecos), subir a la iglesia y rodearla, cruzar los dos puentes, subir al mirador,
-# y comprobar que el agua, los bordes de la terraza y los límites bloquean.
+# entrar a los dos huertos por su hueco, y comprobar que bloquean el agua, los
+# pretiles (verja de la terraza, muro bajo del mirador), el portón de hierro, las
+# vallas de patios y huertos, el portón de madera y el muro del pueblo.
 # Correr: Godot_console --headless --path . -s res://tests/test_pueblo.gd
 # Debe terminar con "RESULTADO: OK (0 fallos)".
 
@@ -93,8 +95,8 @@ func _run() -> void:
 		[0.0, -15.5, "pie de la escalinata", 0.0],
 		[0.0, -23.5, "subir a la iglesia (atrio, +2 m)", 2.0],
 		[-10.0, -24.0, "terraza: lado oeste", 2.0],
-		[-10.0, -44.5, "terraza: detrás de la iglesia (O)", 2.0],
-		[10.0, -44.5, "terraza: detrás de la iglesia (E)", 2.0],
+		[-10.0, -43.3, "terraza: detrás de la iglesia (O)", 2.0],
+		[10.0, -43.3, "terraza: detrás de la iglesia (E)", 2.0],
 		[10.0, -24.0, "terraza: lado este", 2.0],
 		[0.0, -23.0, "volver al atrio", 2.0],
 		[0.0, -14.0, "bajar la escalinata", 0.0],
@@ -103,10 +105,17 @@ func _run() -> void:
 		[38.0, -2.5, "cruzar el puente de piedra", 0.0],
 		[44.0, -6.5, "frente a la casa común", 0.0],
 		[54.5, -7.0, "frente a la casa carreta", 0.0],
+		[47.0, -1.5, "calle este -> huerto este", 0.0],
+		[47.0, 5.0, "entrar al huerto este (hueco)", 0.0],
+		[47.0, -1.5, "salir del huerto este", 0.0],
 		[37.0, -2.5, "volver a la calle del arroyo", 0.0],
 		[37.0, 12.0, "bajar por la orilla este", 0.0],
 		[26.0, 12.0, "cruzar el puente de madera", 0.0],
 		[0.0, 12.0, "camino sur", 0.0],
+		[-20.0, 13.0, "camino sur -> huerto oeste", 0.0],
+		[-20.0, 19.5, "entrar al huerto oeste (hueco)", 0.0],
+		[-20.0, 13.0, "salir del huerto oeste", 0.0],
+		[-8.0, 12.0, "volver al camino sur", 0.0],
 		[0.0, 3.0, "subir a la plaza", 0.0],
 		[-12.5, 3.5, "frente a la tienda", 0.0],
 		[15.0, 5.0, "frente a la casa de piedra", 0.0],
@@ -142,22 +151,53 @@ func _run() -> void:
 	check(e.x < 30.0 and min_y > -0.05, "agua bloqueada desde la orilla oeste")
 	e = await push(Vector3(36.5, 0, -14), ["move_left"], 2.0)
 	check(e.x > 34.0 and min_y > -0.05, "agua bloqueada al norte")
+	# Pretiles reales (ya no hay muros invisibles en terraza ni mirador).
 	e = await push(Vector3(-8, 2.05, -24), ["move_down"], 2.0)
-	check(e.y > 1.9, "no cae por el frente de la terraza")
+	check(e.y > 1.9 and e.z < -20.25, "verja: no cae por el frente de la terraza")
+	e = await push(Vector3(8, 2.05, -24), ["move_down", "move_right"], 2.0)
+	check(e.y > 1.9 and e.z < -20.25, "verja: frente este de la terraza")
 	e = await push(Vector3(-11, 2.05, -30), ["move_left"], 2.0)
-	check(e.y > 1.9 and e.x > -14.0, "no cae por el lado de la terraza")
-	e = await push(Vector3(5, 2.05, -45), ["move_up"], 2.0)
-	check(e.y > 1.9 and e.z > -48.0, "no cae por el fondo de la terraza")
+	check(e.y > 1.9 and e.x > -13.5, "verja: no cae por el lado de la terraza")
+	e = await push(Vector3(11, 2.05, -36), ["move_right"], 2.0)
+	check(e.y > 1.9 and e.x < 13.5, "verja: lado este de la terraza")
+	e = await push(Vector3(0, 2.05, -43.3), ["move_up"], 2.0)
+	check(e.y > 1.9 and e.z > -44.25, "portón de hierro cerrado (jardín de la iglesia)")
+	e = await push(Vector3(-9, 2.05, -43.3), ["move_up"], 2.0)
+	check(e.y > 1.9 and e.z > -44.25, "verja del jardín de la iglesia")
 	e = await push(Vector3(-27.5, 2.05, 4.0), ["move_up"], 2.0)
-	check(e.y > 1.9, "no cae por el fondo del mirador")
+	check(e.y > 1.9 and e.z > 2.75, "muro bajo: fondo del mirador")
+	e = await push(Vector3(-30.1, 1.05, 5.0), ["move_left"], 2.0)
+	check(e.y > 0.9 and e.x > -30.75, "muro bajo: lado oeste del mirador")
+	e = await push(Vector3(-26.5, 1.05, 7.4), ["move_right"], 2.0)
+	check(e.y > 0.9 and e.x < -25.25, "muro bajo: lado este del mirador")
+	e = await push(Vector3(-25.8, 1.05, 7.4), ["move_down"], 2.0)
+	check(e.y > 0.9 and e.z < 8.25, "muro bajo: frente del mirador")
+	# Vallas y portones.
+	e = await push(Vector3(-17, 0, 19), ["move_down"], 2.0)
+	check(e.z < 22.0, "valla del huerto oeste")
+	e = await push(Vector3(-22, 0, 19), ["move_left"], 2.0)
+	check(e.x > -26.0, "portón de madera del huerto oeste")
+	e = await push(Vector3(50, 0, 11), ["move_up"], 2.0)
+	check(e.z > 8.0, "valla del huerto este")
+	e = await push(Vector3(27.5, 0, 11), ["move_up"], 2.0)
+	check(e.z > 7.5, "valla del patio de la casa de piedra")
+	e = await push(Vector3(-22, 0, 8), ["move_up"], 2.0)
+	check(e.z > 5.4, "valla del patio de la tienda")
+	e = await push(Vector3(27, 0, -6), ["move_up"], 2.0)
+	check(e.z > -11.0, "valla del patio de la casa grande")
+	# Muro del pueblo (con los muros invisibles de respaldo detrás).
+	e = await push(Vector3(-45, 0, -8), ["move_up"], 2.0)
+	check(e.z > -10.0, "muro: costado oeste del castillo")
+	e = await push(Vector3(-31, 0, -8), ["move_up"], 2.0)
+	check(e.z > -10.0, "muro: costado este del castillo")
 	e = await push(Vector3(0, 0, 18), ["move_down"], 3.0)
-	check(e.z < 24.0, "límite sur")
+	check(e.z < 23.75, "muro sur")
 	e = await push(Vector3(-44, 0, -3), ["move_left"], 2.0)
-	check(e.x > -48.0, "límite oeste")
+	check(e.x > -46.75, "muro oeste")
 	e = await push(Vector3(56, 0, 5), ["move_right"], 2.0)
-	check(e.x < 60.0, "límite este")
-	e = await push(Vector3(-30, 0, -15), ["move_up"], 2.0)
-	check(e.z > -21.0, "límite norte")
+	check(e.x < 59.75, "muro este")
+	e = await push(Vector3(-27.3, 0, -15), ["move_up"], 2.0)
+	check(e.z > -20.75, "muro norte")
 
 	print("RESULTADO: %s (%d fallos)" % ["OK" if failures == 0 else "FALLOS", failures])
 	quit()

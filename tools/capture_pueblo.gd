@@ -4,6 +4,8 @@ extends SceneTree
 # Vistas por defecto: los nodos de PuntosDeVista + "cenital" (cámara ortográfica
 # desde arriba, sin niebla ni DOF, para el plano de docs/diseno_pueblo.md).
 # "General" usa la cámara del juego alejada (distance 42, pitch 28).
+# Con la vista "sin_tono" en la lista se quita el nodo TonoPiedra (comparar el
+# tono de la piedra antes/después); los archivos llevan el sufijo _sin_tono.
 
 const SCENE := "res://scenes/pueblo_principal.tscn"
 const SIZE := Vector2i(1600, 900)
@@ -14,6 +16,7 @@ const TOP_SIZE := Vector2i(1600, 1080)
 
 var out_dir := "res://docs/capturas"
 var only: PackedStringArray = []
+var suffix := ""
 
 
 func _initialize() -> void:
@@ -33,7 +36,7 @@ func _wait(frames: int) -> void:
 func _save(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	var img := root.get_texture().get_image()
-	var path := out_dir.path_join("pueblo_%s.png" % name)
+	var path := out_dir.path_join("pueblo_%s%s.png" % [name, suffix])
 	img.save_png(ProjectSettings.globalize_path(path) if path.begins_with("res://") else path)
 	print("captura: ", path)
 
@@ -42,6 +45,9 @@ func _run() -> void:
 	DisplayServer.window_set_size(SIZE)
 	root.size = SIZE
 	var scene: Node = load(SCENE).instantiate()
+	if only.has("sin_tono"):
+		scene.get_node("TonoPiedra").free()
+		suffix = "_sin_tono"
 	root.add_child(scene)
 	root.get_node("GameFeel").mute = true
 	var p: CharacterBody3D = scene.get_node("Player")

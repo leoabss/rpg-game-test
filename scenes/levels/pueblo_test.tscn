@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bhlkkx3tpnf8r"]
 
 [ext_resource type="Environment" path="res://resources/hd2d_environment.tres" id="1_env"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/arbol_otono.tscn" id="5_arbol"]
 [ext_resource type="PackedScene" path="res://scenes/props/lamp_placeholder.tscn" id="6_lamp"]
 [ext_resource type="PackedScene" path="res://scenes/ui/vignette.tscn" id="7_vig"]
-[ext_resource type="Script" path="res://scripts/levels/hd2d_lighting.gd" id="8_light"]
+[ext_resource type="Script" uid="uid://bm561hyrv17xe" path="res://scripts/levels/hd2d_lighting.gd" id="8_light"]
 [ext_resource type="PackedScene" path="res://scenes/props/casa_comun.tscn" id="9_casa"]
 [ext_resource type="PackedScene" path="res://scenes/props/casa_carreta.tscn" id="10_carreta"]
 [ext_resource type="PackedScene" path="res://scenes/props/arbusto.tscn" id="11_arbusto"]
@@ -17,7 +17,6 @@
 
 [sub_resource type="StandardMaterial3D" id="Mat_grass"]
 albedo_color = Color(0.42, 0.55, 0.3, 1)
-roughness = 1.0
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
 material = SubResource("Mat_grass")
@@ -28,7 +27,6 @@ size = Vector3(80, 1, 80)
 
 [sub_resource type="StandardMaterial3D" id="Mat_path"]
 albedo_color = Color(0.66, 0.56, 0.42, 1)
-roughness = 1.0
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_path_ns"]
 material = SubResource("Mat_path")
@@ -38,159 +36,189 @@ size = Vector2(3, 40)
 material = SubResource("Mat_path")
 size = Vector2(36, 3)
 
-[node name="PuebloTest" type="Node3D"]
+[node name="PuebloTest" type="Node3D" unique_id=678524859]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=326544466]
 environment = ExtResource("1_env")
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.500000, 0.000000, 0.866025, 0.406574, 0.882948, -0.234736, -0.764655, 0.469472, 0.441474, 0, 20, 0)
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1351223889]
+transform = Transform3D(0.49999988, 0.40657455, -0.7646549, 0, 0.882948, 0.46947145, 0.86602527, -0.23473589, 0.44147363, 0, 20, 0)
 light_color = Color(1, 0.82, 0.6, 1)
 light_energy = 2.2
-light_angular_distance = 1.5
 light_volumetric_fog_energy = 0.4
+light_angular_distance = 1.5
 shadow_enabled = true
 shadow_bias = 0.05
-shadow_blur = 1.0
 directional_shadow_mode = 1
 directional_shadow_split_1 = 0.15
 directional_shadow_max_distance = 50.0
 
-[node name="Lighting" type="Node" parent="." node_paths=PackedStringArray("sun", "world_environment")]
+[node name="Lighting" type="Node" parent="." unique_id=734074729 node_paths=PackedStringArray("sun", "world_environment")]
 script = ExtResource("8_light")
 sun = NodePath("../Sun")
 world_environment = NodePath("../WorldEnvironment")
 
-[node name="Ground" type="StaticBody3D" parent="."]
+[node name="Ground" type="StaticBody3D" parent="." unique_id=890455262]
 
-[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+[node name="Mesh" type="MeshInstance3D" parent="Ground" unique_id=1346933032]
 mesh = SubResource("PlaneMesh_ground")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=747678380]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("BoxShape3D_ground")
 
-[node name="PathNS" type="MeshInstance3D" parent="Ground"]
+[node name="PathNS" type="MeshInstance3D" parent="Ground" unique_id=784846263]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
 mesh = SubResource("PlaneMesh_path_ns")
 
-[node name="PathEW" type="MeshInstance3D" parent="Ground"]
+[node name="PathEW" type="MeshInstance3D" parent="Ground" unique_id=1551636481]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
 mesh = SubResource("PlaneMesh_path_ew")
 
-[node name="Houses" type="Node3D" parent="."]
+[node name="Houses" type="Node3D" parent="." unique_id=297347395]
 
-[node name="CasaComun1" parent="Houses" instance=ExtResource("9_casa")]
+[node name="CasaComun1" parent="Houses" unique_id=2051631224 instance=ExtResource("9_casa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, -10)
 
-[node name="CasaComun2" parent="Houses" instance=ExtResource("9_casa")]
+[node name="CasaComun2" parent="Houses" unique_id=1793311453 instance=ExtResource("9_casa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -11)
 
-[node name="CasaComun3" parent="Houses" instance=ExtResource("9_casa")]
+[node name="CasaComun3" parent="Houses" unique_id=1505387562 instance=ExtResource("9_casa")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9, 0, 9)
 
-[node name="CasaCarreta" parent="Houses" instance=ExtResource("10_carreta")]
+[node name="CasaCarreta" parent="Houses" unique_id=645071242 instance=ExtResource("10_carreta")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 5.2)
 
-[node name="Trees" type="Node3D" parent="."]
+[node name="Trees" type="Node3D" parent="." unique_id=469768060]
 
-[node name="Tree1" parent="Trees" instance=ExtResource("5_arbol")]
+[node name="Tree1" parent="Trees" unique_id=94446484 instance=ExtResource("5_arbol")]
 transform = Transform3D(-1.0247, 0, -0.0519, 0, 1.026, 0, 0.0519, 0, -1.0247, -16, 0, -4)
-instance_params = {"hue_variation": 0.86, "canopy_saturation": 0.91}
+instance_params = {
+"canopy_saturation": 0.91,
+"hue_variation": 0.86
+}
 
-[node name="Tree2" parent="Trees" instance=ExtResource("5_arbol")]
+[node name="Tree2" parent="Trees" unique_id=1995352158 instance=ExtResource("5_arbol")]
 transform = Transform3D(-0.8406, 0, -0.0632, 0, 0.843, 0, 0.0632, 0, -0.8406, -3.2, 0, -21.5)
-instance_params = {"hue_variation": -0.77, "canopy_saturation": 1.05}
+instance_params = {
+"canopy_saturation": 1.05,
+"hue_variation": -0.77
+}
 
-[node name="Tree3" parent="Trees" instance=ExtResource("5_arbol")]
+[node name="Tree3" parent="Trees" unique_id=623345785 instance=ExtResource("5_arbol")]
 transform = Transform3D(0.9669, 0, -0.1827, 0, 0.984, 0, 0.1827, 0, 0.9669, 3.6, 0, -22)
-instance_params = {"hue_variation": 0.77, "canopy_saturation": 1.04}
+instance_params = {
+"canopy_saturation": 1.04,
+"hue_variation": 0.77
+}
 
-[node name="Tree4" parent="Trees" instance=ExtResource("5_arbol")]
+[node name="Tree4" parent="Trees" unique_id=816955850 instance=ExtResource("5_arbol")]
 transform = Transform3D(-0.027, 0, 0.8146, 0, 0.815, 0, -0.8146, 0, -0.027, 16.5, 0, -6)
-instance_params = {"hue_variation": 0.89, "canopy_saturation": 1.09}
+instance_params = {
+"canopy_saturation": 1.09,
+"hue_variation": 0.89
+}
 
-[node name="Tree5" parent="Trees" instance=ExtResource("5_arbol")]
+[node name="Tree5" parent="Trees" unique_id=486639266 instance=ExtResource("5_arbol")]
 transform = Transform3D(0.0736, 0, 1.1076, 0, 1.11, 0, -1.1076, 0, 0.0736, -21, 0, 1)
-instance_params = {"hue_variation": -0.03, "canopy_saturation": 1.0}
+instance_params = {
+"canopy_saturation": 1.0,
+"hue_variation": -0.03
+}
 
-[node name="Tree6" parent="Trees" instance=ExtResource("5_arbol")]
+[node name="Tree6" parent="Trees" unique_id=160322088 instance=ExtResource("5_arbol")]
 transform = Transform3D(0.9613, 0, 0.245, 0, 0.992, 0, -0.245, 0, 0.9613, 21, 0, -1)
-instance_params = {"hue_variation": 0.43, "canopy_saturation": 1.03}
+instance_params = {
+"canopy_saturation": 1.03,
+"hue_variation": 0.43
+}
 
-[node name="Tree7" parent="Trees" instance=ExtResource("5_arbol")]
+[node name="Tree7" parent="Trees" unique_id=2068328046 instance=ExtResource("5_arbol")]
 transform = Transform3D(-0.6422, 0, 0.5163, 0, 0.824, 0, -0.5163, 0, -0.6422, -5, 0, 17)
-instance_params = {"hue_variation": -0.97, "canopy_saturation": 1.03}
+instance_params = {
+"canopy_saturation": 1.03,
+"hue_variation": -0.97
+}
 
-[node name="Tree8" parent="Trees" instance=ExtResource("5_arbol")]
+[node name="Tree8" parent="Trees" unique_id=21667537 instance=ExtResource("5_arbol")]
 transform = Transform3D(1.0604, 0, 0.3282, 0, 1.11, 0, -0.3282, 0, 1.0604, 4, 0, 12)
-instance_params = {"hue_variation": -0.97, "canopy_saturation": 1.0}
+instance_params = {
+"canopy_saturation": 1.0,
+"hue_variation": -0.97
+}
 
-[node name="Tree9" parent="Trees" instance=ExtResource("5_arbol")]
+[node name="Tree9" parent="Trees" unique_id=510863269 instance=ExtResource("5_arbol")]
 transform = Transform3D(-0.9157, 0, 0.048, 0, 0.917, 0, -0.048, 0, -0.9157, -17, 0, 15)
-instance_params = {"hue_variation": -0.71, "canopy_saturation": 0.94}
+instance_params = {
+"canopy_saturation": 0.94,
+"hue_variation": -0.71
+}
 
-[node name="Tree10" parent="Trees" instance=ExtResource("5_arbol")]
+[node name="Tree10" parent="Trees" unique_id=1832845625 instance=ExtResource("5_arbol")]
 transform = Transform3D(0.418, 0, -1.0142, 0, 1.097, 0, 1.0142, 0, 0.418, 12, 0, 13)
-instance_params = {"hue_variation": -0.11, "canopy_saturation": 0.95}
+instance_params = {
+"canopy_saturation": 0.95,
+"hue_variation": -0.11
+}
 
-[node name="Lamps" type="Node3D" parent="."]
+[node name="Lamps" type="Node3D" parent="." unique_id=962626933]
 
-[node name="Lamp1" parent="Lamps" instance=ExtResource("6_lamp")]
+[node name="Lamp1" parent="Lamps" unique_id=1731353560 instance=ExtResource("6_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -3)
 
-[node name="Lamp2" parent="Lamps" instance=ExtResource("6_lamp")]
+[node name="Lamp2" parent="Lamps" unique_id=1628887458 instance=ExtResource("6_lamp")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.5, 0, 3)
 
-[node name="Lamp3" parent="Lamps" instance=ExtResource("6_lamp")]
+[node name="Lamp3" parent="Lamps" unique_id=1881295129 instance=ExtResource("6_lamp")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -5, 0, 2.5)
 
-[node name="Breakables" type="Node3D" parent="."]
+[node name="Breakables" type="Node3D" parent="." unique_id=233595777]
 
-[node name="Arbusto1" parent="Breakables" instance=ExtResource("11_arbusto")]
+[node name="Arbusto1" parent="Breakables" unique_id=731103334 instance=ExtResource("11_arbusto")]
 transform = Transform3D(0.9848, 0, -0.1736, 0, 1, 0, 0.1736, 0, 0.9848, -19.5, 0, -9)
 
-[node name="Arbusto2" parent="Breakables" instance=ExtResource("11_arbusto")]
+[node name="Arbusto2" parent="Breakables" unique_id=740677463 instance=ExtResource("11_arbusto")]
 transform = Transform3D(0.342, 0, -0.9397, 0, 1, 0, 0.9397, 0, 0.342, -21.1, 0, -7.8)
 
-[node name="Arbusto3" parent="Breakables" instance=ExtResource("11_arbusto")]
+[node name="Arbusto3" parent="Breakables" unique_id=913005305 instance=ExtResource("11_arbusto")]
 transform = Transform3D(-0.866, 0, -0.5, 0, 1, 0, 0.5, 0, -0.866, -19.8, 0, -10.4)
 
-[node name="Arbusto4" parent="Breakables" instance=ExtResource("11_arbusto")]
+[node name="Arbusto4" parent="Breakables" unique_id=1815276537 instance=ExtResource("11_arbusto")]
 transform = Transform3D(-0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, -0.9397, 19.5, 0, -10)
 
-[node name="Arbusto5" parent="Breakables" instance=ExtResource("11_arbusto")]
+[node name="Arbusto5" parent="Breakables" unique_id=1711931155 instance=ExtResource("11_arbusto")]
 transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, 21.2, 0, -10.6)
 
-[node name="Arbusto6" parent="Breakables" instance=ExtResource("11_arbusto")]
+[node name="Arbusto6" parent="Breakables" unique_id=992891267 instance=ExtResource("11_arbusto")]
 transform = Transform3D(-0.342, 0, -0.9397, 0, 1, 0, 0.9397, 0, -0.342, 19.3, 0, -11.6)
 
-[node name="Arbusto7" parent="Breakables" instance=ExtResource("11_arbusto")]
+[node name="Arbusto7" parent="Breakables" unique_id=845037922 instance=ExtResource("11_arbusto")]
 transform = Transform3D(-0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, -0.1736, -9.5, 0, 19.5)
 
-[node name="Arbusto8" parent="Breakables" instance=ExtResource("11_arbusto")]
+[node name="Arbusto8" parent="Breakables" unique_id=447217982 instance=ExtResource("11_arbusto")]
 transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, -10.8, 0, 20.4)
 
-[node name="Vasija1" parent="Breakables" instance=ExtResource("13_vasija")]
-transform = Transform3D(1.0, 0, -0.0, 0, 1, 0, 0.0, 0, 1.0, -5.5, 0, -3.3)
+[node name="Vasija1" parent="Breakables" unique_id=1944215988 instance=ExtResource("13_vasija")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -3.3)
 
-[node name="Caja1" parent="Breakables" instance=ExtResource("14_caja")]
+[node name="Caja1" parent="Breakables" unique_id=104745456 instance=ExtResource("14_caja")]
 transform = Transform3D(0.9781, 0, -0.2079, 0, 1, 0, 0.2079, 0, 0.9781, 11.5, 0, -4.3)
 
-[node name="Vasija2" parent="Breakables" instance=ExtResource("13_vasija")]
-transform = Transform3D(1.0, 0, -0.0, 0, 1, 0, 0.0, 0, 1.0, 12.8, 0, 6.5)
+[node name="Vasija2" parent="Breakables" unique_id=1014846412 instance=ExtResource("13_vasija")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8, 0, 6.5)
 
-[node name="Caja2" parent="Breakables" instance=ExtResource("14_caja")]
+[node name="Caja2" parent="Breakables" unique_id=1920277150 instance=ExtResource("14_caja")]
 transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, -3.4, 0, 15.3)
 
-[node name="MunecoEntrenamiento" parent="Breakables" instance=ExtResource("12_muneco")]
-transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 4.5, 0, -2.8)
+[node name="MunecoEntrenamiento" parent="Breakables" unique_id=893204392 instance=ExtResource("12_muneco")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 1.4044158, -2.3841858e-07, -1.1088746)
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
+[node name="Player" parent="." unique_id=587706223 instance=ExtResource("2_player")]
 
-[node name="OctopathCamera" parent="." node_paths=PackedStringArray("target") instance=ExtResource("3_cam")]
+[node name="OctopathCamera" parent="." unique_id=40600298 node_paths=PackedStringArray("target") instance=ExtResource("3_cam")]
+transform = Transform3D(1, 0, 0, 0, 0.95105654, 0.309017, 0, -0.309017, 0.95105654, 0, 5.5262384, 13.314792)
 target = NodePath("../Player")
 
-[node name="Vignette" parent="." instance=ExtResource("7_vig")]
+[node name="Vignette" parent="." unique_id=1429544993 instance=ExtResource("7_vig")]
 
-[node name="HUD" parent="." instance=ExtResource("15_hud")]
+[node name="HUD" parent="." unique_id=196564384 instance=ExtResource("15_hud")]

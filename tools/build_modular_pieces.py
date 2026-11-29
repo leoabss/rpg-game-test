@@ -375,4 +375,5 @@ def main():
         print("PIEZA %-28s L=%.1f H=%.2f T=%.2f caras=%d" % (name, info["length_m"], info["height_m"], info["thickness_m"], info["faces"]))
 
 
-main()
+if __name__ == "__main__":
+    main()

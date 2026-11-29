@@ -1,0 +1,19 @@
+{
+ "kind": "terreno",
+ "height_m": 2.0,
+ "size_m": [
+  4,
+  2,
+  2
+ ],
+ "bbox": [
+  0,
+  4,
+  0,
+  2,
+  -2,
+  0
+ ],
+ "name": "borde_cesped_acantilado",
+ "faces": 5
+}

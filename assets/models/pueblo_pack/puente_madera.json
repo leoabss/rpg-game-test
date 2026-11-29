@@ -1,0 +1,17 @@
+{
+ "kind": "puente",
+ "span_m": 6.0,
+ "direction": "+X",
+ "deck_y_m": 0.35,
+ "width_m": 2.5,
+ "bbox": [
+  -1.0,
+  7.0,
+  0,
+  1.2,
+  -1.25,
+  1.25
+ ],
+ "name": "puente_madera",
+ "faces": 45
+}

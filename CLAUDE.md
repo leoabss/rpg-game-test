@@ -21,7 +21,7 @@ Blender: `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe` (usar en 
 
 Siempre correr la verificación headless después de cambiar scripts o escenas.
 
-Tests (input simulado, headless): `tests/test_combat.gd` → debe imprimir `RESULTADO: OK (0 fallos)`.
+Tests (input simulado, headless): `tests/test_combat.gd` y `tests/test_terrain.gd` (escaleras, pendiente y puentes del ejemplo del catálogo) → deben imprimir `RESULTADO: OK (0 fallos)`.
 ```bash
 "/c/Users/daniel/Downloads/GODOT/Godot_v4.7.2-stable_win64_console.exe" --headless --path . -s res://tests/test_combat.gd
 ```
@@ -45,7 +45,7 @@ scripts/                 GDScript, espejando la estructura de scenes/ (player/, 
 shaders/                 .gdshader (vignette, prop_hd2d, foliage_hd2d) + includes/hd2d_prop_common.gdshaderinc
 resources/               Recursos compartidos (.tres): hd2d_environment.tres, hero_frames.tres (generado)
 tests/                   Tests con input simulado (correr con -s)
-tools/                   Scripts de línea de comandos (build_sprite_frames.gd, optimize_model.py y build_modular_pieces.py para Blender, build_town_pack.py)
+tools/                   Scripts de línea de comandos (build_sprite_frames.gd, optimize_model.py / build_modular_pieces.py / build_terrain_pieces.py para Blender, build_town_pack.py)
 assets/sprites/<pj>/     Exports de PixelLab tal cual (metadata.json + PNGs) + sprite_import.json
 assets/sprites/pueblo/   PNG del town_pack procesados (sin halo blanco) para los Sprite3D
 assets/town_pack/        Pack original de PNG (fuente; tiene .gdignore). _indice.png + _lista.txt
@@ -166,6 +166,19 @@ python tools/build_town_pack.py catalog     # añade/actualiza sus filas en el c
 - Postes por pieza en `PIECES` (rangos de píxeles; la detección automática por alpha confunde trozos de piedra y el arco del portón con postes). Postes intermedios con ancho/alto proporcionales al PNG (remates finos).
 - Material importado: alpha scissor 0.5, filtro nearest, cull back (macizo) / disabled (panel). Escena: `StaticBody3D` + GLB + caja de colisión (L × H × grosor); 26/26 frenan al héroe.
 - Catálogo: fila de piezas (cada tramo + su pilar de cierre) y fila de tiradas encadenadas.
+
+## Terreno caminable (escaleras, puentes, plataforma, pendiente, acantilado)
+
+```bash
+"/c/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup --python tools/build_terrain_pieces.py -- [--only a,b] [--preview DIR]
+python tools/build_town_pack.py catalog
+```
+- `tools/build_terrain_pieces.py` (reutiliza `build_modular_pieces.py`): misma salida (`assets/models/pueblo_pack/`, `scenes/props/pueblo/`), mismo estilo (PNG del pack como textura, low-poly). Colisiones por pieza en el `.json`/escena: `box`, `convex` (rampas) o `concave` (tablero del puente de piedra + pretiles).
+- **Desniveles estándar de 1 m y 2 m**: escaleras cortas (`escalera_piedra_01/02/03`) 1 m, largas (`_larga_01/02`, 3 m de ancho) 2 m; plataforma de dos niveles 1 m y 2 m; acantilado 2 m; pendiente 1 m. Pendientes de las rampas: escaleras 33.7°, pendiente 14° (< 45°, el máximo del CharacterBody3D).
+- **Pivotes**: terreno (plataforma 6×6, acantilado en tramos de 4×2, pendiente 4×3) en la esquina delantera-izquierda-inferior, ocupa +X y −Z; escaleras en el pie (borde delantero, centradas en X), suben hacia −Z — para apoyarla contra una cara en z = zf, ponerla en z = zf + `run_m`; puentes en el centro del extremo inicial, cruzan 6 m hacia +X con rampas de acceso de 1 m y paredes laterales invisibles (madera: tablero a 0.35 m; piedra: arco de 0.3 a 1.3 m).
+- Escaleras: la colisión es una **rampa invisible** (prisma convexo), los peldaños son solo visuales.
+- Tapas de césped con `assets/textures/suelos/suelo_cesped_02.png` repetido cada 3 m en coordenadas del mundo (los recortes de césped del PNG eran de 40–100 px y estirados se veían borrosos); las caras de roca usan su recorte del PNG. **Los recortes del PNG deben quedar dentro de la zona opaca** (los bordes del arte son irregulares y con alpha; con material opaco salen huecos/artefactos).
+- Catálogo: fila "Terreno y estructuras caminables" + nodo `EjemploTerreno` (acantilado de 12 m + escalera larga, plataforma con escaleras a cada nivel, pendiente, arroyo de 4 m con los dos puentes). `tests/test_terrain.gd` lo recorre.
 
 ## Desvanecido de oclusión (cámara)
 

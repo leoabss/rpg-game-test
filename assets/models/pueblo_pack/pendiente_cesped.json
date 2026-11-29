@@ -1,0 +1,20 @@
+{
+ "kind": "terreno",
+ "rise_m": 1.0,
+ "size_m": [
+  4.0,
+  1.0,
+  3.0
+ ],
+ "slope_deg": 14.0,
+ "bbox": [
+  0,
+  4.0,
+  0,
+  1.0,
+  -3.0,
+  0
+ ],
+ "name": "pendiente_cesped",
+ "faces": 4
+}

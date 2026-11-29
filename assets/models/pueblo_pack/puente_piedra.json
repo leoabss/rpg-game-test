@@ -1,0 +1,20 @@
+{
+ "kind": "puente",
+ "span_m": 6.0,
+ "direction": "+X",
+ "deck_y_m": [
+  0.3,
+  1.3
+ ],
+ "width_m": 2.5,
+ "bbox": [
+  -1.0,
+  7.0,
+  0,
+  1.9,
+  -1.25,
+  1.25
+ ],
+ "name": "puente_piedra",
+ "faces": 118
+}

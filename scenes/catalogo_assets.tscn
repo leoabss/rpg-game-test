@@ -113,28 +113,41 @@
 [ext_resource type="PackedScene" path="res://scenes/props/pueblo/valla_madera_baja.tscn" id="111_r"]
 [ext_resource type="PackedScene" path="res://scenes/props/pueblo/valla_madera_con_enredadera.tscn" id="112_r"]
 [ext_resource type="PackedScene" path="res://scenes/props/pueblo/valla_madera_esquina.tscn" id="113_r"]
-[ext_resource type="Material" path="res://assets/textures/suelos/suelo_adoquin_01.tres" id="114_r"]
-[ext_resource type="Material" path="res://assets/textures/suelos/suelo_adoquin_02.tres" id="115_r"]
-[ext_resource type="Material" path="res://assets/textures/suelos/suelo_adoquin_03.tres" id="116_r"]
-[ext_resource type="Material" path="res://assets/textures/suelos/suelo_adoquin_con_cesped.tres" id="117_r"]
-[ext_resource type="Material" path="res://assets/textures/suelos/suelo_arena.tres" id="118_r"]
-[ext_resource type="Material" path="res://assets/textures/suelos/suelo_cesped_01.tres" id="119_r"]
-[ext_resource type="Material" path="res://assets/textures/suelos/suelo_cesped_03.tres" id="120_r"]
-[ext_resource type="Material" path="res://assets/textures/suelos/suelo_tierra_01.tres" id="121_r"]
-[ext_resource type="Material" path="res://assets/textures/suelos/suelo_tierra_02.tres" id="122_r"]
-[ext_resource type="Material" path="res://assets/textures/suelos/suelo_tierra_borde_piedra.tres" id="123_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/borde_cesped_acantilado.tscn" id="114_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/escalera_piedra_01.tscn" id="115_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/escalera_piedra_02.tscn" id="116_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/escalera_piedra_03.tscn" id="117_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/escalera_piedra_larga_01.tscn" id="118_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/escalera_piedra_larga_02.tscn" id="119_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/pendiente_cesped.tscn" id="120_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/plataforma_cesped_dos_niveles.tscn" id="121_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/puente_madera.tscn" id="122_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/puente_piedra.tscn" id="123_r"]
 [ext_resource type="Material" path="res://assets/textures/suelos/agua.tres" id="124_r"]
-[ext_resource type="Material" path="res://assets/textures/suelos/orilla_agua.tres" id="125_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/suelo_adoquin_01.tres" id="125_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/suelo_adoquin_02.tres" id="126_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/suelo_adoquin_03.tres" id="127_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/suelo_adoquin_con_cesped.tres" id="128_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/suelo_arena.tres" id="129_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/suelo_cesped_01.tres" id="130_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/suelo_cesped_03.tres" id="131_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/suelo_tierra_01.tres" id="132_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/suelo_tierra_02.tres" id="133_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/suelo_tierra_borde_piedra.tres" id="134_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/orilla_agua.tres" id="135_r"]
 
 [sub_resource type="PlaneMesh" id="Ground_mesh"]
 material = ExtResource("7_r")
-size = Vector2(170, 160)
+size = Vector2(170, 190)
 
 [sub_resource type="BoxShape3D" id="Ground_shape"]
-size = Vector3(170, 1, 160)
+size = Vector3(170, 1, 190)
 
 [sub_resource type="PlaneMesh" id="Swatch"]
 size = Vector2(4, 4)
+
+[sub_resource type="PlaneMesh" id="Arroyo"]
+size = Vector2(4, 18)
 
 [node name="CatalogoAssets" type="Node3D"]
 
@@ -159,11 +172,11 @@ world_environment = NodePath("../WorldEnvironment")
 [node name="Ground" type="StaticBody3D" parent="."]
 
 [node name="Mesh" type="MeshInstance3D" parent="Ground"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 60)
 mesh = SubResource("Ground_mesh")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 60)
 shape = SubResource("Ground_shape")
 
 [node name="Edificios" type="Node3D" parent="."]
@@ -2234,6 +2247,231 @@ text = "reja + portón + reja"
 font_size = 16
 outline_size = 6
 
+[node name="Terreno" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 104)
+
+[node name="Titulo" type="Label3D" parent="Terreno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.5, 2.5, 0)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "Terreno y estructuras caminables"
+font_size = 64
+outline_size = 12
+
+[node name="HeroeEscala" type="AnimatedSprite3D" parent="Terreno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.5, 0, 0.8)
+offset = Vector2(0, 23)
+pixel_size = 0.0359
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = ExtResource("6_r")
+animation = &"idle_down"
+
+[node name="HeroeEscalaLabel" type="Label3D" parent="Terreno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.5, 0.02, 1.7)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(0.7, 0.9, 1, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "Héroe 1.65 m"
+font_size = 18
+outline_size = 6
+
+[node name="Item00" parent="Terreno" instance=ExtResource("114_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.5, 0, 0)
+
+[node name="Label00" type="Label3D" parent="Terreno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.5, 0.02, 1.85)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "borde_cesped_acantilado"
+font_size = 16
+outline_size = 6
+
+[node name="Item01" parent="Terreno" instance=ExtResource("115_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.5, 0, 0)
+
+[node name="Label01" type="Label3D" parent="Terreno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.5, 0.02, 1.6)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "escalera_piedra_01"
+font_size = 16
+outline_size = 6
+
+[node name="Item02" parent="Terreno" instance=ExtResource("116_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 0, 0)
+
+[node name="Label02" type="Label3D" parent="Terreno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 0.02, 1.6)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "escalera_piedra_02"
+font_size = 16
+outline_size = 6
+
+[node name="Item03" parent="Terreno" instance=ExtResource("117_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0, 0)
+
+[node name="Label03" type="Label3D" parent="Terreno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0.02, 1.6)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "escalera_piedra_03"
+font_size = 16
+outline_size = 6
+
+[node name="Item04" parent="Terreno" instance=ExtResource("118_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 0)
+
+[node name="Label04" type="Label3D" parent="Terreno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.02, 2.35)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "escalera_piedra_larga_01"
+font_size = 16
+outline_size = 6
+
+[node name="Item05" parent="Terreno" instance=ExtResource("119_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="Label05" type="Label3D" parent="Terreno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.02, 2.35)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "escalera_piedra_larga_02"
+font_size = 16
+outline_size = 6
+
+[node name="Item06" parent="Terreno" instance=ExtResource("120_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="Label06" type="Label3D" parent="Terreno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.02, 2.35)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "pendiente_cesped"
+font_size = 16
+outline_size = 6
+
+[node name="Item07" parent="Terreno" instance=ExtResource("121_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 0)
+
+[node name="Label07" type="Label3D" parent="Terreno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0.02, 3.85)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "plataforma_cesped_dos_niveles"
+font_size = 16
+outline_size = 6
+
+[node name="Item08" parent="Terreno" instance=ExtResource("122_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0, 0)
+
+[node name="Label08" type="Label3D" parent="Terreno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 0.02, 2.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "puente_madera"
+font_size = 16
+outline_size = 6
+
+[node name="Item09" parent="Terreno" instance=ExtResource("123_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 0, 0)
+
+[node name="Label09" type="Label3D" parent="Terreno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 0.02, 2.1)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "puente_piedra"
+font_size = 16
+outline_size = 6
+
+[node name="EjemploTerreno" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 124)
+
+[node name="Titulo" type="Label3D" parent="EjemploTerreno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 4, 2)
+pixel_size = 0.01
+billboard = 1
+cast_shadow = 0
+modulate = Color(1, 0.96, 0.85, 1)
+outline_modulate = Color(0.1, 0.06, 0.03, 1)
+text = "Ejemplo: acantilado + escaleras + plataforma + pendiente + arroyo con puentes"
+font_size = 56
+outline_size = 11
+
+[node name="Acantilado0" parent="EjemploTerreno" instance=ExtResource("114_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Acantilado1" parent="EjemploTerreno" instance=ExtResource("114_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="Acantilado2" parent="EjemploTerreno" instance=ExtResource("114_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+
+[node name="EscaleraAcantilado" parent="EjemploTerreno" instance=ExtResource("118_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 3)
+
+[node name="Plataforma" parent="EjemploTerreno" instance=ExtResource("121_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
+
+[node name="EscaleraNivel1" parent="EjemploTerreno" instance=ExtResource("115_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 1.5)
+
+[node name="EscaleraNivel2" parent="EjemploTerreno" instance=ExtResource("116_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 1, -1)
+
+[node name="Pendiente" parent="EjemploTerreno" instance=ExtResource("120_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, -1.5)
+
+[node name="Arroyo" type="MeshInstance3D" parent="EjemploTerreno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0.03, -3)
+mesh = SubResource("Arroyo")
+material_override = ExtResource("124_r")
+
+[node name="PuenteMadera" parent="EjemploTerreno" instance=ExtResource("122_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 2)
+
+[node name="PuentePiedra" parent="EjemploTerreno" instance=ExtResource("123_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -6)
+
 [node name="Suelos" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 66)
 
@@ -2251,7 +2489,7 @@ outline_size = 12
 [node name="Muestra00" type="MeshInstance3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.6, 0.02, 0)
 mesh = SubResource("Swatch")
-material_override = ExtResource("114_r")
+material_override = ExtResource("125_r")
 
 [node name="Label00" type="Label3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.6, 0.04, 2.6)
@@ -2267,7 +2505,7 @@ outline_size = 6
 [node name="Muestra01" type="MeshInstance3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.02, 0)
 mesh = SubResource("Swatch")
-material_override = ExtResource("115_r")
+material_override = ExtResource("126_r")
 
 [node name="Label01" type="Label3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.04, 2.6)
@@ -2283,7 +2521,7 @@ outline_size = 6
 [node name="Muestra02" type="MeshInstance3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.4, 0.02, 0)
 mesh = SubResource("Swatch")
-material_override = ExtResource("116_r")
+material_override = ExtResource("127_r")
 
 [node name="Label02" type="Label3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.4, 0.04, 2.6)
@@ -2299,7 +2537,7 @@ outline_size = 6
 [node name="Muestra03" type="MeshInstance3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.8, 0.02, 0)
 mesh = SubResource("Swatch")
-material_override = ExtResource("117_r")
+material_override = ExtResource("128_r")
 
 [node name="Label03" type="Label3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.8, 0.04, 2.6)
@@ -2315,7 +2553,7 @@ outline_size = 6
 [node name="Muestra04" type="MeshInstance3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0.02, 0)
 mesh = SubResource("Swatch")
-material_override = ExtResource("118_r")
+material_override = ExtResource("129_r")
 
 [node name="Label04" type="Label3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0.04, 2.6)
@@ -2331,7 +2569,7 @@ outline_size = 6
 [node name="Muestra05" type="MeshInstance3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0.02, 0)
 mesh = SubResource("Swatch")
-material_override = ExtResource("119_r")
+material_override = ExtResource("130_r")
 
 [node name="Label05" type="Label3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0.04, 2.6)
@@ -2363,7 +2601,7 @@ outline_size = 6
 [node name="Muestra07" type="MeshInstance3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.02, 0)
 mesh = SubResource("Swatch")
-material_override = ExtResource("120_r")
+material_override = ExtResource("131_r")
 
 [node name="Label07" type="Label3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.04, 2.6)
@@ -2379,7 +2617,7 @@ outline_size = 6
 [node name="Muestra08" type="MeshInstance3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0.02, 0)
 mesh = SubResource("Swatch")
-material_override = ExtResource("121_r")
+material_override = ExtResource("132_r")
 
 [node name="Label08" type="Label3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0.04, 2.6)
@@ -2395,7 +2633,7 @@ outline_size = 6
 [node name="Muestra09" type="MeshInstance3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 0.02, 0)
 mesh = SubResource("Swatch")
-material_override = ExtResource("122_r")
+material_override = ExtResource("133_r")
 
 [node name="Label09" type="Label3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 0.04, 2.6)
@@ -2411,7 +2649,7 @@ outline_size = 6
 [node name="Muestra10" type="MeshInstance3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 0.02, 0)
 mesh = SubResource("Swatch")
-material_override = ExtResource("123_r")
+material_override = ExtResource("134_r")
 
 [node name="Label10" type="Label3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 0.04, 2.6)
@@ -2443,7 +2681,7 @@ outline_size = 6
 [node name="Muestra12" type="MeshInstance3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.6, 0.02, 0)
 mesh = SubResource("Swatch")
-material_override = ExtResource("125_r")
+material_override = ExtResource("135_r")
 
 [node name="Label12" type="Label3D" parent="Suelos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.6, 0.04, 2.6)
@@ -2457,7 +2695,7 @@ font_size = 16
 outline_size = 6
 
 [node name="Player" parent="." instance=ExtResource("3_r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 100)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 132)
 
 [node name="OctopathCamera" parent="." node_paths=PackedStringArray("target") instance=ExtResource("4_r")]
 target = NodePath("../Player")

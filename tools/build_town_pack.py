@@ -423,6 +423,36 @@ def load_modular_pieces():
     return out
 
 
+def build_terrain_example(sc, terr, ox, oz):
+    """Ejemplo combinado: acantilado de 2 m + escalera larga, plataforma de dos
+    niveles con escaleras de 1 m, pendiente y un arroyo con los dos puentes.
+    Las posiciones siguen las convenciones de build_terrain_pieces.py."""
+    node = "EjemploTerreno"
+    sc.nodes.append(f'[node name="{node}" type="Node3D" parent="."]\ntransform = {T(ox, 0, oz)}\n')
+    label(sc, node, "Titulo", "Ejemplo: acantilado + escaleras + plataforma + pendiente + arroyo con puentes", -2.0, 4.0, 2.0, 56)
+
+    def put(name, x, y, z, tag):
+        res = sc.res("PackedScene", "res://scenes/props/pueblo/%s.tscn" % name)
+        sc.nodes.append(f'[node name="{tag}" parent="{node}" instance=ExtResource("{res}")]\ntransform = {T(x, y, z)}\n')
+
+    for i in range(3):  # acantilado de 12 m (3 tramos de 4 m), 2 m de alto
+        put("borde_cesped_acantilado", 4.0 * i, 0, 0, "Acantilado%d" % i)
+    run2 = terr["escalera_piedra_larga_01"]["run_m"]
+    put("escalera_piedra_larga_01", 6.0, 0, run2, "EscaleraAcantilado")   # sube 2 m hasta el borde
+    put("plataforma_cesped_dos_niveles", 15.0, 0, 0, "Plataforma")
+    run1 = terr["escalera_piedra_01"]["run_m"]
+    put("escalera_piedra_01", 17.0, 0, run1, "EscaleraNivel1")            # suelo -> nivel 1 m
+    put("escalera_piedra_02", 18.5, 1.0, -2.5 + run1, "EscaleraNivel2")  # nivel 1 m -> 2 m
+    put("pendiente_cesped", 21.0, 0, -1.5, "Pendiente")                   # alta (1 m) contra la plataforma
+    # Arroyo de 4 m (x 31..35) a lo largo de Z, con los dos puentes de 6 m cruzándolo.
+    water = sc.res("Material", "res://assets/textures/suelos/agua.tres")
+    sc.sub.append('[sub_resource type="PlaneMesh" id="Arroyo"]\nsize = Vector2(4, 18)\n')
+    sc.nodes.append(f'[node name="Arroyo" type="MeshInstance3D" parent="{node}"]\ntransform = {T(33.0, 0.03, -3.0)}\n'
+                    f'mesh = SubResource("Arroyo")\nmaterial_override = ExtResource("{water}")\n')
+    put("puente_madera", 30.0, 0, 2.0, "PuenteMadera")
+    put("puente_piedra", 30.0, 0, -6.0, "PuentePiedra")
+
+
 def build_catalog(sprites, models, floors):
     sc = Scene()
     env = sc.res("Environment", "res://resources/hd2d_environment.tres")
@@ -432,8 +462,8 @@ def build_catalog(sprites, models, floors):
     vig = sc.res("PackedScene", "res://scenes/ui/vignette.tscn")
     hero_frames = sc.res("SpriteFrames", "res://resources/hero_frames.tres")
     grass = sc.res("Material", "res://assets/textures/suelos/suelo_cesped_02.tres")
-    sc.sub.append('[sub_resource type="PlaneMesh" id="Ground_mesh"]\nmaterial = ExtResource("%s")\nsize = Vector2(170, 160)\n' % grass)
-    sc.sub.append('[sub_resource type="BoxShape3D" id="Ground_shape"]\nsize = Vector3(170, 1, 160)\n')
+    sc.sub.append('[sub_resource type="PlaneMesh" id="Ground_mesh"]\nmaterial = ExtResource("%s")\nsize = Vector2(170, 190)\n' % grass)
+    sc.sub.append('[sub_resource type="BoxShape3D" id="Ground_shape"]\nsize = Vector3(170, 1, 190)\n')
     sc.sub.append('[sub_resource type="PlaneMesh" id="Swatch"]\nsize = Vector2(4, 4)\n')
     sc.nodes.append('[node name="CatalogoAssets" type="Node3D"]\n')
     sc.nodes.append(f'[node name="WorldEnvironment" type="WorldEnvironment" parent="."]\nenvironment = ExtResource("{env}")\n')
@@ -444,8 +474,8 @@ def build_catalog(sprites, models, floors):
     sc.nodes.append(f'[node name="Lighting" type="Node" parent="." node_paths=PackedStringArray("sun", "world_environment")]\n'
                     f'script = ExtResource("{light_script}")\nsun = NodePath("../Sun")\nworld_environment = NodePath("../WorldEnvironment")\n')
     sc.nodes.append('[node name="Ground" type="StaticBody3D" parent="."]\n')
-    sc.nodes.append('[node name="Mesh" type="MeshInstance3D" parent="Ground"]\ntransform = %s\nmesh = SubResource("Ground_mesh")\n' % T(0, 0, 45))
-    sc.nodes.append('[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]\ntransform = %s\nshape = SubResource("Ground_shape")\n' % T(0, -0.5, 45))
+    sc.nodes.append('[node name="Mesh" type="MeshInstance3D" parent="Ground"]\ntransform = %s\nmesh = SubResource("Ground_mesh")\n' % T(0, 0, 60))
+    sc.nodes.append('[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]\ntransform = %s\nshape = SubResource("Ground_shape")\n' % T(0, -0.5, 60))
 
     def hero_marker(parent, x, z):
         sc.nodes.append(f'[node name="HeroeEscala" type="AnimatedSprite3D" parent="{parent}"]\ntransform = {T(x, 0, z)}\n'
@@ -510,6 +540,8 @@ def build_catalog(sprites, models, floors):
                   "porton": "pilar_muro_01", "barrera": "pilar_muro_01", "tierra": "pilar_muro_01"}
         mod = []
         for n, info in pack.items():
+            if info["kind"] not in ("tramo", "pilar", "esquina"):
+                continue  # piezas de terreno: fila propia más abajo
             L = info["length_m"]
             scene = "res://scenes/props/pueblo/%s.tscn" % n
             if info["kind"] == "pilar":
@@ -536,6 +568,18 @@ def build_catalog(sprites, models, floors):
                        ("res://scenes/props/pueblo/pilar_muro_03.tscn", 12.0)]))
         row("Tiradas encadenadas (modularidad)", 90, chain, 3.0)
 
+    # Piezas de terreno (tools/build_terrain_pieces.py). bbox = [x0, x1, y0, y1, z0, z1].
+    terr = {n: i for n, i in pack.items() if i["kind"] in ("escalera", "terreno", "puente")} if pack else {}
+    if terr:
+        items = []
+        for n, info in terr.items():
+            x0, x1, _, _, z0, z1 = info["bbox"]
+            w = x1 - x0
+            # Centrar la caja de la pieza en su hueco (cada tipo tiene su pivote).
+            items.append(("res://scenes/props/pueblo/%s.tscn" % n, n, w, "", abs(z1 - z0) + 0.5, -(x0 + x1) / 2))
+        row("Terreno y estructuras caminables", 104, items, 2.0)
+        build_terrain_example(sc, terr, ox=-20.0, oz=124.0)
+
     # Muestras de suelo.
     node = "Suelos"
     sc.nodes.append(f'[node name="{node}" type="Node3D" parent="."]\ntransform = {T(0, 0, 66)}\n')
@@ -549,7 +593,7 @@ def build_catalog(sprites, models, floors):
                         f'mesh = SubResource("Swatch")\nmaterial_override = ExtResource("{mat}")\n')
         label(sc, node, f"Label{i:02d}", k, x, 0.04, 2.6, 16)
 
-    sc.nodes.append(f'[node name="Player" parent="." instance=ExtResource("{player}")]\ntransform = {T(0, 0, 100)}\n')
+    sc.nodes.append(f'[node name="Player" parent="." instance=ExtResource("{player}")]\ntransform = {T(-18, 0, 132)}\n')
     sc.nodes.append(f'[node name="OctopathCamera" parent="." node_paths=PackedStringArray("target") instance=ExtResource("{cam}")]\ntarget = NodePath("../Player")\n')
     sc.nodes.append(f'[node name="Vignette" parent="." instance=ExtResource("{vig}")]\n')
     out = os.path.join(ROOT, "scenes", "catalogo_assets.tscn")

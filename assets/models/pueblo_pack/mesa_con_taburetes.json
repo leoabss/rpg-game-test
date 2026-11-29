@@ -1,0 +1,19 @@
+{
+ "kind": "mueble",
+ "size_m": [
+  2.15,
+  0.75,
+  1.0
+ ],
+ "table_y_m": 0.75,
+ "bbox": [
+  -1.1,
+  1.05,
+  0,
+  0.75,
+  -0.55,
+  0.5
+ ],
+ "name": "mesa_con_taburetes",
+ "faces": 63
+}

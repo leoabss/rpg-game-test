@@ -45,7 +45,7 @@ scripts/                 GDScript, espejando la estructura de scenes/ (player/, 
 shaders/                 .gdshader (vignette, prop_hd2d, foliage_hd2d) + includes/hd2d_prop_common.gdshaderinc
 resources/               Recursos compartidos (.tres): hd2d_environment.tres, hero_frames.tres (generado)
 tests/                   Tests con input simulado (correr con -s)
-tools/                   Scripts de línea de comandos (build_sprite_frames.gd, optimize_model.py / build_modular_pieces.py / build_terrain_pieces.py para Blender, build_town_pack.py)
+tools/                   Scripts de línea de comandos (build_sprite_frames.gd, optimize_model.py / build_modular_pieces.py / build_terrain_pieces.py / build_furniture_pieces.py para Blender, build_town_pack.py)
 assets/sprites/<pj>/     Exports de PixelLab tal cual (metadata.json + PNGs) + sprite_import.json
 assets/sprites/pueblo/   PNG del town_pack procesados (sin halo blanco) para los Sprite3D
 assets/town_pack/        Pack original de PNG (fuente; tiene .gdignore). _indice.png + _lista.txt
@@ -179,6 +179,18 @@ python tools/build_town_pack.py catalog
 - Escaleras: la colisión es una **rampa invisible** (prisma convexo), los peldaños son solo visuales.
 - Tapas de césped con `assets/textures/suelos/suelo_cesped_02.png` repetido cada 3 m en coordenadas del mundo (los recortes de césped del PNG eran de 40–100 px y estirados se veían borrosos); las caras de roca usan su recorte del PNG. **Los recortes del PNG deben quedar dentro de la zona opaca** (los bordes del arte son irregulares y con alpha; con material opaco salen huecos/artefactos).
 - Catálogo: fila "Terreno y estructuras caminables" + nodo `EjemploTerreno` (acantilado de 12 m + escalera larga, plataforma con escaleras a cada nivel, pendiente, arroyo de 4 m con los dos puentes). `tests/test_terrain.gd` lo recorre.
+
+## Mobiliario (bancas y mesas)
+
+```bash
+"/c/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup --python tools/build_furniture_pieces.py -- [--only a,b] [--preview DIR]
+python tools/build_town_pack.py catalog
+```
+- `tools/build_furniture_pieces.py` (reutiliza los dos anteriores): bancas (`banco_*`), mesas redondas (`mesa_redonda_*`), `mesa_con_taburetes`, `mesa_mercado_con_mercancia`, `mesa_pescaderia`. Misma salida y estilo.
+- **Pivote en la base, al centro de la huella**; frente hacia +Z. Medidas reales: asiento 0.45 m (bancas 0.42 de fondo, 1.0–2.0 m de largo, respaldo hasta 1.0 m), mesas 0.75 m (pequeña 0.6), mesas de mercado/pescadería 0.8 m. Grosores generosos (tabla de asiento 0.12, tapas 0.10, patas 0.14–0.15) porque el pack dibuja muebles robustos.
+- Tapas redondas: n-gono elíptico proyectado sobre la elipse de la tapa del PNG. Taburetes macizos (tocones).
+- **Mercancía en expositor inclinado** (`DISPLAY_RISE` 0.7 m, ~42°) hacia el frente: con la cámara del juego (18°) una tapa horizontal se ve de canto; inclinada, la mercancía del PNG ocupa pantalla y se lee.
+- Colisión: caja con la huella y la altura (12/12 frenan al héroe). Catálogo: fila "Mobiliario (bancas y mesas)".
 
 ## Desvanecido de oclusión (cámara)
 

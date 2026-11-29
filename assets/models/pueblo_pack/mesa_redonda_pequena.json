@@ -1,0 +1,19 @@
+{
+ "kind": "mueble",
+ "size_m": [
+  0.7,
+  0.6,
+  0.7
+ ],
+ "table_y_m": 0.6,
+ "bbox": [
+  -0.35,
+  0.35,
+  0,
+  0.6,
+  -0.35,
+  0.35
+ ],
+ "name": "mesa_redonda_pequena",
+ "faces": 37
+}

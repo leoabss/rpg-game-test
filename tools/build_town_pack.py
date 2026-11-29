@@ -462,8 +462,8 @@ def build_catalog(sprites, models, floors):
     vig = sc.res("PackedScene", "res://scenes/ui/vignette.tscn")
     hero_frames = sc.res("SpriteFrames", "res://resources/hero_frames.tres")
     grass = sc.res("Material", "res://assets/textures/suelos/suelo_cesped_02.tres")
-    sc.sub.append('[sub_resource type="PlaneMesh" id="Ground_mesh"]\nmaterial = ExtResource("%s")\nsize = Vector2(170, 190)\n' % grass)
-    sc.sub.append('[sub_resource type="BoxShape3D" id="Ground_shape"]\nsize = Vector3(170, 1, 190)\n')
+    sc.sub.append('[sub_resource type="PlaneMesh" id="Ground_mesh"]\nmaterial = ExtResource("%s")\nsize = Vector2(170, 220)\n' % grass)
+    sc.sub.append('[sub_resource type="BoxShape3D" id="Ground_shape"]\nsize = Vector3(170, 1, 220)\n')
     sc.sub.append('[sub_resource type="PlaneMesh" id="Swatch"]\nsize = Vector2(4, 4)\n')
     sc.nodes.append('[node name="CatalogoAssets" type="Node3D"]\n')
     sc.nodes.append(f'[node name="WorldEnvironment" type="WorldEnvironment" parent="."]\nenvironment = ExtResource("{env}")\n')
@@ -474,8 +474,8 @@ def build_catalog(sprites, models, floors):
     sc.nodes.append(f'[node name="Lighting" type="Node" parent="." node_paths=PackedStringArray("sun", "world_environment")]\n'
                     f'script = ExtResource("{light_script}")\nsun = NodePath("../Sun")\nworld_environment = NodePath("../WorldEnvironment")\n')
     sc.nodes.append('[node name="Ground" type="StaticBody3D" parent="."]\n')
-    sc.nodes.append('[node name="Mesh" type="MeshInstance3D" parent="Ground"]\ntransform = %s\nmesh = SubResource("Ground_mesh")\n' % T(0, 0, 60))
-    sc.nodes.append('[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]\ntransform = %s\nshape = SubResource("Ground_shape")\n' % T(0, -0.5, 60))
+    sc.nodes.append('[node name="Mesh" type="MeshInstance3D" parent="Ground"]\ntransform = %s\nmesh = SubResource("Ground_mesh")\n' % T(0, 0, 70))
+    sc.nodes.append('[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]\ntransform = %s\nshape = SubResource("Ground_shape")\n' % T(0, -0.5, 70))
 
     def hero_marker(parent, x, z):
         sc.nodes.append(f'[node name="HeroeEscala" type="AnimatedSprite3D" parent="{parent}"]\ntransform = {T(x, 0, z)}\n'
@@ -580,6 +580,15 @@ def build_catalog(sprites, models, floors):
         row("Terreno y estructuras caminables", 104, items, 2.0)
         build_terrain_example(sc, terr, ox=-20.0, oz=124.0)
 
+    # Mobiliario (tools/build_furniture_pieces.py): pivote en la base al centro.
+    furn = {n: i for n, i in pack.items() if i["kind"] == "mueble"} if pack else {}
+    if furn:
+        items = []
+        for n, info in furn.items():
+            x0, x1, _, _, z0, z1 = info["bbox"]
+            items.append(("res://scenes/props/pueblo/%s.tscn" % n, n, max(x1 - x0, 1.4), "", abs(z1 - z0) + 0.5, -(x0 + x1) / 2))
+        row("Mobiliario (bancas y mesas)", 142, items, 1.2)
+
     # Muestras de suelo.
     node = "Suelos"
     sc.nodes.append(f'[node name="{node}" type="Node3D" parent="."]\ntransform = {T(0, 0, 66)}\n')
@@ -593,7 +602,7 @@ def build_catalog(sprites, models, floors):
                         f'mesh = SubResource("Swatch")\nmaterial_override = ExtResource("{mat}")\n')
         label(sc, node, f"Label{i:02d}", k, x, 0.04, 2.6, 16)
 
-    sc.nodes.append(f'[node name="Player" parent="." instance=ExtResource("{player}")]\ntransform = {T(-18, 0, 132)}\n')
+    sc.nodes.append(f'[node name="Player" parent="." instance=ExtResource("{player}")]\ntransform = {T(0, 0, 150)}\n')
     sc.nodes.append(f'[node name="OctopathCamera" parent="." node_paths=PackedStringArray("target") instance=ExtResource("{cam}")]\ntarget = NodePath("../Player")\n')
     sc.nodes.append(f'[node name="Vignette" parent="." instance=ExtResource("{vig}")]\n')
     out = os.path.join(ROOT, "scenes", "catalogo_assets.tscn")

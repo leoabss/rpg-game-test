@@ -1,0 +1,20 @@
+{
+ "kind": "mueble",
+ "size_m": [
+  2.0,
+  1.55,
+  1.0
+ ],
+ "table_y_m": 0.8,
+ "display_tilt_deg": 38.5,
+ "bbox": [
+  -1.0,
+  1.0,
+  0,
+  1.55,
+  -0.5,
+  0.5
+ ],
+ "name": "mesa_pescaderia",
+ "faces": 30
+}

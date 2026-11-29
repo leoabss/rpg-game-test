@@ -111,6 +111,10 @@ VIEWPOINTS = {
     "TerrazaIglesia": (-9.0, 2.0, -29.0),
     "HuertoOeste": (-20.0, 0.0, 19.5),
     "HuertoEste": (47.0, 0.0, 5.0),
+    "Mercado": (-3.5, 0.0, -7.5),
+    "CalleMayor": (-22.0, 0.0, -2.5),
+    "Taberna": (-11.0, 0.0, 7.6),
+    "IglesiaPlaza": (0.0, 0.0, -11.0),
     "General": (6.0, 0.0, -2.0),
 }
 SPAWN = (-38.0, 0.0, -4.0)
@@ -184,6 +188,197 @@ FENCES = [
     ("HuertoEste", "tablas", 0.0, [(48, 2), (54, 2), (54, 8), (42, 8), (42, 2), (46, 2)],
      {"start_pilar": True, "end_pilar": True}),
 ]
+
+# ----------------------------------------------------------------------------------
+# Mercado, muebles y decoración (paso 3)
+# ----------------------------------------------------------------------------------
+# Escena: "s:<sprite>" (scenes/props/pueblo/sprites, billboard: la rotación no
+# importa), "m:<modelo>" (scenes/props/pueblo: 3D y mobiliario, frente +Z) o
+# "g:<golpeable>" (scenes/props: vasija/caja de la Fase 5).
+# (grupo, nodo, escena, x, y, z, rot_y[, propiedades extra .tscn])
+DECOR = [
+    # --- Mercado: mitad norte de la plaza, a los dos lados del eje escalinata-pozo.
+    # Fila A (z ≈ −14, mirando al sur) y fila B (z ≈ −9); entre ambas, un pasillo de
+    # 2.5 m (z −12.3…−9.8). El anillo del pozo y el eje x −3.5…3.5 quedan libres.
+    ("Mercado", "PuestoAzul", "m:puesto_mercado_azul", -9.5, 0, -14.2, 0),
+    ("Mercado", "MesaMercancia", "m:mesa_mercado_con_mercancia", -6.3, 0, -13.8, 0),
+    ("Mercado", "EstanteriaOeste", "s:estanteria_mercancia_01", -12.2, 0, -14.8, 0),
+    ("Mercado", "CestaO1", "s:cesta_con_verduras_01", -7.6, 0, -12.6, 0),
+    ("Mercado", "CestaO2", "s:cesta_con_verduras_02", -5.2, 0, -12.65, 0),
+    ("Mercado", "VasijaO1", "s:vasija_03", -11.3, 0, -13.0, 0),
+    ("Mercado", "VasijaO2", "s:vasija_08", -12.0, 0, -12.65, 0),
+    ("Mercado", "TabureteVendedor", "s:taburete_01", -8.7, 0, -12.65, 0),
+    ("Mercado", "PuestoRojoOeste", "s:puesto_mercado_rojo", -9.5, 0, -9.2, 0),
+    ("Mercado", "CestaO3", "s:cesta_con_verduras_02", -7.4, 0, -9.0, 0),
+    ("Mercado", "VasijaO3", "s:vasija_11", -11.6, 0, -9.1, 0),
+    ("Mercado", "MesaPescaderia", "m:mesa_pescaderia", 6.8, 0, -13.8, 0),
+    ("Mercado", "PuestoRojoEste", "s:puesto_mercado_rojo", 10.0, 0, -14.2, 0),
+    ("Mercado", "EstanteriaEste", "s:estanteria_mercancia_02", 12.3, 0, -15.1, 0),
+    ("Mercado", "CestaE1", "s:cesta_con_verduras_02", 8.5, 0, -12.65, 0),
+    ("Mercado", "VasijaE1", "s:vasija_01", 5.3, 0, -12.65, 0),
+    ("Mercado", "VasijaE2", "s:vasija_06", 11.9, 0, -12.65, 0),
+    ("Mercado", "MesaMercanciaEste", "m:mesa_mercado_con_mercancia", 9.0, 0, -9.4, 0),
+    ("Mercado", "CestaE2", "s:cesta_con_verduras_01", 7.2, 0, -9.3, 0),
+    ("Mercado", "VasijaE3", "s:vasija_09", 10.9, 0, -9.2, 0),
+    ("Mercado", "Tablon", "s:tablon_anuncios", -11.6, 0, -6.6, 0),
+    # --- Muebles ---
+    ("Muebles", "BancoAtrioOeste", "m:banco_con_respaldo_01", -5.5, 2, -21.3, 0),
+    ("Muebles", "BancoAtrioEste", "m:banco_con_respaldo_01", 5.5, 2, -21.3, 0),
+    ("Muebles", "BancoPozoOeste", "m:banco_01", -4.3, 0, -6.0, 90),
+    ("Muebles", "BancoPozoEste", "m:banco_02", 4.3, 0, -6.0, -90),
+    ("Muebles", "BancoArroyoSur", "m:banco_largo", 28.4, 0, 18.0, 90),
+    ("Muebles", "BancoArroyoNorte", "m:banco_con_respaldo_02", 35.7, 0, -14.0, -90),
+    # Terraza de taberna frente a la tienda (plaza, esquina suroeste); deja libre
+    # una franja de 2 m delante del mostrador de la tienda.
+    ("Taberna", "MesaTaburetes", "m:mesa_con_taburetes", -9.3, 0, 2.4, 0),
+    ("Taberna", "MesaRedonda1", "m:mesa_redonda_01", -6.4, 0, 4.4, 0),
+    ("Taberna", "MesaRedonda2", "m:mesa_redonda_03", -10.2, 0, 4.8, 0),
+    ("Taberna", "Silla1", "s:silla_madera", -11.3, 0, 5.0, 0),
+    ("Taberna", "Silla2", "s:silla_madera", -9.1, 0, 5.05, 0),
+    ("Taberna", "Taburete1", "s:taburete_01", -6.4, 0, 3.3, 0),
+    ("Taberna", "Taburete2", "s:taburete_02", -5.3, 0, 4.6, 0),
+    ("Taberna", "Taburete3", "s:taburete_01", -7.5, 0, 4.7, 0),
+    ("Taberna", "Vasija", "s:vasija_05", -12.0, 0, 5.6, 0),
+    # --- Faroles (OmniLight cálida sin sombras, rango 7 m). Van en el lado NORTE de
+    # las calles E-O: la cámara mira al norte y un farol al sur quedaría entre la
+    # cámara y el héroe.
+    ("Faroles", "EscalinataPieO", "s:farol_01", -3.8, 0, -17.3, 0),
+    ("Faroles", "EscalinataPieE", "s:farol_01", 3.8, 0, -17.3, 0),
+    ("Faroles", "EscalinataArribaO", "s:farol_02", -3.6, 2, -21.0, 0),
+    ("Faroles", "EscalinataArribaE", "s:farol_02", 3.6, 2, -21.0, 0),
+    ("Faroles", "CastilloO", "s:farol_03", -41.3, 0, -6.4, 0),
+    ("Faroles", "CastilloE", "s:farol_03", -34.7, 0, -6.4, 0),
+    ("Faroles", "CalleMayor1", "s:farol_04", -26.8, 0, -5.6, 0),
+    ("Faroles", "CalleMayor2", "s:farol_04", -17.0, 0, -5.6, 0),
+    ("Faroles", "PlazaNO", "s:farol_01", -12.8, 0, -5.6, 0),
+    ("Faroles", "PlazaNE", "s:farol_01", 12.8, 0, -5.6, 0),
+    ("Faroles", "PlazaSO", "s:farol_02", -4.6, 0, 5.6, 0),
+    ("Faroles", "PlazaSE", "s:farol_02", 4.6, 0, 5.6, 0),
+    ("Faroles", "CalleMayor3", "s:farol_04", 25.2, 0, -5.6, 0),
+    ("Faroles", "PuentePiedraO", "s:farol_03", 27.5, 0, -5.4, 0),
+    ("Faroles", "PuentePiedraE", "s:farol_03", 39.6, 0, -5.4, 0),
+    ("Faroles", "PuenteMaderaO", "s:farol_03", 27.5, 0, 9.6, 0),
+    ("Faroles", "PuenteMaderaE", "s:farol_03", 39.6, 0, 9.6, 0),
+    ("Faroles", "CalleEste1", "s:farol_04", 45.5, 0, 0.6, 0),
+    ("Faroles", "CalleEste2", "s:farol_04", 55.5, 0, 0.6, 0),
+    ("Faroles", "CaminoSur1", "s:farol_02", -8.0, 0, 9.6, 0),
+    ("Faroles", "CaminoSur2", "s:farol_02", 14.0, 0, 9.6, 0),
+    # --- Estandartes (rojo / azul / crema) ---
+    ("Estandartes", "CastilloO", "s:estandarte_rojo", -44.2, 0, -6.2, 0),
+    ("Estandartes", "CastilloE", "s:estandarte_azul_01", -31.8, 0, -6.2, 0),
+    ("Estandartes", "PlazaPuerta", "s:estandarte_crema", -29.8, 0, -6.6, 0),
+    ("Estandartes", "PlazaO", "s:estandarte_azul_02", -12.9, 0, -16.8, 0),
+    ("Estandartes", "PlazaE", "s:estandarte_rojo", 12.9, 0, -16.8, 0),
+    ("Estandartes", "Taberna", "s:estandarte_rojo_azul_pequeno", -13.4, 0, 6.4, 0),
+    ("Estandartes", "IglesiaO", "s:estandarte_crema", -8.4, 2, -25.9, 0),
+    ("Estandartes", "IglesiaE", "s:estandarte_blanco", 8.4, 2, -25.9, 0),
+    # --- Estatuas y linternas ---
+    ("Estatuas", "AngelJardin", "s:estatua_angel", 0.0, 2, -46.0, 0),
+    ("Estatuas", "EncapuchadaMirador", "s:estatua_encapuchada", -26.3, 2, 3.5, 0),
+    ("Estatuas", "CaballeroPuerta", "s:estatua_caballero_pequena", -45.5, 0, -4.0, 0),
+    ("Estatuas", "LinternaTerrazaO", "s:linterna_piedra_01", -12.6, 2, -21.4, 0),
+    ("Estatuas", "LinternaTerrazaE", "s:linterna_piedra_02", 12.6, 2, -21.4, 0),
+    ("Estatuas", "LinternaMirador", "s:linterna_piedra_01", -30.1, 1, 3.5, 0),
+    ("Estatuas", "LinternaArroyo", "s:linterna_piedra_02", 28.4, 0, 20.0, 0),
+    # --- Detalles ---
+    ("Detalles", "SenalArroyo", "s:poste_madera_cruz", 26.3, 0, 0.7, 0),
+    ("Detalles", "Carreta", "m:carreta", 57.8, 0, 4.5, 90),
+    ("Detalles", "MaceteroCasa3PisosO", "s:macetero_flores_01", -23.4, 0, -11.1, 0),
+    ("Detalles", "MaceteroCasa3PisosE", "s:macetero_flores_02", -18.6, 0, -11.1, 0),
+    ("Detalles", "MaceteroCasaGrandeO", "s:macetero_flores_02", 17.0, 0, -10.2, 0),
+    ("Detalles", "MaceteroCasaGrandeE", "s:macetero_flores_01", 22.0, 0, -10.2, 0),
+    ("Detalles", "MaceteroCasaComunO", "s:macetero_flores_01", 39.4, 0, -7.4, 0),
+    ("Detalles", "MaceteroCasaComunE", "s:macetero_flores_02", 48.6, 0, -7.4, 0),
+    ("Detalles", "MaceteroCasaCarretaO", "s:macetero_flores_02", 51.2, 0, -9.2, 0),
+    ("Detalles", "MaceteroCasaCarretaE", "s:macetero_flores_01", 57.8, 0, -9.2, 0),
+    ("Detalles", "MaceteroCasaPiedraN", "s:macetero_flores_01", 16.2, 0, 2.4, 0),
+    ("Detalles", "MaceteroCasaPiedraS", "s:macetero_flores_02", 16.2, 0, 7.6, 0),
+    ("Detalles", "MaceteroTienda", "s:macetero_flores_02", -14.1, 0, 6.3, 0),
+    ("Detalles", "SillaCasaPiedra", "s:silla_madera", 15.2, 0, 8.6, 0),
+    ("Detalles", "TabureteCasaComun", "s:taburete_02", 40.2, 0, -7.2, 0),
+    ("Detalles", "TabureteCarreta", "s:taburete_01", 56.2, 0, 6.8, 0),
+    # --- Golpeables (Fase 5): vasijas y cajas en rincones ---
+    ("Golpeables", "VasijaPuerta", "g:vasija", -45.3, 0, 1.3, 0),
+    ("Golpeables", "CajaPuerta", "g:caja", -44.6, 0, 0.2, 0),
+    ("Golpeables", "CajaMercado", "g:caja", -5.0, 0, -16.3, 0),
+    ("Golpeables", "VasijaMercado", "g:vasija", 5.0, 0, -16.3, 0),
+    ("Golpeables", "VasijaHuerto", "g:vasija", -14.8, 0, 15.3, 0),
+    ("Golpeables", "CajaCarreta", "g:caja", 55.6, 0, 7.6, 0),
+    ("Golpeables", "VasijaIglesia", "g:vasija", -12.8, 2, -43.3, 0),
+    ("Golpeables", "CajaPuenteMadera", "g:caja", 38.4, 0, 15.4, 0),
+]
+
+# Radio/semiancho de colisión (m) para las comprobaciones (sprites: cilindro del .tscn).
+SPRITE_RADIUS = {"cesta_con_verduras": 0.25, "estandarte": 0.15, "estanteria_mercancia": 0.55, "estatua": 0.5,
+                 "farol": 0.2, "linterna_piedra": 0.3, "macetero_flores": 0.3, "poste_madera": 0.12,
+                 "silla_madera": 0.25, "tablon_anuncios": 0.5, "taburete": 0.22, "vasija": 0.3}
+DECOR_HALF = {"puesto_mercado_rojo": (1.2, 0.6), "puesto_mercado_azul": (1.29, 0.86), "carreta": (1.58, 0.91),
+              "vasija": (0.35, 0.35), "caja": (0.45, 0.45)}
+
+# Zonas que el decorado debe dejar libres: (nombre, y, x0, x1, z0, z1).
+DECOR_CLEAR = [
+    ("Calle Mayor", 0, -28, 28, -5, 0),
+    ("eje escalinata-pozo-camino sur", 0, -3.5, 3.5, -17, 10),
+    ("anillo del pozo", 0, -3.9, 3.9, -9.9, -2.1),
+    ("pasillo del mercado oeste", 0, -13, -4.5, -12.3, -9.85),
+    ("pasillo del mercado este", 0, 4.5, 13, -12.3, -9.85),
+    ("frente de la tienda", 0, -14.6, -12.6, 0, 5.85),
+    ("pie de la escalinata", 0, -3, 3, -17, -15),
+    ("plaza de la puerta (portón)", 0, -40.5, -35.5, -7, 2),
+    ("camino sur", 0, -34, 59.7, 10, 14),
+    ("enlace plaza-camino sur", 0, -4, 4, 6, 10),
+    ("calle este", 0, 34, 59.7, -5, 0),
+    ("calle del arroyo", 0, 35, 39, -5, 14),
+    ("puente de piedra", 0, 27.8, 36.2, -3.9, -1.1),
+    ("puente de madera", 0, 27.8, 36.2, 10.6, 13.4),
+    ("entrada huerto oeste", 0, -20.75, -19.25, 14, 18),
+    ("entrada huerto este", 0, 46.25, 47.75, 0, 4),
+    ("entrada patio casa de piedra", 0, 23.75, 25.25, 6, 10),
+    ("escalera del mirador", 0, -30, -28, 8.5, 11),
+    ("puerta casa 3 pisos", 0, -22.3, -19.7, -11.6, -8.6),
+    ("puerta casa grande", 0, 18.2, 20.8, -10.7, -7.7),
+    ("puerta casa común", 0, 40.5, 47.5, -7.9, -4.9),
+    ("puerta casa carreta", 0, 52.0, 57.0, -9.65, -6.65),
+    ("puerta casa de piedra", 0, 13.7, 16.7, 3.7, 6.3),
+    ("atrio (portal de la iglesia)", 2, -3, 3, -25.75, -20.25),
+    ("pasillo detrás de la iglesia", 2, -12.4, 12.4, -44.0, -42.3),
+    ("lados de la iglesia", 2, -11.0, -8.0, -42.3, -27.0),
+    ("lados de la iglesia (E)", 2, 8.0, 11.0, -42.3, -27.0),
+    ("mirador nivel 2", 2, -29.3, -26.9, 3.0, 6.0),
+    ("mirador nivel 1", 1, -30.0, -25.5, 6.2, 8.2),
+]
+
+
+_PIECES = None
+
+
+def decor_scene(spec):
+    kind, name = spec.split(":")
+    if kind == "s":
+        return "res://scenes/props/pueblo/sprites/%s.tscn" % name
+    if kind == "g":
+        return "res://scenes/props/%s.tscn" % name
+    if name in ("casa_comun", "casa_carreta"):
+        return "res://scenes/props/%s.tscn" % name
+    return "res://scenes/props/pueblo/%s.tscn" % name
+
+
+def decor_half_extents(spec):
+    name = spec.split(":")[1]
+    if name in DECOR_HALF:
+        return DECOR_HALF[name]
+    for prefix, r in SPRITE_RADIUS.items():
+        if name.startswith(prefix):
+            return (r, r)
+    global _PIECES
+    if _PIECES is None:
+        _PIECES = load_modular_pieces()
+    info = _PIECES.get(name)
+    if info and "bbox" in info:  # mobiliario: bbox [x0, x1, y0, y1, z0, z1]
+        x0, x1, _, _, z0, z1 = info["bbox"]
+        return (max(-x0, x1), max(-z0, z1))
+    raise KeyError(spec)
+
 
 # Área que cubre el splat map (fuera se repite el borde: césped / cauce).
 SPLAT = {"x0": -64.0, "z0": -64.0, "w": 136.0, "h": 104.0, "px_per_m": 4}
@@ -308,6 +503,33 @@ def check_layout():
         for s in clear:
             if overlap(r[:4], s[1:5], margin=0.05):
                 problems.append("cerca %s bloquea %s" % (r[4], s[0]))
+    problems += check_decor()
+    return problems
+
+
+def decor_rect(item):
+    """Huella (x0, x1, z0, z1) de un objeto de DECOR (su colisión, ya rotada)."""
+    group, name, scene, x, y, z, rot = item[:7]
+    hx, hz = decor_half_extents(scene)
+    if round(rot) % 180 != 0:
+        hx, hz = hz, hx
+    return (x - hx, x + hx, z - hz, z + hz)
+
+
+def check_decor():
+    """Mercado, muebles y decoración: que nada pise calles, pasillos, puertas,
+    puentes, escaleras ni huecos de entrada, ni se solape con otro objeto."""
+    problems = []
+    rects = [(decor_rect(it), it) for it in DECOR]
+    for (r, it) in rects:
+        y = it[4]
+        for zname, zy, *zr in DECOR_CLEAR:
+            if abs(zy - y) < 0.5 and overlap(r, zr, margin=0.02):
+                problems.append("%s/%s bloquea %s" % (it[0], it[1], zname))
+    for i, (a, ia) in enumerate(rects):
+        for b, ib in rects[i + 1:]:
+            if abs(ia[4] - ib[4]) < 0.5 and overlap(a, b, margin=0.02):
+                problems.append("solapan: %s / %s" % (ia[1], ib[1]))
     return problems
 
 
@@ -586,6 +808,15 @@ def build_scene():
 
     # --- Muros, vallas, rejas y portones ---
     build_fences()
+
+    # --- Mercado, muebles y decoración (DECOR) ---
+    sc.nodes.append('[node name="Decoracion" type="Node3D" parent="."]\n')
+    groups_done = set()
+    for group, name, spec, x, y, z, rot, *extra in DECOR:
+        if group not in groups_done:
+            sc.nodes.append(f'[node name="{group}" type="Node3D" parent="Decoracion"]\n')
+            groups_done.add(group)
+        inst("Decoracion/" + group, name, decor_scene(spec), x, y, z, rot, extra=extra[0] if extra else "")
     # Tono de la piedra (grupo tono_piedra): más gris bajo el sol cálido; no toca edificios.
     tone_script = sc.res("Script", "res://scripts/levels/piece_tone.gd")
     sc.nodes.append(f'[node name="TonoPiedra" type="Node" parent="."]\nscript = ExtResource("{tone_script}")\n')
@@ -649,6 +880,12 @@ def build_plan_image():
     for _, kind, _y, pts, _ in FENCES:
         for x0, z0, x1, z1, special in fence_segments(pts):
             d.line([P(x0, z0), P(x1, z1)], fill=(255, 200, 0) if special else colors[kind], width=7 if special else 4)
+    # Decoración (paso 3): huella de cada objeto, color por grupo; faroles en amarillo.
+    deco_colors = {"Mercado": (230, 90, 70), "Muebles": (120, 70, 30), "Taberna": (160, 100, 40), "Faroles": (255, 230, 60),
+                   "Estandartes": (60, 90, 220), "Estatuas": (235, 235, 235), "Detalles": (220, 120, 200), "Golpeables": (255, 140, 0)}
+    for it in DECOR:
+        r = decor_rect(it)
+        d.rectangle([P(r[0], r[2]), P(r[1], r[3])], fill=deco_colors[it[0]], outline=(0, 0, 0))
     # Frentes (puertas): flecha corta en la dirección del frente.
     for name, _, x, y, z, rot in BUILDINGS:
         if name == "Pozo":
@@ -670,7 +907,8 @@ def build_plan_image():
                         "Escalinata": (0, -18.5), "Calle del arroyo": (37, 4), "Huerto": (-20, 19), "Huerto ": (48, 5),
                         "Jardín (portón)": (0, -46), "Patio": (25.5, 4.5)}.items():
         d.text(P(x, z), txt, fill=(255, 250, 220), font=font, anchor="mm", stroke_width=3, stroke_fill=(30, 20, 10))
-    d.text(P(-50, z1 - 2), "N ↑ (cámara mira al norte)   1 cuadro = 10 m   línea blanca = límite caminable   amarillo = frente/puerta",
+    d.text(P(-50, z1 - 2), "N ↑ (cámara mira al norte) · 1 cuadro = 10 m · flecha amarilla = puerta · cuadros: rojo mercado, marrón muebles, "
+           "amarillo farol, azul estandarte, blanco estatua/linterna, rosa detalles, naranja golpeable",
            fill=(255, 255, 255), font=small, anchor="lm", stroke_width=2, stroke_fill=(0, 0, 0))
     for gx in range(-50, 61, 10):
         d.line([P(gx, z0), P(gx, z0 + 1)], fill=(255, 255, 255), width=1)

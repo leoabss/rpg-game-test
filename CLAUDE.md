@@ -46,7 +46,7 @@ scripts/                 GDScript, espejando la estructura de scenes/ (player/, 
 shaders/                 .gdshader (vignette, prop_hd2d, foliage_hd2d, ground_splat_hd2d, piece_hd2d[_double]) + includes/ (hd2d_prop_common, hd2d_piece)
 resources/               Recursos compartidos (.tres): hd2d_environment.tres, hero_frames.tres (generado)
 tests/                   Tests con input simulado (correr con -s)
-tools/                   Scripts de línea de comandos (build_sprite_frames.gd, optimize_model.py / build_modular_pieces.py / build_terrain_pieces.py / build_furniture_pieces.py para Blender, build_town_pack.py)
+tools/                   Scripts de línea de comandos (build_pueblo_principal.py, capture_pueblo.gd, measure_fps.gd, build_sprite_frames.gd, optimize_model.py / build_modular_pieces.py / build_terrain_pieces.py / build_furniture_pieces.py para Blender, build_town_pack.py)
 assets/sprites/<pj>/     Exports de PixelLab tal cual (metadata.json + PNGs) + sprite_import.json
 assets/sprites/pueblo/   PNG del town_pack procesados (sin halo blanco) para los Sprite3D
 assets/town_pack/        Pack original de PNG (fuente; tiene .gdignore). _indice.png + _lista.txt
@@ -197,7 +197,7 @@ python tools/build_town_pack.py catalog
 
 ## Pueblo principal (`scenes/pueblo_principal.tscn`)
 
-Diseño completo, plano y capturas en `docs/diseno_pueblo.md`. Paso 1 (estructura): terreno, suelos, desniveles, arroyo, puentes y edificios. Paso 2: muros, vallas, rejas y portones. Todavía sin muebles, mercado, vegetación ni decoración.
+Diseño completo, plano y capturas en `docs/diseno_pueblo.md`. Paso 1 (estructura): terreno, suelos, desniveles, arroyo, puentes y edificios. Paso 2: muros, vallas, rejas y portones. Paso 3: mercado, muebles, faroles y decoración. Todavía sin vegetación (árboles, arbustos, flores).
 
 ```bash
 python tools/build_pueblo_principal.py      # splat map + escena + plano esquemático (docs/capturas/pueblo_plano_esquema.png)
@@ -214,6 +214,7 @@ python tools/build_pueblo_principal.py annotate   # rotula la captura cenital
 - `Limites`: muros invisibles de respaldo solo en el perímetro (por fuera del muro de piedra); terraza y mirador los cierran sus pretiles reales. Suelo, límites y piezas de terreno en grupo `no_camera_fade` (si no, el fader desvanecía el puente con el héroe encima por sus paredes invisibles).
 - **Muros/vallas** (`FENCES` + `WALL_KINDS`, colocados por `build_fences`): cada tirada es una polilínea de `(x, z)` (o `(x, z, "porton_hierro")` = ese tramo es un portón) con tipo `piedra`/`reja`/`bajo`/`estacas`/`tablas` y altura base. Encadena piezas (escala X común ±12 % para cuadrar el largo; si no, piezas cortas), pilares en extremos, esquinas y cada 8 m escalados ×1.12 (envuelven el poste del tramo en esa unión: sin z-fighting), variantes sin repetir seguidas (semilla fija). Una tirada empieza con poste y termina sin él: el extremo libre lo cierra un pilar (`start_pilar`/`end_pilar`; en madera = jambas de piedra de las entradas). Los portones tienen colisión (entradas **cerradas**); las caminables son huecos. No usar `valla_madera_esquina` ni `columna_piedra`. `check_layout()` avisa si un tramo a nivel del suelo pisa calles, frentes de puertas (3 m), puentes, escaleras o el arroyo.
 - **Tono de la piedra**: nodo `TonoPiedra` (`scripts/levels/piece_tone.gd`, `PieceTone`, @tool) cambia en runtime/editor el material importado de las piezas del grupo `tono_piedra` por `shaders/piece_hd2d.gdshader` / `piece_hd2d_double` (cull según el original; textura nearest + alpha scissor + ajuste de color de `hd2d_prop_common` con `#define HD2D_PIXEL_ART`): saturación 0.55, tinte frío. Salta texturas con `suelo_` (tapas de césped); edificios y madera no están en el grupo. `capture_pueblo.gd -- <dir> sin_tono,<vistas>` captura sin el ajuste.
+- **Decoración** (`DECOR`, nodo `Decoracion/<grupo>`): `(grupo, nodo, escena, x, y, z, rot)` con escena `s:<sprite>` / `m:<modelo o mueble>` / `g:<golpeable>`. `check_decor()` (dentro de `check_layout()`) compara la huella de colisión de cada objeto (`SPRITE_RADIUS`, `DECOR_HALF`, bbox de los muebles) con `DECOR_CLEAR` (calles, eje escalinata-pozo, anillo del pozo, pasillos del mercado, frente de la tienda, puertas, puentes, escaleras, huecos de huertos, atrio/pasillos de la terraza, mirador) y entre sí. Faroles siempre en el lado **norte** de las calles E-O (al sur tapan al héroe: la cámara mira al norte). Faroles = OmniLight sin sombras, rango 7: 21 luces ≤ 0.33 ms/frame (`tools/measure_fps.gd`, con ventana, mide FPS con y sin luces por punto de vista).
 - `PuntosDeVista` (Marker3D): posiciones de las capturas; `capture_pueblo.gd` las recorre (+ "cenital" ortográfica sin niebla).
 
 ## Desvanecido de oclusión (cámara)

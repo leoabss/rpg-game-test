@@ -1,4 +1,4 @@
-# Pueblo principal — diseño (Fase 3B: paso 1 estructura, paso 2 muros y vallas)
+# Pueblo principal — diseño (Fase 3B: pasos 1 estructura, 2 muros y vallas, 3 mercado y decoración)
 
 Escena: `scenes/pueblo_principal.tscn` (escena principal del proyecto: **F5** la abre).
 Generada por `tools/build_pueblo_principal.py` a partir de las tablas de su cabecera
@@ -125,6 +125,44 @@ Un solo plano de suelo con `shaders/ground_splat_hd2d.gdshader`:
   (umbrales `variant_b/c_threshold` por tipo). Desde la cámara del juego no se nota;
   desde muy arriba aún se intuye la trama del césped (la vegetación del paso 3 la tapará).
 
+## Mercado, muebles y decoración (paso 3)
+
+Tabla `DECOR` de `tools/build_pueblo_principal.py` (96 objetos, nodo `Decoracion/<grupo>`).
+Cada entrada es `(grupo, nodo, escena, x, y, z, rot)`; la escena es `s:<sprite>`
+(billboard), `m:<modelo o mueble>` (3D, frente +Z) o `g:<golpeable>` (Fase 5).
+
+| Grupo | Qué y dónde |
+|---|---|
+| Mercado (21) | Mitad norte de la plaza, a los dos lados del eje escalinata-pozo. **Oeste**: `puesto_mercado_azul`, `mesa_mercado_con_mercancia`, `estanteria_mercancia_01` y un `puesto_mercado_rojo` (sprite) en la segunda fila. **Este**: `mesa_pescaderia`, `puesto_mercado_rojo`, `estanteria_mercancia_02` y otra mesa de mercancía. Entre filas, un **pasillo de 2.5 m** por lado; alrededor, `cesta_con_verduras_*`, vasijas y un taburete de vendedor. `tablon_anuncios` en la esquina de la Calle Mayor. |
+| Muebles (6) | Bancas con respaldo en el atrio de la iglesia (mirando a la plaza), dos bancas a los lados del pozo, una junto al arroyo en cada orilla (mirando al agua). |
+| Taberna (9) | Terraza frente a la tienda (esquina suroeste de la plaza): `mesa_con_taburetes`, dos mesas redondas, sillas y taburetes; deja 2 m libres delante del mostrador. |
+| Faroles (21) | Pie y cima de la escalinata, portón del castillo, Calle Mayor, esquinas de la plaza, los dos puentes, calle este y camino sur. Siempre en el **lado norte** de las calles E-O: al sur quedarían entre la cámara y el héroe. |
+| Estandartes (8) | Rojo y azul a los lados del castillo y crema en la plaza de la puerta; azul y rojo en la cima de la plaza (junto a la escalinata); crema y blanco a los lados del portal de la iglesia; rojo-azul pequeño en la taberna. |
+| Estatuas (7) | `estatua_angel` en el jardín cerrado de la iglesia (se ve tras el portón), `estatua_encapuchada` en el nivel alto del mirador, caballero pequeño en la plaza de la puerta; `linterna_piedra_*` en las esquinas de la terraza, el mirador y junto al arroyo. |
+| Detalles (16) | `poste_madera_cruz` en el cruce hacia el puente de piedra, `carreta` aparcada junto al huerto este, `macetero_flores_*` a los lados de las puertas, sillas y taburetes sueltos. |
+| Golpeables (8) | Vasijas y cajas de la Fase 5 en rincones: plaza de la puerta, esquinas del mercado junto a la escalinata, huerto oeste, carreta, detrás de la iglesia, puente de madera. |
+
+Sin árboles ni arbustos (paso 4).
+
+**Nada bloquea el paso**: `check_decor()` compara la huella de colisión de cada objeto
+(cilindro del sprite, bbox del mueble o del modelo) con `DECOR_CLEAR`: calles, eje
+escalinata-pozo-camino sur, anillo del pozo, pasillos del mercado, frente de la tienda,
+puertas, puentes, escaleras, huecos de huertos y patio, atrio y pasillos de la terraza,
+niveles del mirador. También avisa si dos objetos se solapan. Ahora no hay avisos.
+
+**Rendimiento** (`tools/measure_fps.gd`, RTX 3060 Ti, 1600×900, vsync off): 21 luces
+omni **sin sombras** (las de los faroles, rango 7 m). Las sombras de las omni son lo
+caro; sin ellas, las luces cuestan ≤ 0.33 ms/frame:
+
+| Vista | Con luces | Sin luces |
+|---|---|---|
+| Plaza | 262 FPS | 270 FPS |
+| Mercado | 292 | 298 |
+| Calle Mayor | 269 | 270 |
+| Taberna | 282 | 292 |
+| Puente de piedra | 281 | 288 |
+| General (cámara alejada) | 220 | 237 |
+
 ## Colisiones y límites
 
 - Suelo: dos cajas a cada lado del arroyo; lecho del cauce a −0.7 m.
@@ -138,12 +176,14 @@ Un solo plano de suelo con `shaders/ground_splat_hd2d.gdshader`:
 
 ## Verificación
 
-`tests/test_pueblo.gd` (headless, input simulado): vuelta completa por 40 waypoints
-(puerta, plaza, subir a la iglesia y rodearla por el pasillo entre la iglesia y la
-verja del jardín, bajar, puente de piedra pasando por encima del arco, casas del este,
+`tests/test_pueblo.gd` (headless, input simulado): vuelta completa por 50 waypoints
+(puerta, plaza, rodear el pozo entre el pozo y las bancas, recorrer los dos pasillos
+del mercado, subir a la iglesia y rodearla por el pasillo entre la iglesia y la verja
+del jardín, bajar, puente de piedra pasando por encima del arco, casas del este,
 entrar y salir del huerto este por su hueco, puente de madera, entrar y salir del
-huerto oeste, tienda, casa de piedra, los dos niveles del mirador y vuelta a la
-puerta) sin atascarse ni bajar de y = 0; y 25 comprobaciones de bloqueo: agua (3),
+huerto oeste, llegar al mostrador de la tienda junto a la terraza de la taberna, cruzar
+la plaza, casa de piedra, los dos niveles del mirador y vuelta a la puerta) con todo el
+decorado puesto, sin atascarse ni bajar de y = 0; y 25 comprobaciones de bloqueo: agua (3),
 verja de la terraza (4), portón y verja del jardín (2), muro bajo del mirador (4),
 vallas de huertos y patios + portón de madera (6), muro del pueblo a ambos costados
 del castillo y en N/S/E/O (6). Resultado: `RESULTADO: OK (0 fallos)`.
@@ -157,11 +197,13 @@ del castillo y en N/S/E/O (6). Resultado: `RESULTADO: OK (0 fallos)`.
 | Puente de piedra ![](capturas/pueblo_puente_piedra.png) | Puente de madera ![](capturas/pueblo_puente_madera.png) |
 | Mirador (muro bajo) ![](capturas/pueblo_mirador.png) | Vista general (cámara alejada: distance 42, pitch 28) ![](capturas/pueblo_general.png) |
 | Terraza de la iglesia (verja) ![](capturas/pueblo_terraza_iglesia.png) | Huerto oeste (estacas, jambas de piedra) ![](capturas/pueblo_huerto_oeste.png) |
-| Huerto este (tablas) ![](capturas/pueblo_huerto_este.png) | |
+| Huerto este (tablas) ![](capturas/pueblo_huerto_este.png) | Plaza / mercado ![](capturas/pueblo_mercado.png) |
+| Calle Mayor ![](capturas/pueblo_calle_mayor.png) | Terraza de taberna ![](capturas/pueblo_taberna.png) |
+| Iglesia desde la plaza ![](capturas/pueblo_iglesia_plaza.png) | |
 
 ## Pasos siguientes (no incluidos aquí)
 
-1. ~~Muros y vallas~~ (hecho en el paso 2).
-2. Mercado en la mitad sur de la plaza (puestos, mesas, carreta).
-3. Vegetación: árboles en los bordes y detrás de la fila norte, arbustos junto al arroyo.
-4. Decoración y luces: faroles en la Calle Mayor y la escalinata, bancas en el mirador.
+1. ~~Muros y vallas~~ (paso 2).
+2. ~~Mercado, muebles, faroles y decoración~~ (paso 3).
+3. Vegetación: árboles en los bordes y detrás de la fila norte, arbustos junto al arroyo
+   y en los patios, flores en los huertos (paso 4).

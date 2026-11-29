@@ -55,7 +55,55 @@
 [ext_resource type="PackedScene" path="res://scenes/props/pueblo/valla_estacas_corta.tscn" id="53_r"]
 [ext_resource type="PackedScene" path="res://scenes/props/pueblo/valla_estacas_media.tscn" id="54_r"]
 [ext_resource type="PackedScene" path="res://scenes/props/pueblo/porton_madera_barrera.tscn" id="55_r"]
-[ext_resource type="Script" path="res://scripts/levels/piece_tone.gd" id="56_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/puesto_mercado_azul.tscn" id="56_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/mesa_mercado_con_mercancia.tscn" id="57_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/estanteria_mercancia_01.tscn" id="58_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/cesta_con_verduras_01.tscn" id="59_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/cesta_con_verduras_02.tscn" id="60_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/vasija_03.tscn" id="61_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/vasija_08.tscn" id="62_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/taburete_01.tscn" id="63_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/puesto_mercado_rojo.tscn" id="64_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/vasija_11.tscn" id="65_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/mesa_pescaderia.tscn" id="66_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/estanteria_mercancia_02.tscn" id="67_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/vasija_01.tscn" id="68_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/vasija_06.tscn" id="69_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/vasija_09.tscn" id="70_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/tablon_anuncios.tscn" id="71_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/banco_con_respaldo_01.tscn" id="72_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/banco_01.tscn" id="73_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/banco_02.tscn" id="74_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/banco_largo.tscn" id="75_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/banco_con_respaldo_02.tscn" id="76_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/mesa_con_taburetes.tscn" id="77_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/mesa_redonda_01.tscn" id="78_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/mesa_redonda_03.tscn" id="79_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/silla_madera.tscn" id="80_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/taburete_02.tscn" id="81_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/vasija_05.tscn" id="82_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/farol_01.tscn" id="83_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/farol_02.tscn" id="84_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/farol_03.tscn" id="85_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/farol_04.tscn" id="86_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/estandarte_rojo.tscn" id="87_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/estandarte_azul_01.tscn" id="88_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/estandarte_crema.tscn" id="89_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/estandarte_azul_02.tscn" id="90_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/estandarte_rojo_azul_pequeno.tscn" id="91_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/estandarte_blanco.tscn" id="92_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/estatua_angel.tscn" id="93_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/estatua_encapuchada.tscn" id="94_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/estatua_caballero_pequena.tscn" id="95_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/linterna_piedra_01.tscn" id="96_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/linterna_piedra_02.tscn" id="97_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/poste_madera_cruz.tscn" id="98_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/carreta.tscn" id="99_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/macetero_flores_01.tscn" id="100_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/sprites/macetero_flores_02.tscn" id="101_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/vasija.tscn" id="102_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/caja.tscn" id="103_r"]
+[ext_resource type="Script" path="res://scripts/levels/piece_tone.gd" id="104_r"]
 
 [sub_resource type="ShaderMaterial" id="GroundMat"]
 render_priority = 0
@@ -1178,8 +1226,314 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 2)
 [node name="Pilar018" parent="Cercas/HuertoEste" groups=["tono_piedra"] instance=ExtResource("39_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0, 2)
 
+[node name="Decoracion" type="Node3D" parent="."]
+
+[node name="Mercado" type="Node3D" parent="Decoracion"]
+
+[node name="PuestoAzul" parent="Decoracion/Mercado" instance=ExtResource("56_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, -14.2)
+
+[node name="MesaMercancia" parent="Decoracion/Mercado" instance=ExtResource("57_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3, 0, -13.8)
+
+[node name="EstanteriaOeste" parent="Decoracion/Mercado" instance=ExtResource("58_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.2, 0, -14.8)
+
+[node name="CestaO1" parent="Decoracion/Mercado" instance=ExtResource("59_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 0, -12.6)
+
+[node name="CestaO2" parent="Decoracion/Mercado" instance=ExtResource("60_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0, -12.65)
+
+[node name="VasijaO1" parent="Decoracion/Mercado" instance=ExtResource("61_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.3, 0, -13)
+
+[node name="VasijaO2" parent="Decoracion/Mercado" instance=ExtResource("62_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -12.65)
+
+[node name="TabureteVendedor" parent="Decoracion/Mercado" instance=ExtResource("63_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, 0, -12.65)
+
+[node name="PuestoRojoOeste" parent="Decoracion/Mercado" instance=ExtResource("64_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, -9.2)
+
+[node name="CestaO3" parent="Decoracion/Mercado" instance=ExtResource("60_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 0, -9)
+
+[node name="VasijaO3" parent="Decoracion/Mercado" instance=ExtResource("65_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6, 0, -9.1)
+
+[node name="MesaPescaderia" parent="Decoracion/Mercado" instance=ExtResource("66_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0, -13.8)
+
+[node name="PuestoRojoEste" parent="Decoracion/Mercado" instance=ExtResource("64_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -14.2)
+
+[node name="EstanteriaEste" parent="Decoracion/Mercado" instance=ExtResource("67_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.3, 0, -15.1)
+
+[node name="CestaE1" parent="Decoracion/Mercado" instance=ExtResource("60_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, -12.65)
+
+[node name="VasijaE1" parent="Decoracion/Mercado" instance=ExtResource("68_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0, -12.65)
+
+[node name="VasijaE2" parent="Decoracion/Mercado" instance=ExtResource("69_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 0, -12.65)
+
+[node name="MesaMercanciaEste" parent="Decoracion/Mercado" instance=ExtResource("57_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -9.4)
+
+[node name="CestaE2" parent="Decoracion/Mercado" instance=ExtResource("59_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, -9.3)
+
+[node name="VasijaE3" parent="Decoracion/Mercado" instance=ExtResource("70_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.9, 0, -9.2)
+
+[node name="Tablon" parent="Decoracion/Mercado" instance=ExtResource("71_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6, 0, -6.6)
+
+[node name="Muebles" type="Node3D" parent="Decoracion"]
+
+[node name="BancoAtrioOeste" parent="Decoracion/Muebles" instance=ExtResource("72_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 2, -21.3)
+
+[node name="BancoAtrioEste" parent="Decoracion/Muebles" instance=ExtResource("72_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2, -21.3)
+
+[node name="BancoPozoOeste" parent="Decoracion/Muebles" instance=ExtResource("73_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.3, 0, -6)
+
+[node name="BancoPozoEste" parent="Decoracion/Muebles" instance=ExtResource("74_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.3, 0, -6)
+
+[node name="BancoArroyoSur" parent="Decoracion/Muebles" instance=ExtResource("75_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 28.4, 0, 18)
+
+[node name="BancoArroyoNorte" parent="Decoracion/Muebles" instance=ExtResource("76_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 35.7, 0, -14)
+
+[node name="Taberna" type="Node3D" parent="Decoracion"]
+
+[node name="MesaTaburetes" parent="Decoracion/Taberna" instance=ExtResource("77_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.3, 0, 2.4)
+
+[node name="MesaRedonda1" parent="Decoracion/Taberna" instance=ExtResource("78_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0, 4.4)
+
+[node name="MesaRedonda2" parent="Decoracion/Taberna" instance=ExtResource("79_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 0, 4.8)
+
+[node name="Silla1" parent="Decoracion/Taberna" instance=ExtResource("80_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.3, 0, 5)
+
+[node name="Silla2" parent="Decoracion/Taberna" instance=ExtResource("80_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.1, 0, 5.05)
+
+[node name="Taburete1" parent="Decoracion/Taberna" instance=ExtResource("63_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0, 3.3)
+
+[node name="Taburete2" parent="Decoracion/Taberna" instance=ExtResource("81_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0, 4.6)
+
+[node name="Taburete3" parent="Decoracion/Taberna" instance=ExtResource("63_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 4.7)
+
+[node name="Vasija" parent="Decoracion/Taberna" instance=ExtResource("82_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 5.6)
+
+[node name="Faroles" type="Node3D" parent="Decoracion"]
+
+[node name="EscalinataPieO" parent="Decoracion/Faroles" instance=ExtResource("83_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0, -17.3)
+
+[node name="EscalinataPieE" parent="Decoracion/Faroles" instance=ExtResource("83_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -17.3)
+
+[node name="EscalinataArribaO" parent="Decoracion/Faroles" instance=ExtResource("84_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 2, -21)
+
+[node name="EscalinataArribaE" parent="Decoracion/Faroles" instance=ExtResource("84_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 2, -21)
+
+[node name="CastilloO" parent="Decoracion/Faroles" instance=ExtResource("85_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.3, 0, -6.4)
+
+[node name="CastilloE" parent="Decoracion/Faroles" instance=ExtResource("85_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.7, 0, -6.4)
+
+[node name="CalleMayor1" parent="Decoracion/Faroles" instance=ExtResource("86_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.8, 0, -5.6)
+
+[node name="CalleMayor2" parent="Decoracion/Faroles" instance=ExtResource("86_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, -5.6)
+
+[node name="PlazaNO" parent="Decoracion/Faroles" instance=ExtResource("83_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.8, 0, -5.6)
+
+[node name="PlazaNE" parent="Decoracion/Faroles" instance=ExtResource("83_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8, 0, -5.6)
+
+[node name="PlazaSO" parent="Decoracion/Faroles" instance=ExtResource("84_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, 5.6)
+
+[node name="PlazaSE" parent="Decoracion/Faroles" instance=ExtResource("84_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, 5.6)
+
+[node name="CalleMayor3" parent="Decoracion/Faroles" instance=ExtResource("86_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.2, 0, -5.6)
+
+[node name="PuentePiedraO" parent="Decoracion/Faroles" instance=ExtResource("85_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 0, -5.4)
+
+[node name="PuentePiedraE" parent="Decoracion/Faroles" instance=ExtResource("85_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.6, 0, -5.4)
+
+[node name="PuenteMaderaO" parent="Decoracion/Faroles" instance=ExtResource("85_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 0, 9.6)
+
+[node name="PuenteMaderaE" parent="Decoracion/Faroles" instance=ExtResource("85_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.6, 0, 9.6)
+
+[node name="CalleEste1" parent="Decoracion/Faroles" instance=ExtResource("86_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.5, 0, 0.6)
+
+[node name="CalleEste2" parent="Decoracion/Faroles" instance=ExtResource("86_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.5, 0, 0.6)
+
+[node name="CaminoSur1" parent="Decoracion/Faroles" instance=ExtResource("84_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 9.6)
+
+[node name="CaminoSur2" parent="Decoracion/Faroles" instance=ExtResource("84_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 9.6)
+
+[node name="Estandartes" type="Node3D" parent="Decoracion"]
+
+[node name="CastilloO" parent="Decoracion/Estandartes" instance=ExtResource("87_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.2, 0, -6.2)
+
+[node name="CastilloE" parent="Decoracion/Estandartes" instance=ExtResource("88_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.8, 0, -6.2)
+
+[node name="PlazaPuerta" parent="Decoracion/Estandartes" instance=ExtResource("89_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.8, 0, -6.6)
+
+[node name="PlazaO" parent="Decoracion/Estandartes" instance=ExtResource("90_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.9, 0, -16.8)
+
+[node name="PlazaE" parent="Decoracion/Estandartes" instance=ExtResource("87_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.9, 0, -16.8)
+
+[node name="Taberna" parent="Decoracion/Estandartes" instance=ExtResource("91_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.4, 0, 6.4)
+
+[node name="IglesiaO" parent="Decoracion/Estandartes" instance=ExtResource("89_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 2, -25.9)
+
+[node name="IglesiaE" parent="Decoracion/Estandartes" instance=ExtResource("92_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 2, -25.9)
+
+[node name="Estatuas" type="Node3D" parent="Decoracion"]
+
+[node name="AngelJardin" parent="Decoracion/Estatuas" instance=ExtResource("93_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -46)
+
+[node name="EncapuchadaMirador" parent="Decoracion/Estatuas" instance=ExtResource("94_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.3, 2, 3.5)
+
+[node name="CaballeroPuerta" parent="Decoracion/Estatuas" instance=ExtResource("95_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5, 0, -4)
+
+[node name="LinternaTerrazaO" parent="Decoracion/Estatuas" instance=ExtResource("96_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 2, -21.4)
+
+[node name="LinternaTerrazaE" parent="Decoracion/Estatuas" instance=ExtResource("97_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 2, -21.4)
+
+[node name="LinternaMirador" parent="Decoracion/Estatuas" instance=ExtResource("96_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.1, 1, 3.5)
+
+[node name="LinternaArroyo" parent="Decoracion/Estatuas" instance=ExtResource("97_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.4, 0, 20)
+
+[node name="Detalles" type="Node3D" parent="Decoracion"]
+
+[node name="SenalArroyo" parent="Decoracion/Detalles" instance=ExtResource("98_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.3, 0, 0.7)
+
+[node name="Carreta" parent="Decoracion/Detalles" instance=ExtResource("99_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 57.8, 0, 4.5)
+
+[node name="MaceteroCasa3PisosO" parent="Decoracion/Detalles" instance=ExtResource("100_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.4, 0, -11.1)
+
+[node name="MaceteroCasa3PisosE" parent="Decoracion/Detalles" instance=ExtResource("101_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.6, 0, -11.1)
+
+[node name="MaceteroCasaGrandeO" parent="Decoracion/Detalles" instance=ExtResource("101_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -10.2)
+
+[node name="MaceteroCasaGrandeE" parent="Decoracion/Detalles" instance=ExtResource("100_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -10.2)
+
+[node name="MaceteroCasaComunO" parent="Decoracion/Detalles" instance=ExtResource("100_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.4, 0, -7.4)
+
+[node name="MaceteroCasaComunE" parent="Decoracion/Detalles" instance=ExtResource("101_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.6, 0, -7.4)
+
+[node name="MaceteroCasaCarretaO" parent="Decoracion/Detalles" instance=ExtResource("101_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.2, 0, -9.2)
+
+[node name="MaceteroCasaCarretaE" parent="Decoracion/Detalles" instance=ExtResource("100_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.8, 0, -9.2)
+
+[node name="MaceteroCasaPiedraN" parent="Decoracion/Detalles" instance=ExtResource("100_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 0, 2.4)
+
+[node name="MaceteroCasaPiedraS" parent="Decoracion/Detalles" instance=ExtResource("101_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 0, 7.6)
+
+[node name="MaceteroTienda" parent="Decoracion/Detalles" instance=ExtResource("101_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.1, 0, 6.3)
+
+[node name="SillaCasaPiedra" parent="Decoracion/Detalles" instance=ExtResource("80_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2, 0, 8.6)
+
+[node name="TabureteCasaComun" parent="Decoracion/Detalles" instance=ExtResource("81_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.2, 0, -7.2)
+
+[node name="TabureteCarreta" parent="Decoracion/Detalles" instance=ExtResource("63_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.2, 0, 6.8)
+
+[node name="Golpeables" type="Node3D" parent="Decoracion"]
+
+[node name="VasijaPuerta" parent="Decoracion/Golpeables" instance=ExtResource("102_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.3, 0, 1.3)
+
+[node name="CajaPuerta" parent="Decoracion/Golpeables" instance=ExtResource("103_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.6, 0, 0.2)
+
+[node name="CajaMercado" parent="Decoracion/Golpeables" instance=ExtResource("103_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -16.3)
+
+[node name="VasijaMercado" parent="Decoracion/Golpeables" instance=ExtResource("102_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -16.3)
+
+[node name="VasijaHuerto" parent="Decoracion/Golpeables" instance=ExtResource("102_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.8, 0, 15.3)
+
+[node name="CajaCarreta" parent="Decoracion/Golpeables" instance=ExtResource("103_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.6, 0, 7.6)
+
+[node name="VasijaIglesia" parent="Decoracion/Golpeables" instance=ExtResource("102_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.8, 2, -43.3)
+
+[node name="CajaPuenteMadera" parent="Decoracion/Golpeables" instance=ExtResource("103_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.4, 0, 15.4)
+
 [node name="TonoPiedra" type="Node" parent="."]
-script = ExtResource("56_r")
+script = ExtResource("104_r")
 
 [node name="PuntosDeVista" type="Node3D" parent="."]
 
@@ -1212,6 +1566,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 19.5)
 
 [node name="HuertoEste" type="Marker3D" parent="PuntosDeVista"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47, 0, 5)
+
+[node name="Mercado" type="Marker3D" parent="PuntosDeVista"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -7.5)
+
+[node name="CalleMayor" type="Marker3D" parent="PuntosDeVista"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, -2.5)
+
+[node name="Taberna" type="Marker3D" parent="PuntosDeVista"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 7.6)
+
+[node name="IglesiaPlaza" type="Marker3D" parent="PuntosDeVista"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11)
 
 [node name="General" type="Marker3D" parent="PuntosDeVista"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -2)

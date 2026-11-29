@@ -104,6 +104,7 @@ func _run() -> void:
 		[-10.0, -24.0, "terraza: lado oeste", 2.0],
 		[-10.0, -43.3, "terraza: detrás de la iglesia (O)", 2.0],
 		[10.0, -43.3, "terraza: detrás de la iglesia (E)", 2.0],
+		[10.3, -40.5, "rincón detrás de la iglesia (arbustos y vasija)", 2.0],
 		[10.0, -24.0, "terraza: lado este", 2.0],
 		[0.0, -23.0, "volver al atrio", 2.0],
 		[0.0, -14.0, "bajar la escalinata", 0.0],
@@ -118,6 +119,10 @@ func _run() -> void:
 		[37.0, -2.5, "volver a la calle del arroyo", 0.0],
 		[37.0, 12.0, "bajar por la orilla este", 0.0],
 		[26.0, 12.0, "cruzar el puente de madera", 0.0],
+		[26.0, 21.6, "rincón de la orilla del arroyo (muro sur)", 0.0],
+		[24.5, 11.5, "volver al camino sur", 0.0],
+		[24.5, 5.0, "rincón: patio de la casa de piedra (por su hueco)", 0.0],
+		[24.5, 11.5, "salir del patio", 0.0],
 		[0.0, 12.0, "camino sur", 0.0],
 		[-20.0, 13.0, "camino sur -> huerto oeste", 0.0],
 		[-20.0, 19.5, "entrar al huerto oeste (hueco)", 0.0],
@@ -136,6 +141,8 @@ func _run() -> void:
 		[-27.5, 4.0, "mirador nivel 2 (+2 m)", 2.0],
 		[-27.5, 7.85, "bajar al nivel 1", 1.0],
 		[-29.0, 7.8, "hacia la escalera 1", 1.0],
+		[-30.0, 6.8, "rincón del mirador (franja oeste del nivel 1)", 1.0],
+		[-29.0, 7.8, "volver a la escalera 1", 1.0],
 		[-29.0, 11.0, "bajar del mirador", 0.0],
 		[-36.0, 11.0, "camino sur oeste", 0.0],
 		[-38.0, -3.0, "volver a la puerta del castillo", 0.0],
@@ -206,8 +213,29 @@ func _run() -> void:
 	check(e.x > -46.75, "muro oeste")
 	e = await push(Vector3(56, 0, 5), ["move_right"], 2.0)
 	check(e.x < 59.75, "muro este")
-	e = await push(Vector3(-27.3, 0, -15), ["move_up"], 2.0)
+	e = await push(Vector3(-26.4, 0, -15), ["move_up"], 2.0)
 	check(e.z > -20.75, "muro norte")
+
+	# Vegetación: viento aplicado y golpeables de los rincones con botín.
+	var wind := 0
+	var sprites := 0
+	for n in scene.get_tree().get_nodes_in_group(&"viento"):
+		for s: Sprite3D in n.find_children("*", "Sprite3D", true, false):
+			if s.texture == null:
+				continue  # placeholder oculto del arbusto golpeable
+			sprites += 1
+			if s.material_override is ShaderMaterial and (s.material_override as ShaderMaterial).shader.resource_path.ends_with("sprite_wind_hd2d.gdshader"):
+				wind += 1
+	print("sprites con viento: %d / %d" % [wind, sprites])
+	min_y = 0.0
+	max_y = 0.0
+	check(sprites > 400 and wind == sprites, "viento en todos los sprites de vegetación")
+	var loot := 0
+	for corner in ["RinconIglesia", "RinconPatio", "RinconMirador", "RinconArroyo"]:
+		for c in scene.get_node("Vegetacion/Rincones/" + corner).get_children():
+			if float(c.get(&"drop_chance")) > 0.0:
+				loot += 1
+	check(loot >= 14, "rincones: %d golpeables con botín" % loot)
 
 	print("RESULTADO: %s (%d fallos)" % ["OK" if failures == 0 else "FALLOS", failures])
 	quit()

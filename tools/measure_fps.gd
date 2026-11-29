@@ -1,13 +1,14 @@
 extends SceneTree
 # Mide FPS del pueblo principal con ventana (1600×900, vsync off) en varios puntos
-# de vista, con las luces de los faroles encendidas y apagadas.
+# de vista: todo encendido, sin las luces de los faroles y sin la vegetación.
 #   Godot_console --path . -s res://tools/measure_fps.gd -- [vistas separadas por coma]
 
 const SCENE := "res://scenes/pueblo_principal.tscn"
 const SIZE := Vector2i(1600, 900)
 const SECONDS := 3.0
 
-var views: PackedStringArray = ["Plaza", "Mercado", "CalleMayor", "Taberna", "PuentePiedra", "General"]
+var views: PackedStringArray = ["Plaza", "Mercado", "CalleMayor", "Taberna", "PuentePiedra", "Arroyo",
+		"HuertoOeste", "RinconIglesia", "Entrada", "General"]
 
 
 func _initialize() -> void:
@@ -44,7 +45,8 @@ func _run() -> void:
 	var cam: Camera3D = scene.get_node("OctopathCamera")
 	var lights: Array = scene.find_children("*", "OmniLight3D", true, false)
 	print("luces omni: %d (con sombra: %d)" % [lights.size(), lights.filter(func(l): return l.shadow_enabled).size()])
-	print("%-14s %10s %10s" % ["vista", "con luces", "sin luces"])
+	var veg: Node3D = scene.get_node_or_null("Vegetacion")
+	print("%-14s %8s %10s %15s" % ["vista", "todo", "sin luces", "sin vegetación"])
 	for v in views:
 		var marker: Node3D = scene.get_node("PuntosDeVista/" + v)
 		if v == "General":
@@ -59,7 +61,15 @@ func _run() -> void:
 		for l in lights:
 			l.visible = false
 		var off := await _measure()
-		print("%-14s %10.0f %10.0f   (%.2f ms/frame por las luces)" % [v, on, off, 1000.0 / on - 1000.0 / off])
+		for l in lights:
+			l.visible = true
+		var no_veg := on
+		if veg:
+			veg.visible = false
+			no_veg = await _measure()
+			veg.visible = true
+		print("%-14s %8.0f %10.0f %15.0f   luces %.2f ms, vegetación %.2f ms" % [v, on, off, no_veg,
+				1000.0 / on - 1000.0 / off, 1000.0 / on - 1000.0 / no_veg])
 		if v == "General":
 			cam.set("distance", 14.0)
 			cam.set("pitch_degrees", 18.0)

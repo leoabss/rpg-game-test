@@ -1,4 +1,4 @@
-# Pueblo principal — diseño (Fase 3B: pasos 1 estructura, 2 muros y vallas, 3 mercado y decoración)
+# Pueblo principal — diseño (Fase 3B: estructura, muros y vallas, mercado y decoración, vegetación)
 
 Escena: `scenes/pueblo_principal.tscn` (escena principal del proyecto: **F5** la abre).
 Generada por `tools/build_pueblo_principal.py` a partir de las tablas de su cabecera
@@ -163,6 +163,79 @@ caro; sin ellas, las luces cuestan ≤ 0.33 ms/frame:
 | Puente de piedra | 281 | 288 |
 | General (cámara alejada) | 220 | 237 |
 
+(Medido en el paso 3. En el paso 4 se quitó un farol redundante junto al puente de
+piedra: quedan 20.)
+
+## Vegetación y rincones (paso 4)
+
+Generada por `build_vegetation()` (semilla fija → determinista) a partir de las tablas
+`INNER_TREES`, `BUSH_SPOTS`, `FLOWER_SPOTS`, `HUERTOS_VEG` y `RINCONES`. Todo con los
+**sprites del pack** para que combine; nodo `Vegetacion/<grupo>`.
+
+| Grupo | Cantidad | Qué y dónde |
+|---|---|---|
+| Bosque | 230 | `arbol_01/02` (escala 0.85–1.2) **fuera de la muralla**: denso junto al muro y más ralo al alejarse, alrededor de la terraza de la iglesia y detrás del castillo. Al sur solo desde z = 33 (más cerca quedaría entre la cámara y el camino sur). |
+| Árboles del pueblo | 8 | Plaza de la puerta (a los dos lados del castillo), patios de la casa de 3 pisos y de la casa grande (junto al arroyo), orilla este, entre la casa común y la casa carreta, esquina noreste. **Todos al norte de las calles**: `tree_blocks_street()` rechaza un árbol a menos de 13 m al sur de una calle principal (quedaría entre la cámara y el héroe). Si aun así tapan, tienen `CameraOccluder` y se desvanecen con dither. |
+| Arbustos | 122 | A mano: lados de las casas, esquinas del castillo, alrededor de la iglesia y en el mirador. Generados: al pie de los muros (por dentro, en grupitos de 1–3) y en las dos orillas del arroyo. Decorativos: sin colisión. |
+| Flores | 126 | Grupitos de 2–5 con dos colores al azar, en posiciones aleatorias (nada de filas): junto a las bancas y los maceteros, en el jardín cerrado de la iglesia (alrededor del ángel), en el atrio, en el mirador, en los patios y al pie de algunos arbustos. |
+| Huertos | 113 | Cuatro filas por huerto (`arbusto_pequeno`, `arbusto_bajo`, `flores_pequenas_*` como cultivos, con un poco de jitter) y dos `cesta_con_verduras` cada uno. Queda libre el pasillo desde el hueco de entrada. |
+| Rincones | 21 golpeables | Ver abajo. |
+
+El **árbol de otoño 3D** (`arbol_otono`) se probó como acento en el patio de la casa
+grande y **no se usa**: su copa rojiza-violeta y el modelado liso desentonan junto a
+los sprites pixel art (tabla `AUTUMN_TREES` vacía; se puede reactivar ahí).
+
+### Viento
+
+`shaders/sprite_wind_hd2d.gdshader` + nodo `Viento` (`scripts/levels/sprite_wind.gd`,
+`SpriteWind`, @tool): sustituye el material interno de cada `Sprite3D` del grupo
+`viento` (árboles, arbustos, flores, cultivos y las variantes de los arbustos
+golpeables) por un ShaderMaterial (uno por textura) que hace el **billboard Y** igual
+que el sprite, mantiene textura nearest + alpha scissor y añade un **balanceo suave**:
+la base fija y la punta se mueve (cuadrático con la altura), con fase distinta por
+posición. Fuerza según la altura: árboles 0.025, arbustos 0.05, flores 0.08 (fracción de
+la altura). También trae el dither de oclusión (los árboles se desvanecen igual que los
+props 3D). Los sprites de menos de 0.6 m (flores, cultivos) **no proyectan sombra**.
+
+### Rincones para explorar
+
+| Rincón | Dónde | Qué hay |
+|---|---|---|
+| Detrás de la iglesia | Terraza, esquina noreste (x 11–13, z −42…−39) | 3 arbustos golpeables + vasija |
+| Patio de la casa de piedra | Detrás de la casa, entrada por el hueco del camino sur | 3 arbustos + vasija + caja, flores |
+| Mirador | Franja oeste del nivel bajo | 2 arbustos (junto a la linterna) |
+| Orilla del arroyo | Esquina suroeste del arroyo, contra el muro sur | 3 arbustos + vasija |
+
+Los arbustos de estos rincones sueltan botín (40 %: moneda 70 % / corazón 30 %); las
+vasijas y cajas, el suyo de siempre (60 %). Además hay dos grupos de 3 arbustos
+golpeables (solo hojas, reaparecen) en caminos laterales: al oeste del huerto oeste y
+en la orilla este, al sur del puente de madera.
+
+**Nada bloquea el paso**: los árboles del pueblo y los golpeables se comprueban contra
+edificios, calles, cercas, decorado y `DECOR_CLEAR`; los arbustos, flores y cultivos
+decorativos no tienen colisión pero tampoco se ponen sobre calles ni zonas libres.
+
+**Rendimiento** (`tools/measure_fps.gd`, columnas: todo / sin las luces de los faroles /
+sin la vegetación): ~612 sprites de vegetación cuestan **≤ 0.16 ms/frame**, así que no
+hizo falta MultiMesh.
+
+| Vista | Todo | Sin luces | Sin vegetación |
+|---|---|---|---|
+| Plaza | 286 FPS | 298 | 294 |
+| Mercado | 293 | 308 | 305 |
+| Calle Mayor | 270 | 274 | 271 |
+| Taberna | 286 | 297 | 295 |
+| Puente de piedra | 287 | 295 | 288 |
+| Arroyo | 290 | 297 | 289 |
+| Huerto oeste | 283 | 288 | 297 |
+| Rincón de la iglesia | 233 | 234 | 231 |
+| Entrada | 307 | 323 | 320 |
+| General (cámara alejada) | 243 | 247 | 246 |
+
+En la captura cenital los sprites (billboard Y) quedan de canto y solo se ven sus
+sombras; el plano esquemático sí dibuja la vegetación (círculos verdes = árboles,
+naranja = golpeables de los rincones, rosa = flores).
+
 ## Colisiones y límites
 
 - Suelo: dos cajas a cada lado del arroyo; lecho del cauce a −0.7 m.
@@ -176,17 +249,20 @@ caro; sin ellas, las luces cuestan ≤ 0.33 ms/frame:
 
 ## Verificación
 
-`tests/test_pueblo.gd` (headless, input simulado): vuelta completa por 50 waypoints
+`tests/test_pueblo.gd` (headless, input simulado): vuelta completa por 57 waypoints
 (puerta, plaza, rodear el pozo entre el pozo y las bancas, recorrer los dos pasillos
 del mercado, subir a la iglesia y rodearla por el pasillo entre la iglesia y la verja
-del jardín, bajar, puente de piedra pasando por encima del arco, casas del este,
-entrar y salir del huerto este por su hueco, puente de madera, entrar y salir del
-huerto oeste, llegar al mostrador de la tienda junto a la terraza de la taberna, cruzar
-la plaza, casa de piedra, los dos niveles del mirador y vuelta a la puerta) con todo el
-decorado puesto, sin atascarse ni bajar de y = 0; y 25 comprobaciones de bloqueo: agua (3),
-verja de la terraza (4), portón y verja del jardín (2), muro bajo del mirador (4),
-vallas de huertos y patios + portón de madera (6), muro del pueblo a ambos costados
-del castillo y en N/S/E/O (6). Resultado: `RESULTADO: OK (0 fallos)`.
+del jardín, **rincón detrás de la iglesia**, bajar, puente de piedra pasando por encima
+del arco, casas del este, entrar y salir del huerto este por su hueco, puente de madera,
+**rincón de la orilla del arroyo**, **patio de la casa de piedra** por su hueco, entrar y
+salir del huerto oeste, llegar al mostrador de la tienda junto a la terraza de la
+taberna, cruzar la plaza, casa de piedra, los dos niveles del mirador y **su rincón**,
+y vuelta a la puerta) con todo el decorado y la vegetación puestos, sin atascarse ni
+bajar de y = 0; 25 comprobaciones de bloqueo: agua (3), verja de la terraza (4), portón
+y verja del jardín (2), muro bajo del mirador (4), vallas de huertos y patios + portón
+de madera (6), muro del pueblo a ambos costados del castillo y en N/S/E/O (6); y que
+el viento está aplicado a todos los sprites de vegetación (612) y que los golpeables
+de los rincones tienen botín. Resultado: `RESULTADO: OK (0 fallos)`.
 
 ## Capturas (cámara del juego)
 
@@ -199,11 +275,11 @@ del castillo y en N/S/E/O (6). Resultado: `RESULTADO: OK (0 fallos)`.
 | Terraza de la iglesia (verja) ![](capturas/pueblo_terraza_iglesia.png) | Huerto oeste (estacas, jambas de piedra) ![](capturas/pueblo_huerto_oeste.png) |
 | Huerto este (tablas) ![](capturas/pueblo_huerto_este.png) | Plaza / mercado ![](capturas/pueblo_mercado.png) |
 | Calle Mayor ![](capturas/pueblo_calle_mayor.png) | Terraza de taberna ![](capturas/pueblo_taberna.png) |
-| Iglesia desde la plaza ![](capturas/pueblo_iglesia_plaza.png) | |
+| Iglesia desde la plaza ![](capturas/pueblo_iglesia_plaza.png) | Arroyo (orilla este) ![](capturas/pueblo_arroyo.png) |
+| Rincón: patio de la casa de piedra ![](capturas/pueblo_rincon_patio.png) | Rincón: detrás de la iglesia ![](capturas/pueblo_rincon_iglesia.png) |
+| Calle Mayor este (patio de la casa grande) ![](capturas/pueblo_calle_mayor_este.png) | |
 
-## Pasos siguientes (no incluidos aquí)
+## Pasos completados
 
-1. ~~Muros y vallas~~ (paso 2).
-2. ~~Mercado, muebles, faroles y decoración~~ (paso 3).
-3. Vegetación: árboles en los bordes y detrás de la fila norte, arbustos junto al arroyo
-   y en los patios, flores en los huertos (paso 4).
+1. Estructura (paso 1). 2. Muros y vallas (paso 2). 3. Mercado, muebles, faroles y
+decoración (paso 3). 4. Vegetación y rincones (paso 4).

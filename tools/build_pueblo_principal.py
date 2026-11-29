@@ -108,13 +108,17 @@ VIEWPOINTS = {
     "PuentePiedra": (32.0, 1.3, -2.5),
     "PuenteMadera": (32.0, 0.35, 12.0),
     "Mirador": (-27.5, 2.0, 4.2),
-    "TerrazaIglesia": (-9.0, 2.0, -29.0),
+    "TerrazaIglesia": (-10.6, 2.0, -32.0),
     "HuertoOeste": (-20.0, 0.0, 19.5),
     "HuertoEste": (47.0, 0.0, 5.0),
     "Mercado": (-3.5, 0.0, -7.5),
     "CalleMayor": (-22.0, 0.0, -2.5),
     "Taberna": (-11.0, 0.0, 7.6),
     "IglesiaPlaza": (0.0, 0.0, -11.0),
+    "Arroyo": (36.8, 0.0, -6.5),
+    "CalleMayorEste": (25.0, 0.0, -7.0),
+    "RinconPatio": (24.5, 0.0, 5.0),
+    "RinconIglesia": (10.0, 2.0, -38.5),
     "General": (6.0, 0.0, -2.0),
 }
 SPAWN = (-38.0, 0.0, -4.0)
@@ -252,9 +256,8 @@ DECOR = [
     ("Faroles", "CalleMayor2", "s:farol_04", -17.0, 0, -5.6, 0),
     ("Faroles", "PlazaNO", "s:farol_01", -12.8, 0, -5.6, 0),
     ("Faroles", "PlazaNE", "s:farol_01", 12.8, 0, -5.6, 0),
-    ("Faroles", "PlazaSO", "s:farol_02", -4.6, 0, 5.6, 0),
-    ("Faroles", "PlazaSE", "s:farol_02", 4.6, 0, 5.6, 0),
-    ("Faroles", "CalleMayor3", "s:farol_04", 25.2, 0, -5.6, 0),
+    ("Faroles", "PlazaSO", "s:farol_02", -4.6, 0, 9.6, 0),
+    ("Faroles", "PlazaSE", "s:farol_02", 4.6, 0, 9.6, 0),
     ("Faroles", "PuentePiedraO", "s:farol_03", 27.5, 0, -5.4, 0),
     ("Faroles", "PuentePiedraE", "s:farol_03", 39.6, 0, -5.4, 0),
     ("Faroles", "PuenteMaderaO", "s:farol_03", 27.5, 0, 9.6, 0),
@@ -347,6 +350,255 @@ DECOR_CLEAR = [
     ("mirador nivel 2", 2, -29.3, -26.9, 3.0, 6.0),
     ("mirador nivel 1", 1, -30.0, -25.5, 6.2, 8.2),
 ]
+
+# ----------------------------------------------------------------------------------
+# Vegetación y rincones (paso 4)
+# ----------------------------------------------------------------------------------
+# Todo sprite del pack (árbol principal = arbol_01/02, para que combine con el resto).
+# Los nodos van al grupo `viento`: SpriteWind (scripts/levels/sprite_wind.gd) les
+# pone el shader de viento. Árboles: tronco con colisión + CameraOccluder (se
+# desvanecen si tapan). Arbustos/flores/cultivos decorativos: sin colisión.
+VEG_SEED = 11
+TREES = ["arbol_01", "arbol_02"]
+BUSHES = ["arbusto", "arbusto_alto", "arbusto_bajo", "arbusto_pequeno", "arbusto_seco"]
+FLOWERS = ["flores_azules", "flores_blancas_01", "flores_blancas_02", "flores_blancas_y_moradas", "flores_moradas_01",
+           "flores_moradas_02", "flores_rosas", "flores_pequenas_01", "flores_pequenas_02", "flores_pequenas_04",
+           "flores_pequenas_05"]
+
+# Bosque fuera de la muralla: dardos con distancia mínima; denso junto al muro y más
+# ralo al alejarse. Zona: FOREST_RECT menos el pueblo, la terraza y el arroyo. Al sur
+# solo desde z = FOREST_SOUTH_Z: más cerca quedaría entre la cámara y el camino sur.
+FOREST_RECT = (-78.0, 90.0, -72.0, 48.0)
+FOREST_SOUTH_Z = 33.0
+FOREST_MIN_DIST = 3.6
+FOREST_MAX = 230
+
+# Árboles dentro del pueblo (siempre al NORTE de las calles: no tapan al héroe).
+# (x, z, sprite, escala)
+INNER_TREES = [
+    (-46.0, -8.0, "arbol_02", 0.9),    # plaza de la puerta, junto al muro y el castillo
+    (-31.0, -8.4, "arbol_01", 0.85),   # plaza de la puerta, lado este del castillo
+    (-27.3, -18.0, "arbol_02", 0.85),  # patio de la casa de 3 pisos
+    (26.0, -13.6, "arbol_01", 0.8),    # patio de la casa grande, junto al arroyo
+    (36.8, -18.5, "arbol_01", 1.0),    # orilla este, norte
+    (37.4, -10.8, "arbol_02", 0.9),    # orilla este, frente al banco
+    (49.9, -16.5, "arbol_02", 0.8),    # entre la casa común y la casa carreta
+    (59.0, -16.5, "arbol_01", 0.85),   # esquina noreste
+]
+# Acento: árbol de otoño 3D (arbol_otono). Probado en el patio de la casa grande:
+# no combina con los sprites (copa rojiza-violeta, modelado liso junto al pixel art),
+# así que no se usa. (x, z, escala, hue_variation, canopy_saturation)
+AUTUMN_TREES = []
+
+# Arbustos decorativos a mano: (x, y, z, sprite | None = al azar)
+BUSH_SPOTS = [
+    # Lados de las casas y esquinas de fachadas (sin tapar puertas).
+    (-26.0, 0, -13.6, None), (-25.9, 0, -15.8, None), (-15.9, 0, -14.0, None), (-15.8, 0, -16.6, None),
+    (14.25, 0, -13.5, "arbusto_alto"), (24.9, 0, -12.2, None), (38.2, 0, -9.2, None), (38.3, 0, -12.6, "arbusto_alto"),
+    (58.9, 0, -10.4, None), (-43.6, 0, -7.4, None), (-32.4, 0, -7.6, "arbusto_pequeno"),
+    (-19.0, 0, 0.9, "arbusto_pequeno"), (21.6, 0, 0.9, "arbusto_pequeno"),
+    # Alrededor de la iglesia (terraza, +2 m): pegados a los muros laterales y a las esquinas.
+    (-7.85, 2, -29.5, None), (-7.85, 2, -33.5, "arbusto_alto"), (-7.85, 2, -38.0, None), (-7.85, 2, -41.0, None),
+    (7.85, 2, -29.0, None), (7.85, 2, -32.8, None), (7.85, 2, -37.5, "arbusto_alto"),
+    (-12.9, 2, -24.6, None), (-12.9, 2, -31.0, None), (-12.9, 2, -36.5, None), (12.9, 2, -25.0, None),
+    (12.9, 2, -30.6, None), (12.9, 2, -35.8, None), (-8.6, 2, -22.0, "arbusto_pequeno"), (8.6, 2, -22.0, "arbusto_pequeno"),
+    # Mirador: nivel alto.
+    (-25.9, 2, 4.4, "arbusto_pequeno"),
+]
+# Grupitos de flores a mano: (x, y, z, cantidad)
+FLOWER_SPOTS = [
+    # Junto a las bancas.
+    (-7.2, 2, -21.0, 4), (7.2, 2, -21.0, 4), (4.5, 0, -7.6, 3), (-4.5, 0, -7.6, 3), (35.5, 0, -15.6, 4), (28.7, 0, 16.4, 4),
+    # Junto a los maceteros de las casas.
+    (-24.1, 0, -11.0, 3), (-17.9, 0, -11.0, 3), (16.3, 0, -10.1, 3), (22.7, 0, -10.1, 3), (40.1, 0, -7.3, 3),
+    (47.9, 0, -7.3, 3), (16.2, 0, 1.6, 3), (-14.8, 0, 6.9, 3),
+    # Jardín cerrado de la iglesia (alrededor del ángel).
+    (-2.6, 2, -46.0, 5), (2.6, 2, -45.8, 5), (-6.5, 2, -46.3, 4), (6.8, 2, -45.6, 4), (-10.6, 2, -45.8, 4), (10.4, 2, -46.2, 4),
+    (-1.2, 2, -45.1, 3), (1.3, 2, -46.7, 3),
+    # Terraza de la iglesia: esquinas del atrio y a los pies de los muros.
+    (-9.6, 2, -26.4, 4), (9.6, 2, -26.4, 4), (-12.8, 2, -28.0, 3), (12.8, 2, -33.0, 3),
+    # Mirador (nivel alto, junto a la estatua) y patio de la casa de piedra.
+    (-25.9, 2, 5.4, 4), (-26.2, 2, 2.95, 3), (25.6, 0, 2.2, 4), (27.0, 0, 6.8, 3),
+    # Patio de la tienda y de la casa de 3 pisos, orillas.
+    (-22.0, 0, 3.4, 4), (-27.8, 0, -13.0, 3), (36.0, 0, -9.0, 3), (28.6, 0, -9.0, 3),
+]
+
+# Huertos: filas de cultivos (arbusto_bajo / arbusto_pequeno / flores_pequenas_*).
+# (nombre, x0, x1, z de cada fila, hueco del pasillo (x0, x1), cultivo por fila, cestas)
+HUERTOS_VEG = [
+    ("HuertoOeste", -25.3, -14.7, [17.3, 18.5, 19.7, 20.9], (-20.75, -19.25),
+     ["arbusto_pequeno", "flores_pequenas_01", "arbusto_bajo", "flores_pequenas_04"], [(-15.1, 16.9), (-25.1, 21.3)]),
+    ("HuertoEste", 42.7, 53.3, [3.3, 4.5, 5.7, 6.9], (46.25, 47.75),
+     ["arbusto_bajo", "flores_pequenas_05", "arbusto_pequeno", "flores_pequenas_02"], [(53.1, 2.8), (43.0, 7.3)]),
+]
+CROP_SPACING = {"arbusto_bajo": 1.25, "arbusto_pequeno": 0.8}  # flores_pequenas_*: 0.5
+
+# Rincones para explorar: arbustos golpeables, vasijas y cajas con botín.
+# (rincón, tipo, x, y, z). Los arbustos de rincón sueltan monedas/corazones (40 %).
+RINCONES = [
+    # 1) Detrás de la iglesia, esquina noreste de la terraza.
+    ("RinconIglesia", "arbusto", 12.6, 2, -41.4), ("RinconIglesia", "arbusto", 12.5, 2, -40.2),
+    ("RinconIglesia", "arbusto", 11.6, 2, -40.9), ("RinconIglesia", "vasija", 12.7, 2, -39.0),
+    # 2) Patio trasero de la casa de piedra (entrada por el hueco del camino sur).
+    ("RinconPatio", "arbusto", 28.5, 0, 2.5), ("RinconPatio", "arbusto", 28.6, 0, 3.7), ("RinconPatio", "arbusto", 27.4, 0, 2.4),
+    ("RinconPatio", "vasija", 22.4, 0, 2.5), ("RinconPatio", "caja", 22.5, 0, 3.9),
+    # 3) Mirador: franja oeste del nivel bajo.
+    ("RinconMirador", "arbusto", -30.1, 1, 4.6), ("RinconMirador", "arbusto", -30.1, 1, 5.7),
+    # 4) Orilla del arroyo, esquina suroeste (junto al muro sur).
+    ("RinconArroyo", "arbusto", 24.8, 0, 22.6), ("RinconArroyo", "arbusto", 25.9, 0, 23.0), ("RinconArroyo", "arbusto", 27.0, 0, 22.6),
+    ("RinconArroyo", "vasija", 23.8, 0, 23.0),
+    # Grupos en caminos laterales (sin botín extra: solo hojas, reaparecen).
+    ("CaminoHuertoOeste", "arbusto", -28.0, 0, 17.0), ("CaminoHuertoOeste", "arbusto", -28.6, 0, 18.1),
+    ("CaminoHuertoOeste", "arbusto", -27.6, 0, 19.2), ("OrillaEsteSur", "arbusto", 36.0, 0, 19.5),
+    ("OrillaEsteSur", "arbusto", 36.9, 0, 20.4), ("OrillaEsteSur", "arbusto", 35.8, 0, 21.3),
+]
+LOOT_RINCONES = ("RinconIglesia", "RinconPatio", "RinconMirador", "RinconArroyo")
+GOLPEABLE_RADIUS = {"arbusto": 0.45, "vasija": 0.35, "caja": 0.45}
+
+# Calles principales que los árboles no deben tapar (un árbol al sur de una calle,
+# a menos de 13 m, queda entre la cámara y el héroe).
+TREE_STREETS = ("Plaza", "Calle Mayor", "Plaza de la puerta", "Camino sur", "Calle este",
+                "Calle del arroyo (orilla este)", "Enlace plaza-camino sur")
+
+
+def tree_blocks_street(x, z):
+    for name, x0, x1, z0, z1 in DIRT + STONE:
+        if name in TREE_STREETS and x0 - 2.5 <= x <= x1 + 2.5 and z > z0 and z - 13.0 < z1:
+            return name
+    return None
+
+
+def veg_obstacles(y):
+    """Rectángulos que la vegetación (a la altura y) no debe pisar."""
+    rects = []
+    if y == 0:
+        rects += [(r, n) for n, r in ((n, rotated_rect(n)) for n, *_ in BUILDINGS)]
+        rects += [((x0, x1, z0, z1), n) for n, x0, x1, z0, z1 in DIRT + STONE if not n.startswith("Huerto")]
+        rects.append(((STREAM["x0"] - 0.4, STREAM["x1"] + 0.4, -200, 200), "arroyo"))
+        rects.append(((TERRACE["x0"], TERRACE["x1"], TERRACE["z0"], TERRACE["z1"]), "terraza"))
+        rects.append(((MIRADOR["x"], MIRADOR["x"] + 6, MIRADOR["z"] - 6, MIRADOR["z"]), "mirador"))
+        rects += [((r[0], r[1], r[2], r[3]), "cerca " + r[4]) for r in fence_rects()]
+    rects += [(tuple(zr), "libre: " + zn) for zn, zy, *zr in DECOR_CLEAR if zy == y]
+    rects += [(decor_rect(it), "decor " + it[1]) for it in DECOR if it[4] == y]
+    return rects
+
+
+def circle_hits(x, z, r, rects):
+    for rr, name in rects:
+        if rr[0] - r < x < rr[1] + r and rr[2] - r < z < rr[3] + r:
+            return name
+    return None
+
+
+def build_vegetation():
+    """Lista de [(grupo, nodo, escena, x, y, z, escala, extra)] y avisos."""
+    rng = random.Random(VEG_SEED)
+    out, problems = [], []
+    obst = {y: veg_obstacles(y) for y in (0, 1, 2)}
+    spr = "res://scenes/props/pueblo/sprites/%s.tscn"
+
+    # --- Bosque fuera de la muralla ---
+    fx0, fx1, fz0, fz1 = FOREST_RECT
+    inner = (WALL_LINE["x0"] - 1.5, WALL_LINE["x1"] + 1.5, WALL_LINE["z_north"] - 1.5, WALL_LINE["z_south"] + 1.5)
+    terrace = (TERRACE["x0"] - 1.5, TERRACE["x1"] + 1.5, TERRACE["z0"] - 1.5, TERRACE["z1"])
+    trees = []
+    tries = 0
+    while len(trees) < FOREST_MAX and tries < 40000:
+        tries += 1
+        x, z = rng.uniform(fx0, fx1), rng.uniform(fz0, fz1)
+        if circle_hits(x, z, 0, [(inner, "pueblo"), (terrace, "terraza"),
+                                 ((STREAM["x0"] - 2, STREAM["x1"] + 2, -200, 200), "arroyo")]):
+            continue
+        if WALL_LINE["z_south"] < z < FOREST_SOUTH_Z:
+            continue
+        d = max(inner[0] - x, x - inner[1], inner[2] - z, z - inner[3], 0)
+        if rng.random() > max(0.12, 1.0 - max(d - 10.0, 0) / 22.0):
+            continue
+        if any((x - a) ** 2 + (z - b) ** 2 < FOREST_MIN_DIST ** 2 for a, b, *_ in trees):
+            continue
+        trees.append((x, z, rng.choice(TREES), rng.uniform(0.85, 1.2)))
+    for i, (x, z, t, s) in enumerate(trees):
+        out.append(("Bosque", "Arbol%03d" % i, spr % t, x, 0, z, s, ""))
+    # --- Árboles dentro del pueblo ---
+    for i, (x, z, t, s) in enumerate(INNER_TREES):
+        hit = circle_hits(x, z, 0.35 * s, obst[0])
+        if hit:
+            problems.append("árbol interior %d pisa %s" % (i, hit))
+        if tree_blocks_street(x, z):
+            problems.append("árbol interior %d tapa %s" % (i, tree_blocks_street(x, z)))
+        out.append(("ArbolesPueblo", "Arbol%02d" % i, spr % t, x, 0, z, s, ""))
+
+    # --- Arbustos decorativos: a mano + al pie de los muros y en las orillas ---
+    bushes = list(BUSH_SPOTS)
+    flower_spots = list(FLOWER_SPOTS)
+    for name, kind, y, pts, _ in FENCES:
+        if kind != "piedra":
+            continue
+        for x0, z0, x1, z1, _sp in fence_segments(pts):
+            L = math.hypot(x1 - x0, z1 - z0)
+            dx, dz = (x1 - x0) / L, (z1 - z0) / L
+            for side in (1, -1):  # el lado de dentro del pueblo
+                nx, nz = -dz * side, dx * side
+                mx, mz = (x0 + x1) / 2 + nx * 0.8, (z0 + z1) / 2 + nz * 0.8
+                if inner[0] + 1.5 < mx < inner[1] - 1.5 and inner[2] + 1.5 < mz < inner[3] - 1.5:
+                    break
+            t = rng.uniform(1.0, 4.0)
+            while t < L - 0.5:
+                px, pz = x0 + dx * t + nx * 0.75, z0 + dz * t + nz * 0.75
+                for k in range(rng.choice((1, 1, 2, 3))):
+                    bushes.append((px + dx * k * 0.7 + rng.uniform(-0.1, 0.1), 0, pz + rng.uniform(-0.15, 0.15), None))
+                t += rng.uniform(3.0, 7.0)
+    for bank_x in (STREAM["x0"] - 0.7, STREAM["x1"] + 0.7):
+        z = WALL_LINE["z_north"] + 1.0
+        while z < WALL_LINE["z_south"] - 1.0:
+            bushes.append((bank_x + rng.uniform(-0.15, 0.15), 0, z, rng.choice(["arbusto", "arbusto_alto", "arbusto_bajo"])))
+            z += rng.uniform(2.2, 4.5)
+    n_b = 0
+    for x, y, z, t in bushes:
+        if circle_hits(x, z, 0.2, obst[y]):
+            continue
+        out.append(("Arbustos", "Arbusto%03d" % n_b, spr % (t or rng.choice(BUSHES)), x, y, z, rng.uniform(0.85, 1.15), ""))
+        n_b += 1
+        # Flores al pie de algunos arbustos de los muros.
+        if t is None and rng.random() < 0.35:
+            flower_spots.append((x + rng.uniform(-0.6, 0.6), y, z + rng.uniform(0.3, 0.6), rng.randint(2, 3)))
+
+    # --- Flores en grupitos (2 colores por grupo, posiciones al azar en ~0.5 m) ---
+    n_f = 0
+    for x, y, z, n in flower_spots:
+        kinds = rng.sample(FLOWERS, 2)
+        for k in range(n):
+            a, r = rng.uniform(0, math.tau), rng.uniform(0.0, 0.5)
+            px, pz = x + math.cos(a) * r, z + math.sin(a) * r * 0.7
+            if circle_hits(px, pz, 0.1, obst[y]):
+                continue
+            out.append(("Flores", "Flor%03d" % n_f, spr % rng.choice(kinds), px, y, pz, rng.uniform(0.85, 1.15), ""))
+            n_f += 1
+
+    # --- Huertos: filas de cultivos + cestas ---
+    for name, x0, x1, rows, gap, crops, baskets in HUERTOS_VEG:
+        for ri, (z, crop) in enumerate(zip(rows, crops)):
+            step = CROP_SPACING.get(crop, 0.5)
+            x = x0 + rng.uniform(0, 0.2)
+            k = 0
+            while x <= x1:
+                if not (gap[0] - 0.25 < x < gap[1] + 0.25):
+                    t = crop if not crop.startswith("flores_pequenas") else rng.choice([crop, crop, "flores_pequenas_02", "flores_pequenas_05"])
+                    out.append(("Huertos", "%sF%dP%02d" % (name, ri, k), spr % t, x + rng.uniform(-0.06, 0.06), 0,
+                                z + rng.uniform(-0.06, 0.06), rng.uniform(0.9, 1.1), ""))
+                    k += 1
+                x += step
+        for bi, (bx, bz) in enumerate(baskets):
+            out.append(("Huertos", "%sCesta%d" % (name, bi), spr % ("cesta_con_verduras_0%d" % (bi + 1)), bx, 0, bz, 1.0, ""))
+
+    # --- Rincones: golpeables (comprobados contra calles y zonas libres) ---
+    for i, (corner, kind, x, y, z) in enumerate(RINCONES):
+        hit = circle_hits(x, z, GOLPEABLE_RADIUS[kind], obst[y])
+        if hit:
+            problems.append("rincón %s (%s %d) pisa %s" % (corner, kind, i, hit))
+        out.append(("Rincones/" + corner, "%s%02d" % (kind.capitalize(), i), "res://scenes/props/%s.tscn" % kind,
+                    x, y, z, 1.0, "loot" if (kind == "arbusto" and corner in LOOT_RINCONES) else ""))
+    return out, problems
 
 
 _PIECES = None
@@ -504,6 +756,7 @@ def check_layout():
             if overlap(r[:4], s[1:5], margin=0.05):
                 problems.append("cerca %s bloquea %s" % (r[4], s[0]))
     problems += check_decor()
+    problems += build_vegetation()[1]
     return problems
 
 
@@ -817,6 +1070,36 @@ def build_scene():
             sc.nodes.append(f'[node name="{group}" type="Node3D" parent="Decoracion"]\n')
             groups_done.add(group)
         inst("Decoracion/" + group, name, decor_scene(spec), x, y, z, rot, extra=extra[0] if extra else "")
+
+    # --- Vegetación y rincones (paso 4) ---
+    veg, _ = build_vegetation()
+    coin = sc.res("PackedScene", "res://scenes/props/pickup_moneda.tscn")
+    heart = sc.res("PackedScene", "res://scenes/props/pickup_corazon.tscn")
+    loot = ('drop_chance = 0.4\ndrop_scenes = Array[PackedScene]([ExtResource("%s"), ExtResource("%s")])\n'
+            'drop_weights = PackedFloat32Array(0.7, 0.3)\n' % (coin, heart))
+    sc.nodes.append('[node name="Vegetacion" type="Node3D" parent="."]\n')
+    made = set()
+    counts = {}
+    for group, name, scene, x, y, z, scale, extra in veg:
+        path = "Vegetacion"
+        for part in group.split("/"):
+            if path + "/" + part not in made:
+                sc.nodes.append(f'[node name="{part}" type="Node3D" parent="{path}"]\n')
+                made.add(path + "/" + part)
+            path += "/" + part
+        res = sc.res("PackedScene", scene)
+        wind = "cesta_con_verduras" not in scene and not scene.endswith(("vasija.tscn", "caja.tscn"))
+        g = ' groups=["viento"]' if wind else ""
+        sc.nodes.append(f'[node name="{name}" parent="{path}"{g} instance=ExtResource("{res}")]\n'
+                        f'transform = {X(x, y, z, 0, scale, scale, scale)}\n{loot if extra == "loot" else ""}')
+        counts[group.split("/")[0]] = counts.get(group.split("/")[0], 0) + 1
+    autumn = sc.res("PackedScene", "res://scenes/props/arbol_otono.tscn")
+    for i, (x, z, s, hue, sat) in enumerate(AUTUMN_TREES):
+        sc.nodes.append(f'[node name="ArbolOtono{i}" parent="Vegetacion/ArbolesPueblo" instance=ExtResource("{autumn}")]\n'
+                        f'transform = {X(x, 0, z, 35, s, s, s)}\ninstance_params = {{\n"canopy_saturation": {sat},\n"hue_variation": {hue}\n}}\n')
+    print("vegetación:", ", ".join("%s %d" % kv for kv in counts.items()), "+ %d árbol(es) de otoño" % len(AUTUMN_TREES))
+    wind_script = sc.res("Script", "res://scripts/levels/sprite_wind.gd")
+    sc.nodes.append(f'[node name="Viento" type="Node" parent="."]\nscript = ExtResource("{wind_script}")\n')
     # Tono de la piedra (grupo tono_piedra): más gris bajo el sol cálido; no toca edificios.
     tone_script = sc.res("Script", "res://scripts/levels/piece_tone.gd")
     sc.nodes.append(f'[node name="TonoPiedra" type="Node" parent="."]\nscript = ExtResource("{tone_script}")\n')
@@ -878,8 +1161,16 @@ def build_plan_image():
     # Muros, vallas y rejas (piedra gris, reja negra, madera marrón, portones en amarillo).
     colors = {"piedra": (205, 205, 200), "reja": (30, 30, 35), "bajo": (160, 160, 150), "estacas": (110, 70, 30), "tablas": (140, 95, 45)}
     for _, kind, _y, pts, _ in FENCES:
-        for x0, z0, x1, z1, special in fence_segments(pts):
-            d.line([P(x0, z0), P(x1, z1)], fill=(255, 200, 0) if special else colors[kind], width=7 if special else 4)
+        for ax, az, bx, bz, special in fence_segments(pts):
+            d.line([P(ax, az), P(bx, bz)], fill=(255, 200, 0) if special else colors[kind], width=7 if special else 4)
+    # Vegetación (paso 4): árboles (círculo verde oscuro), arbustos, flores, cultivos, golpeables.
+    veg_colors = {"Bosque": (30, 80, 30), "ArbolesPueblo": (20, 110, 20), "Arbustos": (60, 140, 50), "Flores": (240, 120, 200),
+                  "Huertos": (150, 200, 80), "Rincones": (255, 140, 0)}
+    for group, _n, _sc, x, _y, z, sc_, _e in build_vegetation()[0]:
+        g = group.split("/")[0]
+        r = {"Bosque": 1.6, "ArbolesPueblo": 1.6, "Arbustos": 0.45, "Flores": 0.22, "Huertos": 0.25}.get(g, 0.45) * sc_
+        (cx, cz) = P(x, z)
+        d.ellipse([cx - r * S, cz - r * S, cx + r * S, cz + r * S], fill=veg_colors[g], outline=(0, 0, 0) if g == "Rincones" else None)
     # Decoración (paso 3): huella de cada objeto, color por grupo; faroles en amarillo.
     deco_colors = {"Mercado": (230, 90, 70), "Muebles": (120, 70, 30), "Taberna": (160, 100, 40), "Faroles": (255, 230, 60),
                    "Estandartes": (60, 90, 220), "Estatuas": (235, 235, 235), "Detalles": (220, 120, 200), "Golpeables": (255, 140, 0)}
@@ -902,7 +1193,7 @@ def build_plan_image():
     for n, r in labels.items():
         cx, cz = (r[0] + r[1]) / 2, (r[2] + r[3]) / 2
         d.text(P(cx, cz), n, fill=(255, 255, 255), font=small, anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0))
-    for txt, (x, z) in {"TERRAZA +2 m": (10.5, -45), "PLAZA": (-8, 3.5), "Calle Mayor": (-22, -2.5), "Calle este": (52, -2.5),
+    for txt, (x, z) in {"TERRAZA +2 m": (-24, -44), "PLAZA": (-8, 3.5), "Calle Mayor": (-22, -2.5), "Calle este": (52, -2.5),
                         "Camino sur": (-12, 12), "Plaza de la puerta": (-38, -4.5), "ARROYO": (32, 22), "Mirador": (-28, 5.5),
                         "Escalinata": (0, -18.5), "Calle del arroyo": (37, 4), "Huerto": (-20, 19), "Huerto ": (48, 5),
                         "Jardín (portón)": (0, -46), "Patio": (25.5, 4.5)}.items():

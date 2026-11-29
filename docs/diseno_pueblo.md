@@ -1,4 +1,4 @@
-# Pueblo principal — diseño (Fase 3B: estructura, muros y vallas, mercado y decoración, vegetación)
+# Pueblo principal — diseño (Fase 3B: estructura, muros y vallas, mercado y decoración, vegetación; Fase 4: luces y ambiente)
 
 Escena: `scenes/pueblo_principal.tscn` (escena principal del proyecto: **F5** la abre).
 Generada por `tools/build_pueblo_principal.py` a partir de las tablas de su cabecera
@@ -236,6 +236,94 @@ En la captura cenital los sprites (billboard Y) quedan de canto y solo se ven su
 sombras; el plano esquemático sí dibuja la vegetación (círculos verdes = árboles,
 naranja = golpeables de los rincones, rosa = flores).
 
+## Luces y ambiente (Fase 4)
+
+Todo en nodos reutilizables de `scripts/ambient/`, colocados por `build_ambient()` del
+generador bajo el nodo `Ambiente` (ningún cambio a mano en la escena).
+
+| Nodo | Script | Qué hace |
+|---|---|---|
+| `HoraDelDia` | `time_of_day.gd` (`TimeOfDay`, @tool) | Aplica un `TimeOfDayPreset` al nodo `Lighting` (sol, ambiente, niebla), al Environment (exposición, bloom, saturación/contraste, niebla emisiva, cielo), a la viñeta y a los faroles. **F1** pasa al siguiente horario con transición de 1.5 s (interpola todos los float/Color) y muestra el nombre arriba. |
+| `Colinas` | `backdrop_hills.gd` (`BackdropHills`, @tool) | Anillo de colinas generado por código alrededor del bosque (elipse 92 × 64 m desde (6, −12), 60 m de ancho, cresta de 14–30 m). Sube desde debajo del suelo: la franja alta de la pantalla muestra laderas de bosque en vez de césped vacío. |
+| `SombrasNubes` | `cloud_shadows.gd` (`CloudShadows`, Decal) | Decal de 400 × 400 m con manchas de nube repetibles (ruido sin costuras generado al cargar) que se mueve a 1.2 m/s; oscurece el albedo de todo (suelo, edificios, sprites). |
+| `Particulas` | `ambient_particles.gd` (`AmbientParticles`) | Polvo/motas de luz alrededor del jugador, hojas que caen de las copas de los 238 árboles (puntos de emisión = copas) y luciérnagas solo de noche. |
+| `Sonido` | `ambient_sound.gd` (`AmbientSound`) | Sonidos placeholder generados por código: viento (siempre), pájaros desde árboles cercanos (de día), agua desde el punto del arroyo más cercano (3D, solo se oye cerca), grillos (de noche). Volumen bajo; respeta `GameFeel.mute`. |
+
+### Horarios
+
+Presets en `resources/hora_del_dia/` (`manana`, `mediodia`, `atardecer`, `noche`; se
+editan en el Inspector). Por defecto **atardecer** (`DEFAULT_PRESET` del generador).
+
+| | Sol | Ambiente | Faroles | Extra |
+|---|---|---|---|---|
+| Mañana | cálido suave, 24°, desde el este | azul claro 0.6 | apagados | niebla clara algo más densa, muchos pájaros |
+| Mediodía | casi blanco, 60° (sombras cortas) | 0.5 | apagados | poca niebla, exposición 0.9 |
+| Atardecer | naranja, 22°, desde el oeste (sombras largas) | azul 0.55 (contraste cálido/frío) | encendidos ×0.8, halo suave | niebla cálida, motas de luz |
+| Noche | luna azul 0.3 | azul oscuro 0.36 | ×2.8 de energía, ×1.5 de alcance, halo fuerte | estrellas, luciérnagas, grillos, viñeta azul |
+
+- **Faroles de noche**: la OmniLight del farol está en el plano del sprite y no lo
+  ilumina, así que `TimeOfDay` agrega a cada luz un `Halo` (quad billboard aditivo,
+  `shaders/lamp_halo.gdshader`, anillos escalonados estilo pixel art) que el bloom
+  agranda. Sus valores base se guardan como metadata y el preset los multiplica.
+- **Cielo**: `shaders/sky_hd2d.gdshader` en `resources/pueblo_environment.tres` (entorno
+  propio del pueblo: `pueblo_test` sigue con `hd2d_environment.tres`). Degradado,
+  sol/luna, nubes suaves estáticas (sin `TIME`: un cielo con TIME re-renderiza la
+  radiancia cada frame) y estrellas. Con la cámara del juego (18° hacia abajo, FOV 28°)
+  el horizonte queda fuera de cuadro; el cielo se ve en el reflejo del agua y en vistas
+  elevadas.
+
+### Agua del arroyo
+
+`shaders/water_hd2d.gdshader`: todo sobre una cuadrícula de 6 cm en el mundo (píxeles
+gruesos como el resto del pack). La textura `agua.png` va en dos capas que fluyen hacia
++Z, con ondas (normal escalonada), centro más oscuro, posterizado a 24 niveles y 80 %
+de opacidad (se ve el lecho). Espuma con ruido animado en las orillas y en franjas
+alrededor de los dos puentes (sus z llegan como uniform); bajo el tablero, más oscuro.
+`light()` propia: brillo especular escalonado y destellos en píxeles sueltos, que solo
+aparecen donde llega luz (el sol de día, los faroles de noche).
+
+### Imagen (DOF, bloom, viñeta)
+
+- DOF del pueblo (overrides de la cámara en el generador, `CAMERA_DOF`): zona nítida
+  algo mayor que el default (`dof_far_margin` 6.5, `dof_near_margin` 3.0) y desenfoque
+  0.085: la plaza entera queda nítida y el fondo y el primer plano se desenfocan.
+- Bloom, exposición, saturación/contraste y viñeta (intensidad y color) van en cada
+  preset: más bloom de noche (umbral 0.7) para los halos y las luciérnagas.
+
+### Rendimiento con todo activo
+
+`tools/measure_fps.gd -- [vistas] [horario]` (con ventana, 1600×900, vsync off, RTX 3060
+Ti); columnas: todo / sin luces de faroles / sin vegetación / sin ambiente (partículas,
+colinas, nubes, agua).
+
+| Vista | Atardecer: todo | sin ambiente | Noche: todo | sin ambiente |
+|---|---|---|---|---|
+| Plaza | 284 | 287 | 239 | 243 |
+| Mercado | 287 | 291 | | |
+| Calle Mayor | 261 | 268 | | |
+| Taberna | 282 | 291 | | |
+| Puente de piedra | 276 | 289 | | |
+| Arroyo | 280 | 291 | 252 | 262 |
+| Huerto oeste | 278 | 286 | | |
+| Rincón de la iglesia | 224 | 239 | 240 | 249 |
+| Entrada | 293 | 301 | | |
+| General (cámara alejada) | 240 | 243 | 213 | 217 |
+
+El ambiente cuesta ≤ 0.3 ms/frame; de noche los faroles (más alcance) ≤ 0.15 ms.
+
+### Capturas por horario
+
+Misma vista (plaza) en los 4 horarios (`capture_pueblo.gd -- res://docs/capturas plaza,hora=<preset>`):
+
+![](capturas/pueblo_horas_plaza.png)
+
+| | |
+|---|---|
+| Mañana ![](capturas/pueblo_plaza_manana.png) | Mediodía ![](capturas/pueblo_plaza_mediodia.png) |
+| Atardecer ![](capturas/pueblo_plaza_atardecer.png) | Noche ![](capturas/pueblo_plaza_noche.png) |
+| Arroyo al atardecer (agua) ![](capturas/pueblo_arroyo_atardecer.png) | Arroyo de noche ![](capturas/pueblo_arroyo_noche.png) |
+| Vista general al atardecer ![](capturas/pueblo_general_atardecer.png) | Terraza de la iglesia: colinas de fondo arriba ![](capturas/pueblo_terraza_iglesia_atardecer.png) |
+
 ## Colisiones y límites
 
 - Suelo: dos cajas a cada lado del arroyo; lecho del cauce a −0.7 m.
@@ -262,7 +350,10 @@ bajar de y = 0; 25 comprobaciones de bloqueo: agua (3), verja de la terraza (4),
 y verja del jardín (2), muro bajo del mirador (4), vallas de huertos y patios + portón
 de madera (6), muro del pueblo a ambos costados del castillo y en N/S/E/O (6); y que
 el viento está aplicado a todos los sprites de vegetación (612) y que los golpeables
-de los rincones tienen botín. Resultado: `RESULTADO: OK (0 fallos)`.
+de los rincones tienen botín. Ambiente: horario inicial atardecer, **F1 simulado** recorre
+noche → mañana → mediodía → atardecer, faroles apagados a mediodía y más fuertes de noche
+que al atardecer, luciérnagas solo de noche, agua con su shader, colinas, sombras de
+nubes, hojas desde las copas y sonidos generados. Resultado: `RESULTADO: OK (0 fallos)`.
 
 ## Capturas (cámara del juego)
 
@@ -282,4 +373,5 @@ de los rincones tienen botín. Resultado: `RESULTADO: OK (0 fallos)`.
 ## Pasos completados
 
 1. Estructura (paso 1). 2. Muros y vallas (paso 2). 3. Mercado, muebles, faroles y
-decoración (paso 3). 4. Vegetación y rincones (paso 4).
+decoración (paso 3). 4. Vegetación y rincones (paso 4). Fase 4: luces y ambiente (hora
+del día, agua, partículas, fondo, sombras de nubes, sonido ambiente).

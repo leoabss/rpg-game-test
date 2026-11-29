@@ -6,6 +6,8 @@ extends SceneTree
 # "General" usa la cámara del juego alejada (distance 42, pitch 28).
 # Con la vista "sin_tono" en la lista se quita el nodo TonoPiedra (comparar el
 # tono de la piedra antes/después); los archivos llevan el sufijo _sin_tono.
+# Con "hora=<preset>" (manana, mediodia, atardecer, noche) se pone ese horario
+# (Ambiente/HoraDelDia) y los archivos llevan el sufijo _<preset>.
 
 const SCENE := "res://scenes/pueblo_principal.tscn"
 const SIZE := Vector2i(1600, 900)
@@ -50,6 +52,14 @@ func _run() -> void:
 		suffix = "_sin_tono"
 	root.add_child(scene)
 	root.get_node("GameFeel").mute = true
+	for item in only:
+		if item.begins_with("hora="):
+			var hora := item.substr(5)
+			var tod: Node = scene.get_node("Ambiente/HoraDelDia")
+			for i in tod.presets.size():
+				if tod.presets[i].resource_path.get_file().get_basename() == hora:
+					tod.set_preset(i, true)
+			suffix += "_" + hora
 	var p: CharacterBody3D = scene.get_node("Player")
 	var cam: Camera3D = scene.get_node("OctopathCamera")
 	var hud := scene.get_node_or_null("HUD")
@@ -81,6 +91,9 @@ func _top_view(scene: Node, game_cam: Camera3D, hud: Node) -> void:
 	var env: Environment = (scene.get_node("WorldEnvironment") as WorldEnvironment).environment
 	env.volumetric_fog_enabled = false
 	env.fog_enabled = false
+	var clouds := scene.get_node_or_null("Ambiente/SombrasNubes")
+	if clouds:
+		clouds.visible = false
 	(scene.get_node("Sun") as DirectionalLight3D).directional_shadow_max_distance = 300.0
 	for n in ["Vignette", "HUD"]:
 		var c := scene.get_node_or_null(n)

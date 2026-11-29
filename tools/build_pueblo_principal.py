@@ -828,9 +828,59 @@ def floor_size(name):
     return im.width * FLOOR_M_PER_PX, im.height * FLOOR_M_PER_PX
 
 
+# ----------------------------------------------------------------------------------
+# Ambiente (Fase 4): hora del día, fondo, sombras de nubes, partículas y sonido.
+# Todo son nodos reutilizables de scripts/ambient/; aquí solo se colocan.
+# ----------------------------------------------------------------------------------
+TIME_PRESETS = ["manana", "mediodia", "atardecer", "noche"]
+DEFAULT_PRESET = "atardecer"
+AMBIENT_CENTER = (6.0, -12.0)  # centro del pueblo + bosque (XZ)
+HILLS = {"inner_radii": (92.0, 64.0), "depth": 60.0, "height_range": (14.0, 30.0)}
+TREE_ROOTS = ["Vegetacion/Bosque", "Vegetacion/ArbolesPueblo"]
+# DOF del pueblo (overrides de octopath_camera.tscn): un poco más de zona nítida
+# que el default (la plaza y el mercado enteros) y desenfoque algo más suave.
+CAMERA_DOF = ("dof_far_margin = 6.5\ndof_far_transition = 16.0\ndof_near_margin = 3.0\n"
+              "dof_near_transition = 3.5\ndof_blur_amount = 0.085\n")
+
+
+def build_ambient(sc):
+    tod_script = sc.res("Script", "res://scripts/ambient/time_of_day.gd")
+    preset_script = sc.res("Script", "res://scripts/ambient/time_of_day_preset.gd")
+    presets = [sc.res("Resource", "res://resources/hora_del_dia/%s.tres" % n) for n in TIME_PRESETS]
+    hills_script = sc.res("Script", "res://scripts/ambient/backdrop_hills.gd")
+    clouds_script = sc.res("Script", "res://scripts/ambient/cloud_shadows.gd")
+    parts_script = sc.res("Script", "res://scripts/ambient/ambient_particles.gd")
+    sound_script = sc.res("Script", "res://scripts/ambient/ambient_sound.gd")
+
+    def v2(a):
+        return "Vector2(%s, %s)" % (fmt(a[0]), fmt(a[1]))
+
+    roots = "Array[NodePath]([%s])" % ", ".join('NodePath("../../%s")' % r for r in TREE_ROOTS)
+    sc.nodes.append('[node name="Ambiente" type="Node3D" parent="."]\n')
+    sc.nodes.append('[node name="HoraDelDia" type="Node" parent="Ambiente" node_paths=PackedStringArray('
+                    '"lighting", "world_environment", "vignette", "lamps_root")]\n'
+                    f'script = ExtResource("{tod_script}")\n'
+                    'presets = Array[ExtResource("%s")]([%s])\n' % (preset_script, ", ".join('ExtResource("%s")' % p for p in presets)) +
+                    f'preset_index = {TIME_PRESETS.index(DEFAULT_PRESET)}\n'
+                    'lighting = NodePath("../../Lighting")\nworld_environment = NodePath("../../WorldEnvironment")\n'
+                    'vignette = NodePath("../../Vignette/Overlay")\nlamps_root = NodePath("../../Decoracion/Faroles")\n')
+    sc.nodes.append(f'[node name="Colinas" type="MeshInstance3D" parent="Ambiente"]\nscript = ExtResource("{hills_script}")\n'
+                    f'center = {v2(AMBIENT_CENTER)}\ninner_radii = {v2(HILLS["inner_radii"])}\n'
+                    f'depth = {fmt(HILLS["depth"])}\nheight_range = {v2(HILLS["height_range"])}\n')
+    sc.nodes.append(f'[node name="SombrasNubes" type="Decal" parent="Ambiente"]\nscript = ExtResource("{clouds_script}")\n'
+                    f'center = {v2(AMBIENT_CENTER)}\n')
+    sc.nodes.append(f'[node name="Particulas" type="Node3D" parent="Ambiente" node_paths=PackedStringArray("follow")]\n'
+                    f'script = ExtResource("{parts_script}")\nfollow = NodePath("../../Player")\ntree_roots = {roots}\n')
+    sc.nodes.append(f'[node name="Sonido" type="Node3D" parent="Ambiente" node_paths=PackedStringArray("follow")]\n'
+                    f'script = ExtResource("{sound_script}")\nfollow = NodePath("../../Player")\n'
+                    f'stream_x = {fmt((STREAM["x0"] + STREAM["x1"]) / 2)}\n'
+                    f'stream_z_range = {v2((BOUNDS["z_north"], BOUNDS["z_south"]))}\nstream_y = {fmt(STREAM["water_y"])}\n'
+                    f'tree_roots = {roots}\n')
+
+
 def build_scene():
     sc = Scene()
-    env = sc.res("Environment", "res://resources/hd2d_environment.tres")
+    env = sc.res("Environment", "res://resources/pueblo_environment.tres")
     light_script = sc.res("Script", "res://scripts/levels/hd2d_lighting.gd")
     player = sc.res("PackedScene", "res://scenes/player/player.tscn")
     cam = sc.res("PackedScene", "res://scenes/camera/octopath_camera.tscn")
@@ -838,7 +888,8 @@ def build_scene():
     hud = sc.res("PackedScene", "res://scenes/ui/hud.tscn")
     shader = sc.res("Shader", "res://shaders/ground_splat_hd2d.gdshader")
     splat = sc.res("Texture2D", "res://assets/textures/niveles/pueblo_principal_splat.png")
-    water = sc.res("Material", FLOOR_DIR + "agua.tres")
+    water_shader = sc.res("Shader", "res://shaders/water_hd2d.gdshader")
+    water_tex = sc.res("Texture2D", FLOOR_DIR + "agua.png")
     bank = sc.res("Material", FLOOR_DIR + "suelo_adoquin_03.tres")
     bed = sc.res("Material", FLOOR_DIR + "suelo_tierra_01.tres")
 
@@ -981,9 +1032,18 @@ def build_scene():
     sw = STREAM["x1"] - STREAM["x0"]
     cx = (STREAM["x0"] + STREAM["x1"]) / 2
     sc.sub.append('[sub_resource type="PlaneMesh" id="WaterMesh"]\nsize = Vector2(%s, 320)\n' % fmt(sw))
+    # Agua animada (shaders/water_hd2d.gdshader): orillas y puentes para la espuma.
+    bz = [z for *_, z in BRIDGES] + [1e6] * (4 - len(BRIDGES))
+    w, h = floor_size("agua")
+    sc.sub.append('[sub_resource type="ShaderMaterial" id="WaterMat"]\nrender_priority = 0\n'
+                  f'shader = ExtResource("{water_shader}")\nshader_parameter/albedo_texture = ExtResource("{water_tex}")\n'
+                  f'shader_parameter/texture_size_m = Vector2({fmt(w)}, {fmt(h)})\n'
+                  f'shader_parameter/bank_x = Vector2({fmt(STREAM["x0"])}, {fmt(STREAM["x1"])})\n'
+                  'shader_parameter/bridge_z = Vector4(%s)\n' % ", ".join(fmt(z) for z in bz) +
+                  f'shader_parameter/bridge_half_width = {fmt(BRIDGE_HALF_W)}\n')
     sc.sub.append('[sub_resource type="BoxMesh" id="BankMesh"]\nsize = Vector3(0.4, %s, 320)\n' % fmt(-STREAM["bed_y"]))
     sc.nodes.append(f'[node name="Agua" type="MeshInstance3D" parent="{a}"]\ntransform = {R(cx, STREAM["water_y"], 0)}\n'
-                    f'mesh = SubResource("WaterMesh")\nmaterial_override = ExtResource("{water}")\n')
+                    f'mesh = SubResource("WaterMesh")\nmaterial_override = SubResource("WaterMat")\n')
     sc.nodes.append(f'[node name="Lecho" type="MeshInstance3D" parent="{a}"]\ntransform = {R(cx, STREAM["bed_y"], 0)}\n'
                     f'mesh = SubResource("WaterMesh")\nmaterial_override = ExtResource("{bed}")\n')
     for name, x in (("OrillaOeste", STREAM["x0"] - 0.2), ("OrillaEste", STREAM["x1"] + 0.2)):
@@ -1104,6 +1164,8 @@ def build_scene():
     tone_script = sc.res("Script", "res://scripts/levels/piece_tone.gd")
     sc.nodes.append(f'[node name="TonoPiedra" type="Node" parent="."]\nscript = ExtResource("{tone_script}")\n')
 
+    build_ambient(sc)
+
     # --- Puntos de vista (los usan tools/capture_pueblo.gd y tests/test_pueblo.gd) ---
     sc.nodes.append('[node name="PuntosDeVista" type="Node3D" parent="."]\n')
     for name, (x, y, z) in VIEWPOINTS.items():
@@ -1112,7 +1174,7 @@ def build_scene():
     # --- Jugador, cámara, overlays ---
     sc.nodes.append(f'[node name="Player" parent="." instance=ExtResource("{player}")]\ntransform = {R(*SPAWN)}\n')
     sc.nodes.append(f'[node name="OctopathCamera" parent="." node_paths=PackedStringArray("target") instance=ExtResource("{cam}")]\n'
-                    f'target = NodePath("../Player")\n')
+                    f'target = NodePath("../Player")\n' + CAMERA_DOF)
     sc.nodes.append(f'[node name="Vignette" parent="." instance=ExtResource("{vig}")]\n')
     sc.nodes.append(f'[node name="HUD" parent="." instance=ExtResource("{hud}")]\n')
 

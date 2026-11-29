@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="TimeOfDayPreset" format=3]
+
+[ext_resource type="Script" path="res://scripts/ambient/time_of_day_preset.gd" id="1_p"]
+
+[resource]
+script = ExtResource("1_p")
+display_name = "Noche"
+sun_color = Color(0.55, 0.66, 1, 1)
+sun_energy = 0.3
+sun_elevation_degrees = 38.0
+sun_azimuth_degrees = 35.0
+shadow_softness = 2.0
+sun_fog_energy = 0.3
+ambient_color = Color(0.25, 0.32, 0.55, 1)
+ambient_energy = 0.36
+fog_density = 0.009
+fog_color = Color(0.35, 0.42, 0.6, 1)
+fog_emission = Color(0.004, 0.006, 0.014, 1)
+sky_top_color = Color(0.03, 0.05, 0.12, 1)
+sky_horizon_color = Color(0.12, 0.16, 0.3, 1)
+cloud_color = Color(0.25, 0.3, 0.42, 1)
+cloud_coverage = 0.35
+stars = 1.0
+haze_color = Color(0.12, 0.16, 0.28, 1)
+cloud_shadow_strength = 0.12
+exposure = 1.0
+glow_intensity = 1.2
+glow_bloom = 0.12
+glow_threshold = 0.7
+saturation = 0.95
+contrast = 1.08
+vignette_intensity = 0.45
+vignette_color = Color(0, 0.01, 0.04, 1)
+lamp_energy = 2.8
+lamp_range = 1.5
+lamp_glow = 2.0
+dust_color = Color(0.7, 0.8, 1, 1)
+dust_amount = 0.15
+leaves_amount = 0.4
+fireflies_amount = 1.0
+wind_volume = 0.4
+birds_volume = 0.0
+crickets_volume = 1.0

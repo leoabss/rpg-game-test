@@ -237,5 +237,47 @@ func _run() -> void:
 				loot += 1
 	check(loot >= 14, "rincones: %d golpeables con botín" % loot)
 
+	# Ambiente: hora del día (atardecer por defecto, F1 cicla los 4 horarios),
+	# faroles que destacan de noche, luciérnagas solo de noche, agua animada,
+	# fondo de colinas, sombras de nubes y sonido ambiente.
+	var tod = scene.get_node("Ambiente/HoraDelDia")
+	check(tod.current_name() == "Atardecer", "horario inicial: %s" % tod.current_name())
+	var lamp: OmniLight3D = scene.get_node("Decoracion/Faroles").find_children("*", "OmniLight3D", true, false)[0]
+	var parts = scene.get_node("Ambiente/Particulas")
+	var energy := {}
+	var names := []
+	for i in 4:
+		var key := InputEventKey.new()
+		key.keycode = KEY_F1
+		key.pressed = true
+		Input.parse_input_event(key)
+		await process_frame
+		key = key.duplicate()
+		key.pressed = false
+		Input.parse_input_event(key)
+		await process_frame
+		var guard := 0
+		while tod.is_transitioning() and guard < 20000:
+			await process_frame
+			guard += 1
+		names.append(tod.current_name())
+		energy[tod.current_name()] = lamp.light_energy if lamp.visible else 0.0
+		if tod.current_name() == "Noche":
+			check(parts.fireflies.emitting, "luciérnagas de noche")
+		else:
+			check(not parts.fireflies.emitting, "sin luciérnagas: %s" % tod.current_name())
+	print("horarios con F1: ", names, "  energía del farol: ", energy)
+	check(names == ["Noche", "Mañana", "Mediodía", "Atardecer"], "F1 cicla los 4 horarios")
+	check(energy.get("Noche", 0.0) > 2.0 * energy.get("Atardecer", 0.0) and energy.get("Mediodía", 1.0) == 0.0,
+			"faroles: apagados a mediodía, más fuertes de noche")
+	var water: MeshInstance3D = scene.get_node("Terreno/Arroyo/Agua")
+	check((water.material_override as ShaderMaterial).shader.resource_path.ends_with("water_hd2d.gdshader"), "agua animada")
+	var hills: MeshInstance3D = scene.get_node("Ambiente/Colinas")
+	check(hills.mesh != null and hills.mesh.get_faces().size() > 1000, "fondo de colinas generado")
+	check((scene.get_node("Ambiente/SombrasNubes") as Decal).texture_albedo != null, "sombras de nubes")
+	check(parts.leaves != null and parts.leaves.process_material.emission_point_count > 300, "hojas desde las copas")
+	var snd = scene.get_node("Ambiente/Sonido")
+	check(snd.wind.stream != null and snd.water.stream != null and snd.crickets.stream != null, "sonido ambiente generado")
+
 	print("RESULTADO: %s (%d fallos)" % ["OK" if failures == 0 else "FALLOS", failures])
 	quit()

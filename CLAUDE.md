@@ -43,8 +43,9 @@ scenes/
 scripts/                 GDScript, espejando la estructura de scenes/ (player/, camera/, ...)
   combat/                Componentes de daño: hitbox, hurtbox, health, hit_info
   autoload/              GameFeel (hitstop, sacudida, sfx), PlayerStats (monedas, corazones)
-shaders/                 .gdshader (vignette, prop_hd2d, foliage_hd2d, ground_splat_hd2d, piece_hd2d[_double], sprite_wind_hd2d) + includes/ (hd2d_prop_common, hd2d_piece)
-resources/               Recursos compartidos (.tres): hd2d_environment.tres, hero_frames.tres (generado)
+  ambient/               Hora del día (TimeOfDay + presets), colinas de fondo, sombras de nubes, partículas, sonido ambiente
+shaders/                 .gdshader (vignette, prop_hd2d, foliage_hd2d, ground_splat_hd2d, piece_hd2d[_double], sprite_wind_hd2d, water_hd2d, sky_hd2d, backdrop_hd2d, lamp_halo) + includes/ (hd2d_prop_common, hd2d_piece)
+resources/               Recursos compartidos (.tres): hd2d_environment.tres, pueblo_environment.tres (cielo propio), hora_del_dia/ (presets), hero_frames.tres (generado)
 tests/                   Tests con input simulado (correr con -s)
 tools/                   Scripts de línea de comandos (build_pueblo_principal.py, capture_pueblo.gd, measure_fps.gd, build_sprite_frames.gd, optimize_model.py / build_modular_pieces.py / build_terrain_pieces.py / build_furniture_pieces.py para Blender, build_town_pack.py)
 assets/sprites/<pj>/     Exports de PixelLab tal cual (metadata.json + PNGs) + sprite_import.json
@@ -77,6 +78,7 @@ docs/                    diseno_pueblo.md (plano del pueblo) + capturas/
 | `move_left/right/up/down` | WASD y flechas |
 | `run` | Shift |
 | `attack` | J y Espacio |
+| (debug) siguiente hora del día | F1 (tecla directa en `TimeOfDay.debug_key`, no es acción del Input Map) |
 
 ## Player (`scripts/player/player.gd`)
 
@@ -197,7 +199,7 @@ python tools/build_town_pack.py catalog
 
 ## Pueblo principal (`scenes/pueblo_principal.tscn`)
 
-Diseño completo, plano y capturas en `docs/diseno_pueblo.md`. Paso 1 (estructura): terreno, suelos, desniveles, arroyo, puentes y edificios. Paso 2: muros, vallas, rejas y portones. Paso 3: mercado, muebles, faroles y decoración. Paso 4: vegetación (bosque alrededor, árboles, arbustos, flores, cultivos) y rincones con golpeables.
+Diseño completo, plano y capturas en `docs/diseno_pueblo.md`. Paso 1 (estructura): terreno, suelos, desniveles, arroyo, puentes y edificios. Paso 2: muros, vallas, rejas y portones. Paso 3: mercado, muebles, faroles y decoración. Paso 4: vegetación (bosque alrededor, árboles, arbustos, flores, cultivos) y rincones con golpeables. Fase 4: luces y ambiente (ver la sección "Ambiente y hora del día").
 
 ```bash
 python tools/build_pueblo_principal.py      # splat map + escena + plano esquemático (docs/capturas/pueblo_plano_esquema.png)
@@ -219,6 +221,19 @@ python tools/build_pueblo_principal.py annotate   # rotula la captura cenital
 - **Viento**: nodo `Viento` (`scripts/levels/sprite_wind.gd`, `SpriteWind`, @tool) pone `shaders/sprite_wind_hd2d.gdshader` (un material por textura) en los `Sprite3D` del grupo `viento`: billboard Y propio (mismo código que BILLBOARD_FIXED_Y), nearest + alpha scissor, dither de oclusión, balanceo cuadrático con la altura y fase por posición (árboles 0.025, arbustos 0.05, flores 0.08). Sprites < 0.6 m sin sombra. Para un sprite nuevo con viento basta meterlo en el grupo `viento`.
 - `PuntosDeVista` (Marker3D): posiciones de las capturas; `capture_pueblo.gd` las recorre (+ "cenital" ortográfica sin niebla).
 
+## Ambiente y hora del día (Fase 4, `scripts/ambient/`)
+
+Nodos reutilizables; en el pueblo los coloca `build_ambient()` del generador bajo `Ambiente` (detalle, tablas y FPS en `docs/diseno_pueblo.md`).
+- `TimeOfDay` (`HoraDelDia`, @tool, grupo `time_of_day`): aplica un `TimeOfDayPreset` (`resources/hora_del_dia/{manana,mediodia,atardecer,noche}.tres`) al nodo `Lighting` (sol/ambiente/niebla), al Environment (exposición, bloom, saturación/contraste, niebla emisiva, parámetros del cielo), a la viñeta (`Vignette/Overlay`) y a las OmniLight bajo `lamps_root` (multiplica la energía/alcance base guardados en metadata; agrega un `Halo` aditivo, `shaders/lamp_halo.gdshader`, porque la luz no ilumina su propio sprite). **F1** = siguiente horario con transición (`lerp_presets` interpola todos los float/Color: un campo nuevo del preset no necesita código). Por defecto atardecer (`DEFAULT_PRESET`). Los demás nodos leen `current` y escuchan `changed`.
+- `BackdropHills` (`Colinas`, MeshInstance3D @tool): anillo de colinas generado por código (elipse interior, ancho, altura de cresta por ruido) con `shaders/backdrop_hd2d.gdshader` (copas por ruido + perspectiva aérea hacia `haze_color` del preset). Tapa el césped vacío que se veía arriba de la pantalla más allá del bosque; el DOF lo desenfoca.
+- `CloudShadows` (`SombrasNubes`, Decal): textura de nubes repetible generada al cargar, se desplaza con `wind`; fuerza = `cloud_shadow_strength` del preset.
+- `AmbientParticles`: polvo alrededor de `follow`, hojas desde las copas de los Sprite3D de `tree_roots` (emisión por puntos), luciérnagas de noche; cantidades por preset vía `amount_ratio`.
+- `AmbientSound`: viento, pájaros (3D, desde árboles cercanos), agua (3D, punto del arroyo más cercano), grillos; generados por código a 16 kHz, volumen por preset, respeta `GameFeel.mute`.
+- Cielo: `shaders/sky_hd2d.gdshader` en `resources/pueblo_environment.tres` (entorno propio del pueblo; `pueblo_test` sigue con `hd2d_environment.tres`). Sin `TIME` a propósito (re-renderizaría la radiancia cada frame).
+- Agua: `shaders/water_hd2d.gdshader` (material del nodo `Terreno/Arroyo/Agua`, parámetros desde el generador: orillas y z de los puentes para la espuma). Cuadrícula de 6 cm, dos capas de `agua.png` fluyendo, ondas escalonadas, 80 % opaca, `light()` propia con destellos donde llega luz.
+- Capturas por horario: `capture_pueblo.gd -- <dir> plaza,hora=noche` (sufijo `_noche`); FPS: `measure_fps.gd -- [vistas] [horario]` (columna "sin ambiente").
+- En tests: la transición de F1 depende del delta; esperar con `is_transitioning()`, no con un número fijo de frames (headless corre a miles de FPS).
+
 ## Desvanecido de oclusión (cámara)
 
 - `OctopathCamera/OcclusionFader` (`scripts/camera/camera_occlusion_fader.gd`): cada frame lanza rayos cámara → jugador (pies, pecho, cabeza y costados) contra capas 1 + 4. Lo que golpea se desvanece (`fade_speed`, ~0.25 s) y vuelve al dejar de tapar. Un `CameraOccluder` desvanece a su padre (el prop entero). Grupo `no_camera_fade` para excluir algo.
@@ -227,7 +242,7 @@ python tools/build_pueblo_principal.py annotate   # rotula la captura cenital
 
 ## Look HD-2D — dónde ajustar
 
-- **`resources/hd2d_environment.tres`**: tonemap Filmic, glow/bloom, SSAO, niebla volumétrica, saturación/contraste, cielo y luz ambiente.
+- **`resources/hd2d_environment.tres`**: tonemap Filmic, glow/bloom, SSAO, niebla volumétrica, saturación/contraste, cielo y luz ambiente. En el pueblo principal (`pueblo_environment.tres`) sol, ambiente, niebla, bloom, exposición y viñeta los pone el preset de `TimeOfDay`: ajustar en `resources/hora_del_dia/*.tres`, no en el nodo `Lighting`.
 - **Cámara** (`octopath_camera.gd`, `@tool`, exports en el nodo `OctopathCamera`): `pitch_degrees` (18), `distance` (14), `field_of_view` (28), `focus_offset`, `follow_smoothing`, y DOF relativo a la distancia (`dof_far_margin`, `dof_near_margin`, transiciones, `dof_blur_amount`). Los cambios se ven en vivo en el editor; el DOF del sub-recurso de la escena se sobreescribe desde el script.
   - Cámara baja = personajes vistos casi de lado → generar sprites en PixelLab con vista "side" / "low top-down".
 - **Iluminación** (nodo `Lighting` del nivel, `scripts/levels/hd2d_lighting.gd`, `@tool`): color/intensidad del sol, `sun_elevation_degrees` (bajo = sombras largas), `sun_azimuth_degrees`, `shadow_softness`, `ambient_color` (azulado = sombras frías), `ambient_energy`, niebla. Es la fuente de verdad: sobreescribe el `Sun` y el Environment compartido. **No poner transforms escritas a mano en luces**: si la base no es exactamente ortonormal, Godot ve "escala" y muestra ⚠ en el nodo.

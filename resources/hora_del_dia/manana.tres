@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="TimeOfDayPreset" format=3]
+
+[ext_resource type="Script" path="res://scripts/ambient/time_of_day_preset.gd" id="1_p"]
+
+[resource]
+script = ExtResource("1_p")
+display_name = "Mañana"
+sun_color = Color(1, 0.9, 0.78, 1)
+sun_energy = 2.0
+sun_elevation_degrees = 24.0
+sun_azimuth_degrees = 55.0
+shadow_softness = 1.5
+sun_fog_energy = 0.6
+ambient_color = Color(0.55, 0.66, 0.88, 1)
+ambient_energy = 0.6
+fog_density = 0.008
+fog_color = Color(0.88, 0.9, 0.95, 1)
+fog_emission = Color(0.02, 0.022, 0.028, 1)
+sky_top_color = Color(0.42, 0.6, 0.85, 1)
+sky_horizon_color = Color(0.92, 0.88, 0.82, 1)
+cloud_color = Color(1, 1, 1, 1)
+cloud_coverage = 0.4
+stars = 0.0
+haze_color = Color(0.78, 0.83, 0.9, 1)
+cloud_shadow_strength = 0.3
+exposure = 1.0
+glow_intensity = 0.8
+glow_bloom = 0.06
+glow_threshold = 0.9
+saturation = 1.08
+contrast = 1.04
+vignette_intensity = 0.3
+vignette_color = Color(0.03, 0.04, 0.06, 1)
+lamp_energy = 0.0
+lamp_range = 1.0
+lamp_glow = 0.0
+dust_color = Color(1, 0.97, 0.85, 1)
+dust_amount = 0.5
+leaves_amount = 1.0
+fireflies_amount = 0.0
+wind_volume = 0.5
+birds_volume = 1.0
+crickets_volume = 0.0

@@ -11,7 +11,7 @@ Blender: `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe` (usar en 
 # Abrir el editor
 "/c/Users/daniel/Downloads/GODOT/Godot_v4.7.2-stable_win64.exe" -e --path .
 
-# Jugar la escena principal (pueblo_test)
+# Jugar la escena principal (pueblo_principal; pueblo_test se abre con F6 en el editor)
 "/c/Users/daniel/Downloads/GODOT/Godot_v4.7.2-stable_win64.exe" --path .
 
 # Verificación headless (importa recursos y corre ~120 frames; revisar SCRIPT ERROR / ERROR en la salida)
@@ -21,7 +21,7 @@ Blender: `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe` (usar en 
 
 Siempre correr la verificación headless después de cambiar scripts o escenas.
 
-Tests (input simulado, headless): `tests/test_combat.gd` y `tests/test_terrain.gd` (escaleras, pendiente y puentes del ejemplo del catálogo) → deben imprimir `RESULTADO: OK (0 fallos)`.
+Tests (input simulado, headless): `tests/test_combat.gd`, `tests/test_terrain.gd` (escaleras, pendiente y puentes del ejemplo del catálogo) y `tests/test_pueblo.gd` (recorrido completo del pueblo principal + bloqueos) → deben imprimir `RESULTADO: OK (0 fallos)`.
 ```bash
 "/c/Users/daniel/Downloads/GODOT/Godot_v4.7.2-stable_win64_console.exe" --headless --path . -s res://tests/test_combat.gd
 ```
@@ -31,8 +31,9 @@ Tests (input simulado, headless): `tests/test_combat.gd` y `tests/test_terrain.g
 ```
 project.godot            Config, Input Map, capas de física, calidad de sombras
 scenes/
+  pueblo_principal.tscn  Pueblo principal = escena principal (F5); generado por tools/build_pueblo_principal.py
   catalogo_assets.tscn   Catálogo de todos los assets del pueblo por categoría, con héroe de escala (generado)
-  levels/                Niveles jugables (pueblo_test.tscn = escena principal)
+  levels/                Niveles de prueba (pueblo_test.tscn)
   player/                player.tscn (CharacterBody3D)
   camera/                octopath_camera.tscn (Camera3D + CameraAttributesPractical)
   props/                 Props reutilizables: casa_comun, casa_carreta, arbol_otono (modelos 3D), golpeables, recogibles + placeholders
@@ -42,7 +43,7 @@ scenes/
 scripts/                 GDScript, espejando la estructura de scenes/ (player/, camera/, ...)
   combat/                Componentes de daño: hitbox, hurtbox, health, hit_info
   autoload/              GameFeel (hitstop, sacudida, sfx), PlayerStats (monedas, corazones)
-shaders/                 .gdshader (vignette, prop_hd2d, foliage_hd2d) + includes/hd2d_prop_common.gdshaderinc
+shaders/                 .gdshader (vignette, prop_hd2d, foliage_hd2d, ground_splat_hd2d) + includes/hd2d_prop_common.gdshaderinc
 resources/               Recursos compartidos (.tres): hd2d_environment.tres, hero_frames.tres (generado)
 tests/                   Tests con input simulado (correr con -s)
 tools/                   Scripts de línea de comandos (build_sprite_frames.gd, optimize_model.py / build_modular_pieces.py / build_terrain_pieces.py / build_furniture_pieces.py para Blender, build_town_pack.py)
@@ -53,6 +54,8 @@ assets/models/<grupo>/   Modelos optimizados (.glb + _albedo.png + .report.json)
 assets/models/pueblo_pack/ Piezas modulares (muros, vallas, rejas, portones) generadas por build_modular_pieces.py: .glb + .json de medidas; texturas extraídas por Godot
 assets/models/_source/   Originales (TRELLIS, etc.) tal cual; tiene .gdignore (Godot no los importa)
 assets/textures/suelos/  Suelos repetibles (PNG + StandardMaterial3D .tres, UV triplanar en mundo)
+assets/textures/niveles/ Splat maps de zonas de suelo por nivel (generados)
+docs/                    diseno_pueblo.md (plano del pueblo) + capturas/
 ```
 
 ## Convenciones
@@ -191,6 +194,25 @@ python tools/build_town_pack.py catalog
 - Tapas redondas: n-gono elíptico proyectado sobre la elipse de la tapa del PNG. Taburetes macizos (tocones).
 - **Mercancía en expositor inclinado** (`DISPLAY_RISE` 0.7 m, ~42°) hacia el frente: con la cámara del juego (18°) una tapa horizontal se ve de canto; inclinada, la mercancía del PNG ocupa pantalla y se lee.
 - Colisión: caja con la huella y la altura (12/12 frenan al héroe). Catálogo: fila "Mobiliario (bancas y mesas)".
+
+## Pueblo principal (`scenes/pueblo_principal.tscn`)
+
+Diseño completo, plano y capturas en `docs/diseno_pueblo.md`. Paso 1 (estructura): terreno, suelos, desniveles, arroyo, puentes y edificios; todavía sin muros, vallas, muebles, mercado, vegetación ni decoración.
+
+```bash
+python tools/build_pueblo_principal.py      # splat map + escena + plano esquemático (docs/capturas/pueblo_plano_esquema.png)
+"/c/Users/daniel/Downloads/GODOT/Godot_v4.7.2-stable_win64_console.exe" --headless --path . --import
+"/c/Users/daniel/Downloads/GODOT/Godot_v4.7.2-stable_win64_console.exe" --headless --path . -s res://tests/test_pueblo.gd
+"/c/Users/daniel/Downloads/GODOT/Godot_v4.7.2-stable_win64_console.exe" --path . -s res://tools/capture_pueblo.gd   # capturas con ventana -> docs/capturas/pueblo_*.png
+python tools/build_pueblo_principal.py annotate   # rotula la captura cenital
+```
+- **Generado**: el plano vive en las tablas de `tools/build_pueblo_principal.py` (`BUILDINGS`, `STONE`/`DIRT`, `TERRACE`, `STREAM`, `BRIDGES`, `MIRADOR`, `BOUNDS`, `VIEWPOINTS`). Regenerar sobreescribe la `.tscn`: los pasos siguientes (muros, mercado, vegetación…) deben ir también al generador o en una escena aparte instanciada, no a mano en la escena generada. `check_layout()` avisa si un edificio pisa una calle o el arroyo.
+- Orientación: cámara mira al norte (−Z) → edificios altos al norte, todos mirando al sur (+Z) o a la plaza; al sur de las calles solo lo bajo.
+- **Suelo**: un plano de 320 m con `shaders/ground_splat_hd2d.gdshader`: splat map (R adoquín, G tierra, B césped, A<0.5 = hueco del cauce, se descarta) + bordes con ruido + 3 variantes por tipo mezcladas con manchas de ruido (`variant_scale`, umbrales por tipo `variant_b/c_threshold`). UV en coordenadas del mundo (tamaño de repetición = px × 0.03 m).
+- **Arroyo**: cauce hundido (agua −0.3, lecho −0.7, orillas de piedra) + `BloqueoAgua` (cajas invisibles con huecos solo bajo los puentes). Puentes: pivote en x0 − 1.
+- **Terraza de la iglesia** (+2 m): relleno (caja + plano con el mismo material) y `borde_cesped_acantilado` en los 4 lados (rot 0/90/−90/180); escalinata = `escalera_piedra_larga_01` + `_02` juntas (6 m).
+- `Limites`: muros invisibles en el perímetro y en los bordes de terraza y mirador (salvo escaleras). Suelo, límites y piezas de terreno en grupo `no_camera_fade` (si no, el fader desvanecía el puente con el héroe encima por sus paredes invisibles).
+- `PuntosDeVista` (Marker3D): posiciones de las capturas; `capture_pueblo.gd` las recorre (+ "cenital" ortográfica sin niebla).
 
 ## Desvanecido de oclusión (cámara)
 

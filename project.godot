@@ -12,7 +12,7 @@ config_version=5
 
 config/name="RPG HD-2D"
 config/description="RPG 2.5D estilo HD-2D (Godot 4.7, GDScript)"
-run/main_scene="res://scenes/levels/pueblo_test.tscn"
+run/main_scene="res://scenes/pueblo_principal.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]

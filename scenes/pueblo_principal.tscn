@@ -1,0 +1,453 @@
+[gd_scene format=3]
+
+[ext_resource type="Environment" path="res://resources/hd2d_environment.tres" id="1_r"]
+[ext_resource type="Script" path="res://scripts/levels/hd2d_lighting.gd" id="2_r"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_r"]
+[ext_resource type="PackedScene" path="res://scenes/camera/octopath_camera.tscn" id="4_r"]
+[ext_resource type="PackedScene" path="res://scenes/ui/vignette.tscn" id="5_r"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="6_r"]
+[ext_resource type="Shader" path="res://shaders/ground_splat_hd2d.gdshader" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/textures/niveles/pueblo_principal_splat.png" id="8_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/agua.tres" id="9_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/suelo_adoquin_03.tres" id="10_r"]
+[ext_resource type="Material" path="res://assets/textures/suelos/suelo_tierra_01.tres" id="11_r"]
+[ext_resource type="Texture2D" path="res://assets/textures/suelos/suelo_adoquin_01.png" id="12_r"]
+[ext_resource type="Texture2D" path="res://assets/textures/suelos/suelo_adoquin_02.png" id="13_r"]
+[ext_resource type="Texture2D" path="res://assets/textures/suelos/suelo_adoquin_03.png" id="14_r"]
+[ext_resource type="Texture2D" path="res://assets/textures/suelos/suelo_tierra_02.png" id="15_r"]
+[ext_resource type="Texture2D" path="res://assets/textures/suelos/suelo_tierra_01.png" id="16_r"]
+[ext_resource type="Texture2D" path="res://assets/textures/suelos/suelo_tierra_borde_piedra.png" id="17_r"]
+[ext_resource type="Texture2D" path="res://assets/textures/suelos/suelo_cesped_02.png" id="18_r"]
+[ext_resource type="Texture2D" path="res://assets/textures/suelos/suelo_cesped_01.png" id="19_r"]
+[ext_resource type="Texture2D" path="res://assets/textures/suelos/suelo_cesped_03.png" id="20_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/puente_piedra.tscn" id="21_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/puente_madera.tscn" id="22_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/borde_cesped_acantilado.tscn" id="23_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/escalera_piedra_larga_01.tscn" id="24_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/escalera_piedra_larga_02.tscn" id="25_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/plataforma_cesped_dos_niveles.tscn" id="26_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/escalera_piedra_01.tscn" id="27_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/escalera_piedra_02.tscn" id="28_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/castillo_con_torre.tscn" id="29_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/iglesia.tscn" id="30_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/casa_entramado_3_pisos.tscn" id="31_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/casa_entramado_grande.tscn" id="32_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/tienda_con_toldo.tscn" id="33_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/casa_piedra_techo_azul.tscn" id="34_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/casa_comun.tscn" id="35_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/casa_carreta.tscn" id="36_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/pueblo/pozo_piedra.tscn" id="37_r"]
+
+[sub_resource type="ShaderMaterial" id="GroundMat"]
+render_priority = 0
+shader = ExtResource("7_r")
+shader_parameter/splat_map = ExtResource("8_r")
+shader_parameter/splat_rect = Vector4(-64, -64, 136, 104)
+shader_parameter/stone_a = ExtResource("12_r")
+shader_parameter/stone_a_size = Vector2(2.94, 2.7)
+shader_parameter/stone_b = ExtResource("13_r")
+shader_parameter/stone_b_size = Vector2(3.03, 2.4)
+shader_parameter/stone_c = ExtResource("14_r")
+shader_parameter/stone_c_size = Vector2(3.03, 2.4)
+shader_parameter/dirt_a = ExtResource("15_r")
+shader_parameter/dirt_a_size = Vector2(3.21, 4.11)
+shader_parameter/dirt_b = ExtResource("16_r")
+shader_parameter/dirt_b_size = Vector2(2.55, 2.79)
+shader_parameter/dirt_c = ExtResource("17_r")
+shader_parameter/dirt_c_size = Vector2(2.91, 2.7)
+shader_parameter/grass_a = ExtResource("18_r")
+shader_parameter/grass_a_size = Vector2(2.97, 2.85)
+shader_parameter/grass_b = ExtResource("19_r")
+shader_parameter/grass_b_size = Vector2(3.03, 1.74)
+shader_parameter/grass_c = ExtResource("20_r")
+shader_parameter/grass_c_size = Vector2(3.03, 2.85)
+shader_parameter/variant_b_threshold = Vector3(0.5, 0.5, 0.6)
+shader_parameter/variant_c_threshold = Vector3(0.64, 0.64, 0.74)
+
+[sub_resource type="PlaneMesh" id="GroundMesh"]
+material = SubResource("GroundMat")
+size = Vector2(320, 320)
+
+[sub_resource type="BoxShape3D" id="Box1"]
+size = Vector3(190, 1, 320)
+
+[sub_resource type="BoxShape3D" id="Box2"]
+size = Vector3(126, 1, 320)
+
+[sub_resource type="PlaneMesh" id="WaterMesh"]
+size = Vector2(4, 320)
+
+[sub_resource type="BoxMesh" id="BankMesh"]
+size = Vector3(0.4, 0.7, 320)
+
+[sub_resource type="BoxShape3D" id="Box3"]
+size = Vector3(4, 1, 320)
+
+[sub_resource type="BoxShape3D" id="Box4"]
+size = Vector3(4, 5, 19.2)
+
+[sub_resource type="BoxShape3D" id="Box5"]
+size = Vector3(4, 5, 11.9)
+
+[sub_resource type="BoxShape3D" id="Box6"]
+size = Vector3(4, 5, 12.7)
+
+[sub_resource type="BoxShape3D" id="Box7"]
+size = Vector3(24, 2, 24)
+
+[sub_resource type="PlaneMesh" id="TerraceTop"]
+material = SubResource("GroundMat")
+size = Vector2(24, 24)
+
+[sub_resource type="BoxShape3D" id="Box8"]
+size = Vector3(1, 9, 47)
+
+[sub_resource type="BoxShape3D" id="Box9"]
+size = Vector3(110, 9, 1)
+
+[sub_resource type="BoxShape3D" id="Box10"]
+size = Vector3(35, 9, 1)
+
+[sub_resource type="BoxShape3D" id="Box11"]
+size = Vector3(47, 9, 1)
+
+[sub_resource type="BoxShape3D" id="Box12"]
+size = Vector3(0.5, 4, 28)
+
+[sub_resource type="BoxShape3D" id="Box13"]
+size = Vector3(28, 4, 0.5)
+
+[sub_resource type="BoxShape3D" id="Box14"]
+size = Vector3(11, 4, 0.3)
+
+[sub_resource type="BoxShape3D" id="Box15"]
+size = Vector3(0.3, 4.1, 6)
+
+[sub_resource type="BoxShape3D" id="Box16"]
+size = Vector3(6, 4.1, 0.3)
+
+[sub_resource type="BoxShape3D" id="Box17"]
+size = Vector3(1, 4.1, 0.3)
+
+[sub_resource type="BoxShape3D" id="Box18"]
+size = Vector3(3, 4.1, 0.3)
+
+[node name="PuebloPrincipal" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("1_r")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.5, 0.406575, -0.764655, 0, 0.882948, 0.469471, 0.866025, -0.234736, 0.441474, 0, 20, 0)
+light_color = Color(1, 0.82, 0.6, 1)
+light_energy = 2.2
+light_volumetric_fog_energy = 0.4
+light_angular_distance = 1.5
+shadow_enabled = true
+shadow_bias = 0.05
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.15
+directional_shadow_max_distance = 60.0
+
+[node name="Lighting" type="Node" parent="." node_paths=PackedStringArray("sun", "world_environment")]
+script = ExtResource("2_r")
+sun = NodePath("../Sun")
+world_environment = NodePath("../WorldEnvironment")
+
+[node name="Terreno" type="Node3D" parent="."]
+
+[node name="Suelo" type="StaticBody3D" parent="Terreno" groups=["no_camera_fade"]]
+
+[node name="Malla" type="MeshInstance3D" parent="Terreno/Suelo"]
+mesh = SubResource("GroundMesh")
+
+[node name="ColisionOeste" type="CollisionShape3D" parent="Terreno/Suelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65, -0.5, 0)
+shape = SubResource("Box1")
+
+[node name="ColisionEste" type="CollisionShape3D" parent="Terreno/Suelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 97, -0.5, 0)
+shape = SubResource("Box2")
+
+[node name="Arroyo" type="Node3D" parent="Terreno"]
+
+[node name="Agua" type="MeshInstance3D" parent="Terreno/Arroyo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, -0.3, 0)
+mesh = SubResource("WaterMesh")
+material_override = ExtResource("9_r")
+
+[node name="Lecho" type="MeshInstance3D" parent="Terreno/Arroyo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, -0.7, 0)
+mesh = SubResource("WaterMesh")
+material_override = ExtResource("11_r")
+
+[node name="OrillaOeste" type="MeshInstance3D" parent="Terreno/Arroyo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.8, -0.355, 0)
+mesh = SubResource("BankMesh")
+material_override = ExtResource("10_r")
+
+[node name="OrillaEste" type="MeshInstance3D" parent="Terreno/Arroyo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.2, -0.355, 0)
+mesh = SubResource("BankMesh")
+material_override = ExtResource("10_r")
+
+[node name="LechoColision" type="StaticBody3D" parent="Terreno/Arroyo" groups=["no_camera_fade"]]
+
+[node name="Forma" type="CollisionShape3D" parent="Terreno/Arroyo/LechoColision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, -1.2, 0)
+shape = SubResource("Box3")
+
+[node name="BloqueoAgua" type="StaticBody3D" parent="Terreno/Arroyo" groups=["no_camera_fade"]]
+
+[node name="Tramo0" type="CollisionShape3D" parent="Terreno/Arroyo/BloqueoAgua"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.5, -13.4)
+shape = SubResource("Box4")
+
+[node name="Tramo1" type="CollisionShape3D" parent="Terreno/Arroyo/BloqueoAgua"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.5, 4.75)
+shape = SubResource("Box5")
+
+[node name="Tramo2" type="CollisionShape3D" parent="Terreno/Arroyo/BloqueoAgua"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.5, 19.65)
+shape = SubResource("Box6")
+
+[node name="PuentePiedra" parent="Terreno" groups=["no_camera_fade"] instance=ExtResource("21_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, -2.5)
+
+[node name="PuenteMadera" parent="Terreno" groups=["no_camera_fade"] instance=ExtResource("22_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, 12)
+
+[node name="TerrazaIglesia" type="Node3D" parent="Terreno"]
+
+[node name="Relleno" type="StaticBody3D" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"]]
+
+[node name="Forma" type="CollisionShape3D" parent="Terreno/TerrazaIglesia/Relleno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -34)
+shape = SubResource("Box7")
+
+[node name="Superficie" type="MeshInstance3D" parent="Terreno/TerrazaIglesia/Relleno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -34)
+mesh = SubResource("TerraceTop")
+
+[node name="AcantiladoFrente0" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -20)
+
+[node name="AcantiladoFondo0" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -10, 0, -48)
+
+[node name="AcantiladoFrente1" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -20)
+
+[node name="AcantiladoFondo1" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -6, 0, -48)
+
+[node name="AcantiladoFrente2" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -20)
+
+[node name="AcantiladoFondo2" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2, 0, -48)
+
+[node name="AcantiladoFrente3" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -20)
+
+[node name="AcantiladoFondo3" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2, 0, -48)
+
+[node name="AcantiladoFrente4" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -20)
+
+[node name="AcantiladoFondo4" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6, 0, -48)
+
+[node name="AcantiladoFrente5" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -20)
+
+[node name="AcantiladoFondo5" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 10, 0, -48)
+
+[node name="AcantiladoFrente6" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -20)
+
+[node name="AcantiladoFondo6" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 14, 0, -48)
+
+[node name="AcantiladoEste0" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14, 0, -22)
+
+[node name="AcantiladoOeste0" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14, 0, -26)
+
+[node name="AcantiladoEste1" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14, 0, -26)
+
+[node name="AcantiladoOeste1" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14, 0, -30)
+
+[node name="AcantiladoEste2" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14, 0, -30)
+
+[node name="AcantiladoOeste2" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14, 0, -34)
+
+[node name="AcantiladoEste3" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14, 0, -34)
+
+[node name="AcantiladoOeste3" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14, 0, -38)
+
+[node name="AcantiladoEste4" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14, 0, -38)
+
+[node name="AcantiladoOeste4" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14, 0, -42)
+
+[node name="AcantiladoEste5" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14, 0, -42)
+
+[node name="AcantiladoOeste5" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("23_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14, 0, -46)
+
+[node name="Escalinata1" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("24_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -17)
+
+[node name="Escalinata2" parent="Terreno/TerrazaIglesia" groups=["no_camera_fade"] instance=ExtResource("25_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -17)
+
+[node name="Mirador" type="Node3D" parent="Terreno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 0, 8.5)
+
+[node name="Plataforma" parent="Terreno/Mirador" groups=["no_camera_fade"] instance=ExtResource("26_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="EscaleraNivel1" parent="Terreno/Mirador" groups=["no_camera_fade"] instance=ExtResource("27_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1.5)
+
+[node name="EscaleraNivel2" parent="Terreno/Mirador" groups=["no_camera_fade"] instance=ExtResource("28_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1, -1)
+
+[node name="Edificios" type="Node3D" parent="."]
+
+[node name="Castillo" parent="Edificios" instance=ExtResource("29_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0, -10)
+
+[node name="Iglesia" parent="Edificios" instance=ExtResource("30_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -34)
+
+[node name="CasaEntramado3Pisos" parent="Edificios" instance=ExtResource("31_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, -16)
+
+[node name="CasaEntramadoGrande" parent="Edificios" instance=ExtResource("32_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0, -15)
+
+[node name="TiendaConToldo" parent="Edificios" instance=ExtResource("33_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -17, 0, 3.5)
+
+[node name="CasaPiedraTechoAzul" parent="Edificios" instance=ExtResource("34_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 19, 0, 5)
+
+[node name="CasaComun" parent="Edificios" instance=ExtResource("35_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, -14)
+
+[node name="CasaCarreta" parent="Edificios" instance=ExtResource("36_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.5, 0, -12)
+
+[node name="Pozo" parent="Edificios" instance=ExtResource("37_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+
+[node name="Limites" type="StaticBody3D" parent="." groups=["no_camera_fade"]]
+
+[node name="Oeste" type="CollisionShape3D" parent="Limites"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.5, 3.5, 1.5)
+shape = SubResource("Box8")
+
+[node name="Este" type="CollisionShape3D" parent="Limites"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.5, 3.5, 1.5)
+shape = SubResource("Box8")
+
+[node name="Sur" type="CollisionShape3D" parent="Limites"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.5, 24.5)
+shape = SubResource("Box9")
+
+[node name="NorteOeste" type="CollisionShape3D" parent="Limites"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.5, 3.5, -21.5)
+shape = SubResource("Box10")
+
+[node name="NorteEste" type="CollisionShape3D" parent="Limites"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.5, 3.5, -21.5)
+shape = SubResource("Box11")
+
+[node name="TerrazaOeste" type="CollisionShape3D" parent="Limites"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.25, 4, -34)
+shape = SubResource("Box12")
+
+[node name="TerrazaEste" type="CollisionShape3D" parent="Limites"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.25, 4, -34)
+shape = SubResource("Box12")
+
+[node name="TerrazaFondo" type="CollisionShape3D" parent="Limites"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -48.25)
+shape = SubResource("Box13")
+
+[node name="TerrazaFrenteOeste" type="CollisionShape3D" parent="Limites"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 4, -20.15)
+shape = SubResource("Box14")
+
+[node name="TerrazaFrenteEste" type="CollisionShape3D" parent="Limites"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 4, -20.15)
+shape = SubResource("Box14")
+
+[node name="MiradorOeste" type="CollisionShape3D" parent="Limites"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.15, 2.95, 5.5)
+shape = SubResource("Box15")
+
+[node name="MiradorNorte" type="CollisionShape3D" parent="Limites"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 2.95, 2.35)
+shape = SubResource("Box16")
+
+[node name="MiradorEste" type="CollisionShape3D" parent="Limites"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.85, 2.95, 5.5)
+shape = SubResource("Box15")
+
+[node name="MiradorFrenteOeste" type="CollisionShape3D" parent="Limites"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.5, 2.95, 8.65)
+shape = SubResource("Box17")
+
+[node name="MiradorFrenteEste" type="CollisionShape3D" parent="Limites"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.5, 2.95, 8.65)
+shape = SubResource("Box18")
+
+[node name="PuntosDeVista" type="Node3D" parent="."]
+
+[node name="Entrada" type="Marker3D" parent="PuntosDeVista"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0, -3.5)
+
+[node name="Plaza" type="Marker3D" parent="PuntosDeVista"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 0.5)
+
+[node name="SubidaIglesia" type="Marker3D" parent="PuntosDeVista"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.5)
+
+[node name="AtrioIglesia" type="Marker3D" parent="PuntosDeVista"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -23.5)
+
+[node name="PuentePiedra" type="Marker3D" parent="PuntosDeVista"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.3, -2.5)
+
+[node name="PuenteMadera" type="Marker3D" parent="PuntosDeVista"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0.35, 12)
+
+[node name="Mirador" type="Marker3D" parent="PuntosDeVista"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.5, 2, 4.2)
+
+[node name="General" type="Marker3D" parent="PuntosDeVista"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -2)
+
+[node name="Player" parent="." instance=ExtResource("3_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0, -4)
+
+[node name="OctopathCamera" parent="." node_paths=PackedStringArray("target") instance=ExtResource("4_r")]
+target = NodePath("../Player")
+
+[node name="Vignette" parent="." instance=ExtResource("5_r")]
+
+[node name="HUD" parent="." instance=ExtResource("6_r")]

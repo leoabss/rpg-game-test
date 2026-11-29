@@ -211,7 +211,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8, 0, 6.5)
 transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, -3.4, 0, 15.3)
 
 [node name="MunecoEntrenamiento" parent="Breakables" unique_id=893204392 instance=ExtResource("12_muneco")]
-transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 1.4044158, -2.3841858e-07, -1.1088746)
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 4.5, 0, -2.8)
 
 [node name="Player" parent="." unique_id=587706223 instance=ExtResource("2_player")]
 
